@@ -1,0 +1,170 @@
+[
+  {
+    "_id": "68fcf2b8d6d507d3bcaa91a0",
+    "name": "vps-hel-01",
+    "provider": "Hetzner",
+    "location": "Helsinki",
+    "ipAddress": "203.0.113.10",
+    "os": "Ubuntu 24.04 LTS",
+    "specs": {
+      "cpuCores": 4,
+      "ramGb": 8,
+      "diskGb": 160
+    },
+    "status": "online",
+    "usage": {
+      "cpu": 34,
+      "ram": 52,
+      "disk": 41
+    },
+    "uptimeSeconds": 5015765,
+    "lastCheckedAt": "2026-11-29T15:52:31.805Z",
+    "notes": null,
+    "createdAt": "2025-10-25T15:54:32.805Z",
+    "updatedAt": "2026-11-29T15:54:32.805Z"
+  },
+  {
+    "_id": "691de838892a64f579f8baf3",
+    "name": "vps-hel-02",
+    "provider": "Hetzner",
+    "location": "Helsinki",
+    "ipAddress": "203.0.113.11",
+    "os": "Ubuntu 24.04 LTS",
+    "specs": {
+      "cpuCores": 8,
+      "ramGb": 16,
+      "diskGb": 240
+    },
+    "status": "online",
+    "usage": {
+      "cpu": 47,
+      "ram": 61,
+      "disk": 55
+    },
+    "uptimeSeconds": 6875751,
+    "lastCheckedAt": "2026-11-29T15:51:06.805Z",
+    "notes": "Asosiy server — eng ko‘p markaz shu yerda",
+    "createdAt": "2025-11-19T15:54:32.805Z",
+    "updatedAt": "2026-11-29T15:54:32.805Z"
+  },
+  {
+    "_id": "693eddb8ae82e20e86523ee9",
+    "name": "vps-fra-01",
+    "provider": "DigitalOcean",
+    "location": "Frankfurt",
+    "ipAddress": "198.51.100.21",
+    "os": "Ubuntu 22.04 LTS",
+    "specs": {
+      "cpuCores": 4,
+      "ramGb": 8,
+      "diskGb": 160
+    },
+    "status": "warning",
+    "usage": {
+      "cpu": 87,
+      "ram": 91,
+      "disk": 63
+    },
+    "uptimeSeconds": 1846930,
+    "lastCheckedAt": "2026-11-29T15:50:35.805Z",
+    "notes": "RAM yetishmayapti — kengaytirish rejalashtirilgan",
+    "createdAt": "2025-12-14T15:54:32.805Z",
+    "updatedAt": "2026-11-29T15:54:32.805Z"
+  },
+  {
+    "_id": "695fd3389bd40c212445802e",
+    "name": "vps-ams-01",
+    "provider": "DigitalOcean",
+    "location": "Amsterdam",
+    "ipAddress": "198.51.100.22",
+    "os": "Debian 12",
+    "specs": {
+      "cpuCores": 2,
+      "ramGb": 4,
+      "diskGb": 80
+    },
+    "status": "online",
+    "usage": {
+      "cpu": 22,
+      "ram": 40,
+      "disk": 38
+    },
+    "uptimeSeconds": 5063587,
+    "lastCheckedAt": "2026-11-29T15:51:12.805Z",
+    "notes": null,
+    "createdAt": "2026-01-08T15:54:32.805Z",
+    "updatedAt": "2026-11-26T15:54:32.805Z"
+  },
+  {
+    "_id": "6980c8b8c8786c84647e4e93",
+    "name": "vps-nue-01",
+    "provider": "Contabo",
+    "location": "Nürnberg",
+    "ipAddress": "192.0.2.31",
+    "os": "Ubuntu 24.04 LTS",
+    "specs": {
+      "cpuCores": 6,
+      "ramGb": 16,
+      "diskGb": 400
+    },
+    "status": "online",
+    "usage": {
+      "cpu": 29,
+      "ram": 45,
+      "disk": 71
+    },
+    "uptimeSeconds": 1017272,
+    "lastCheckedAt": "2026-11-29T15:52:05.805Z",
+    "notes": null,
+    "createdAt": "2026-02-02T15:54:32.805Z",
+    "updatedAt": "2026-11-26T15:54:32.805Z"
+  },
+  {
+    "_id": "69a1be38445e0fce3161e086",
+    "name": "vps-tsh-01",
+    "provider": "Mahalliy DC",
+    "location": "Toshkent",
+    "ipAddress": "192.0.2.41",
+    "os": "Ubuntu 22.04 LTS",
+    "specs": {
+      "cpuCores": 4,
+      "ramGb": 8,
+      "diskGb": 200
+    },
+    "status": "offline",
+    "usage": {
+      "cpu": 0,
+      "ram": 0,
+      "disk": 58
+    },
+    "uptimeSeconds": 0,
+    "lastCheckedAt": "2026-11-29T15:50:32.805Z",
+    "notes": "Ma’lumotlar markazida elektr uzilishi",
+    "createdAt": "2026-02-27T15:54:32.805Z",
+    "updatedAt": "2026-11-19T15:54:32.805Z"
+  },
+  {
+    "_id": "69c2b3b8c501fd9841e442e1",
+    "name": "vps-tsh-02",
+    "provider": "Mahalliy DC",
+    "location": "Toshkent",
+    "ipAddress": "192.0.2.42",
+    "os": "Debian 12",
+    "specs": {
+      "cpuCores": 4,
+      "ramGb": 8,
+      "diskGb": 200
+    },
+    "status": "maintenance",
+    "usage": {
+      "cpu": 6,
+      "ram": 21,
+      "disk": 33
+    },
+    "uptimeSeconds": 4799786,
+    "lastCheckedAt": "2026-11-29T15:52:43.805Z",
+    "notes": "Operatsion tizim yangilanmoqda",
+    "createdAt": "2026-03-24T15:54:32.805Z",
+    "updatedAt": "2026-11-28T15:54:32.805Z"
+  }
+]

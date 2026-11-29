@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "6ad0f7387f671ed6949e6b58",
+    "kind": "blocked",
+    "actorId": "65a000000000000000000001",
+    "targetId": "65a000000000000000000006",
+    "params": {
+      "reason": "Ishdan bo‘shagan"
+    },
+    "createdAt": "2026-10-15T15:54:32.805Z",
+    "updatedAt": "2026-10-15T15:54:32.805Z"
+  }
+]

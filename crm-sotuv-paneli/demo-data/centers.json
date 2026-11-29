@@ -1,0 +1,777 @@
+[
+  {
+    "_id": "695d30386294120b370d7a3f",
+    "name": "Bilim Plus",
+    "city": "Toshkent",
+    "website": "https://bilimplus.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-01-06T15:54:32.805Z",
+      "endDate": "2027-01-06T15:54:32.805Z"
+    },
+    "connectedAt": "2026-01-06T15:54:32.805Z",
+    "contact": {
+      "fullName": "Aziz Karimov",
+      "phone": "+998 00 968 75 98",
+      "email": null
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.bilimplus.test",
+      "serverId": "68fcf2b8d6d507d3bcaa91a0",
+      "crmVersion": "2.4.0",
+      "crmStatus": "online",
+      "responseTimeMs": 328,
+      "lastCheckedAt": "2026-11-29T15:51:30.805Z"
+    },
+    "createdAt": "2026-01-06T15:54:32.805Z",
+    "updatedAt": "2026-11-20T15:54:32.805Z"
+  },
+  {
+    "_id": "696e1b785545f53ac5d9de28",
+    "name": "Zukko Akademiya",
+    "city": "Toshkent",
+    "website": "https://zukko.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-01-19T11:54:32.805Z",
+      "endDate": "2027-01-19T11:54:32.805Z"
+    },
+    "connectedAt": "2026-01-19T11:54:32.805Z",
+    "contact": {
+      "fullName": "Dilnoza Rahimova",
+      "phone": "+998 00 926 95 96",
+      "email": null
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": null,
+    "leadId": null,
+    "technical": {
+      "domain": "crm.zukko.test",
+      "serverId": "68fcf2b8d6d507d3bcaa91a0",
+      "crmVersion": "2.4.1",
+      "crmStatus": "degraded",
+      "responseTimeMs": 980,
+      "lastCheckedAt": "2026-11-29T15:45:53.805Z"
+    },
+    "createdAt": "2026-01-19T11:54:32.805Z",
+    "updatedAt": "2026-11-08T15:54:32.805Z"
+  },
+  {
+    "_id": "697b5888352f2f9f80441322",
+    "name": "Ilm Nuri",
+    "city": "Samarqand",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-01-29T12:54:32.805Z",
+      "endDate": "2027-01-29T12:54:32.805Z"
+    },
+    "connectedAt": "2026-01-29T12:54:32.805Z",
+    "contact": {
+      "fullName": "Jasur Nazarov",
+      "phone": "+998 00 222 13 66",
+      "email": "info@ilmnuri.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.ilmnuri.test",
+      "serverId": "691de838892a64f579f8baf3",
+      "crmVersion": "2.3.5",
+      "crmStatus": "online",
+      "responseTimeMs": 124,
+      "lastCheckedAt": "2026-11-29T15:50:37.805Z"
+    },
+    "createdAt": "2026-01-29T12:54:32.805Z",
+    "updatedAt": "2026-11-07T15:54:32.805Z"
+  },
+  {
+    "_id": "69909ab87dacafcbe275df86",
+    "name": "Kelajak Avlodi",
+    "city": "Andijon",
+    "website": "https://kelajakavlodi.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-02-14T15:54:32.805Z",
+      "endDate": "2026-12-24T15:54:32.805Z"
+    },
+    "connectedAt": "2026-02-14T15:54:32.805Z",
+    "contact": {
+      "fullName": "Gulnora Saidova",
+      "phone": "+998 00 791 03 54",
+      "email": null
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": "Xizmat haqini har oy boshida to‘laydi",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.kelajakavlodi.test",
+      "serverId": "693eddb8ae82e20e86523ee9",
+      "crmVersion": "2.3.5",
+      "crmStatus": "degraded",
+      "responseTimeMs": 2576,
+      "lastCheckedAt": "2026-11-29T15:44:49.805Z"
+    },
+    "createdAt": "2026-02-14T15:54:32.805Z",
+    "updatedAt": "2026-11-14T15:54:32.805Z"
+  },
+  {
+    "_id": "699f1b3831a3a31cad5b6d8f",
+    "name": "Iqtidor",
+    "city": "Buxoro",
+    "website": "https://iqtidor.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-02-25T15:54:32.805Z",
+      "endDate": "2027-02-25T15:54:32.805Z"
+    },
+    "connectedAt": "2026-02-25T15:54:32.805Z",
+    "contact": {
+      "fullName": "Sherzod Mirzayev",
+      "phone": "+998 00 788 23 57",
+      "email": null
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": null,
+    "leadId": null,
+    "technical": {
+      "domain": "crm.iqtidor.test",
+      "serverId": "691de838892a64f579f8baf3",
+      "crmVersion": "2.4.1",
+      "crmStatus": "online",
+      "responseTimeMs": 281,
+      "lastCheckedAt": "2026-11-29T15:53:25.805Z"
+    },
+    "createdAt": "2026-02-25T15:54:32.805Z",
+    "updatedAt": "2026-11-12T15:54:32.805Z"
+  },
+  {
+    "_id": "69b01488f77a1a4a98c3090a",
+    "name": "Mezon Ta’lim",
+    "city": "Namangan",
+    "website": null,
+    "status": "inactive",
+    "statusReason": "To‘lov o‘z vaqtida qilinmadi",
+    "service": {
+      "startDate": "2026-03-10T12:54:32.805Z",
+      "endDate": "2026-10-21T15:54:32.805Z"
+    },
+    "connectedAt": "2026-03-10T12:54:32.805Z",
+    "contact": {
+      "fullName": "Kamola Hasanova",
+      "phone": "+998 00 873 98 33",
+      "email": "info@mezontalim.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.mezontalim.test",
+      "serverId": "6980c8b8c8786c84647e4e93",
+      "crmVersion": "2.4.0",
+      "crmStatus": "offline",
+      "responseTimeMs": null,
+      "lastCheckedAt": "2026-11-29T15:45:46.805Z"
+    },
+    "createdAt": "2026-03-10T12:54:32.805Z",
+    "updatedAt": "2026-10-31T15:54:32.805Z"
+  },
+  {
+    "_id": "69c2b3b89258cd098b285258",
+    "name": "Sarbon",
+    "city": "Farg‘ona",
+    "website": "https://sarbon.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-03-24T15:54:32.805Z",
+      "endDate": "2027-03-24T15:54:32.805Z"
+    },
+    "connectedAt": "2026-03-24T15:54:32.805Z",
+    "contact": {
+      "fullName": "Rustam Xolmatov",
+      "phone": "+998 00 829 05 10",
+      "email": "info@sarbon.test"
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": "Direktor bilan to‘g‘ridan-to‘g‘ri aloqa",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.sarbon.test",
+      "serverId": "693eddb8ae82e20e86523ee9",
+      "crmVersion": "2.4.1",
+      "crmStatus": "degraded",
+      "responseTimeMs": 937,
+      "lastCheckedAt": "2026-11-29T15:47:42.805Z"
+    },
+    "createdAt": "2026-03-24T15:54:32.805Z",
+    "updatedAt": "2026-11-11T15:54:32.805Z"
+  },
+  {
+    "_id": "69d51aa8a7344004c2069ea4",
+    "name": "Istiqbol",
+    "city": "Qarshi",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-04-07T14:54:32.805Z",
+      "endDate": "2027-04-07T14:54:32.805Z"
+    },
+    "connectedAt": "2026-04-07T14:54:32.805Z",
+    "contact": {
+      "fullName": "Shahlo Abdullayeva",
+      "phone": "+998 00 974 47 30",
+      "email": "info@istiqbol.test"
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.istiqbol.test",
+      "serverId": "69a1be38445e0fce3161e086",
+      "crmVersion": "2.3.5",
+      "crmStatus": "offline",
+      "responseTimeMs": null,
+      "lastCheckedAt": "2026-11-29T15:53:35.805Z"
+    },
+    "createdAt": "2026-04-07T14:54:32.805Z",
+    "updatedAt": "2026-11-01T15:54:32.805Z"
+  },
+  {
+    "_id": "69e5f7d87015efd4421f2877",
+    "name": "Tafakkur Markazi",
+    "city": "Toshkent",
+    "website": "https://tafakkur.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-04-20T09:54:32.805Z",
+      "endDate": "2026-12-18T15:54:32.805Z"
+    },
+    "connectedAt": "2026-04-20T09:54:32.805Z",
+    "contact": {
+      "fullName": "Ulug‘bek Sobirov",
+      "phone": "+998 00 915 39 32",
+      "email": "info@tafakkur.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.tafakkur.test",
+      "serverId": "691de838892a64f579f8baf3",
+      "crmVersion": "2.4.1",
+      "crmStatus": "online",
+      "responseTimeMs": 285,
+      "lastCheckedAt": "2026-11-29T15:53:21.805Z"
+    },
+    "createdAt": "2026-04-20T09:54:32.805Z",
+    "updatedAt": "2026-11-08T15:54:32.805Z"
+  },
+  {
+    "_id": "69f5e5f8b056527fd9e0efd1",
+    "name": "Lingua Plus",
+    "city": "Toshkent",
+    "website": "https://linguaplus.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-05-02T11:54:32.805Z",
+      "endDate": "2027-05-02T11:54:32.805Z"
+    },
+    "connectedAt": "2026-05-02T11:54:32.805Z",
+    "contact": {
+      "fullName": "Feruza Islomova",
+      "phone": "+998 00 803 61 75",
+      "email": null
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": null,
+    "leadId": null,
+    "technical": {
+      "domain": "crm.linguaplus.test",
+      "serverId": "695fd3389bd40c212445802e",
+      "crmVersion": "2.4.1",
+      "crmStatus": "online",
+      "responseTimeMs": 157,
+      "lastCheckedAt": "2026-11-29T15:49:26.805Z"
+    },
+    "createdAt": "2026-05-02T11:54:32.805Z",
+    "updatedAt": "2026-11-10T15:54:32.805Z"
+  },
+  {
+    "_id": "6a05d4180e54dc97c8dee1f5",
+    "name": "Matematika Olami",
+    "city": "Jizzax",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-05-14T13:54:32.805Z",
+      "endDate": "2027-05-14T13:54:32.805Z"
+    },
+    "connectedAt": "2026-05-14T13:54:32.805Z",
+    "contact": {
+      "fullName": "Doniyor Qosimov",
+      "phone": "+998 00 860 10 99",
+      "email": "info@matematikaolami.test"
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": null,
+    "leadId": null,
+    "technical": {
+      "domain": "crm.matematikaolami.test",
+      "serverId": "6980c8b8c8786c84647e4e93",
+      "crmVersion": "2.4.0",
+      "crmStatus": "online",
+      "responseTimeMs": 154,
+      "lastCheckedAt": "2026-11-29T15:45:32.805Z"
+    },
+    "createdAt": "2026-05-14T13:54:32.805Z",
+    "updatedAt": "2026-11-16T15:54:32.805Z"
+  },
+  {
+    "_id": "6a198c88e61d5ac93ffc2458",
+    "name": "Barkamol Avlod",
+    "city": "Nukus",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-05-29T12:54:32.805Z",
+      "endDate": "2026-11-21T15:54:32.805Z"
+    },
+    "connectedAt": "2026-05-29T12:54:32.805Z",
+    "contact": {
+      "fullName": "Malika Tursunova",
+      "phone": "+998 00 629 74 22",
+      "email": "info@barkamol.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": "Qo‘shimcha modullarga qiziqish bildirgan",
+    "leadId": null,
+    "technical": {
+      "domain": "crm.barkamol.test",
+      "serverId": "6980c8b8c8786c84647e4e93",
+      "crmVersion": "2.4.1",
+      "crmStatus": "degraded",
+      "responseTimeMs": 1237,
+      "lastCheckedAt": "2026-11-29T15:50:44.805Z"
+    },
+    "createdAt": "2026-05-29T12:54:32.805Z",
+    "updatedAt": "2026-11-19T15:54:32.805Z"
+  },
+  {
+    "_id": "6a2bf378668138eabe7a3bba",
+    "name": "Ziyo Nur",
+    "city": "Urganch",
+    "website": "https://ziyonur.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-06-12T11:54:32.805Z",
+      "endDate": "2027-06-12T11:54:32.805Z"
+    },
+    "connectedAt": "2026-06-12T11:54:32.805Z",
+    "contact": {
+      "fullName": "Bobur Rasulov",
+      "phone": "+998 00 204 37 37",
+      "email": "info@ziyonur.test"
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": "6a0071f8e8dc0d42a8e5a7aa",
+    "technical": {
+      "domain": "crm.ziyonur.test",
+      "serverId": "693eddb8ae82e20e86523ee9",
+      "crmVersion": "2.4.1",
+      "crmStatus": "degraded",
+      "responseTimeMs": 1252,
+      "lastCheckedAt": "2026-11-29T15:46:02.805Z"
+    },
+    "createdAt": "2026-06-12T11:54:32.805Z",
+    "updatedAt": "2026-11-01T15:54:32.805Z"
+  },
+  {
+    "_id": "6a3a90185b61f40abc9170ea",
+    "name": "Oltin Qalam",
+    "city": "Termiz",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-06-23T13:54:32.805Z",
+      "endDate": "2027-06-23T13:54:32.805Z"
+    },
+    "connectedAt": "2026-06-23T13:54:32.805Z",
+    "contact": {
+      "fullName": "Zarina Umarova",
+      "phone": "+998 00 563 72 65",
+      "email": "info@oltinqalam.test"
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": "Xizmat haqini har oy boshida to‘laydi",
+    "leadId": "6a0c6b98710ce7097b73fa44",
+    "technical": {
+      "domain": "crm.oltinqalam.test",
+      "serverId": "69c2b3b8c501fd9841e442e1",
+      "crmVersion": "2.4.1",
+      "crmStatus": "maintenance",
+      "responseTimeMs": null,
+      "lastCheckedAt": "2026-11-29T15:49:28.805Z"
+    },
+    "createdAt": "2026-06-23T13:54:32.805Z",
+    "updatedAt": "2026-11-12T15:54:32.805Z"
+  },
+  {
+    "_id": "6a4e104876739737950855f2",
+    "name": "Kod Akademiyasi",
+    "city": "Toshkent",
+    "website": "https://kodakademiyasi.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-07-08T08:54:32.805Z",
+      "endDate": "2027-07-08T08:54:32.805Z"
+    },
+    "connectedAt": "2026-07-08T08:54:32.805Z",
+    "contact": {
+      "fullName": "Akmal Yo‘ldoshev",
+      "phone": "+998 00 474 34 47",
+      "email": "info@kodakademiyasi.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": "Filial ochish rejasi bor",
+    "leadId": "6a3503c82327f47d330e8155",
+    "technical": {
+      "domain": "crm.kodakademiyasi.test",
+      "serverId": "695fd3389bd40c212445802e",
+      "crmVersion": "2.4.0",
+      "crmStatus": "online",
+      "responseTimeMs": 396,
+      "lastCheckedAt": "2026-11-29T15:51:47.805Z"
+    },
+    "createdAt": "2026-07-08T08:54:32.805Z",
+    "updatedAt": "2026-11-26T15:54:32.805Z"
+  },
+  {
+    "_id": "6a5e2898e23d9def27b84cf1",
+    "name": "Durdona",
+    "city": "Navoiy",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-07-20T13:54:32.805Z",
+      "endDate": "2027-07-20T13:54:32.805Z"
+    },
+    "connectedAt": "2026-07-20T13:54:32.805Z",
+    "contact": {
+      "fullName": "Nodira Ahmedova",
+      "phone": "+998 00 541 07 91",
+      "email": null
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": null,
+    "leadId": "6a281b182a5e23509de01b69",
+    "technical": {
+      "domain": "crm.durdona.test",
+      "serverId": "69a1be38445e0fce3161e086",
+      "crmVersion": "2.4.0",
+      "crmStatus": "offline",
+      "responseTimeMs": null,
+      "lastCheckedAt": "2026-11-29T15:53:47.805Z"
+    },
+    "createdAt": "2026-07-20T13:54:32.805Z",
+    "updatedAt": "2026-11-29T15:54:32.805Z"
+  },
+  {
+    "_id": "6a706558066881716418357f",
+    "name": "Yangi Avlod",
+    "city": "Samarqand",
+    "website": "https://yangiavlod.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-08-03T09:54:32.805Z",
+      "endDate": "2027-08-03T09:54:32.805Z"
+    },
+    "connectedAt": "2026-08-03T09:54:32.805Z",
+    "contact": {
+      "fullName": "Sanjar Valiyev",
+      "phone": "+998 00 605 72 00",
+      "email": "info@yangiavlod.test"
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": null,
+    "leadId": "6a3cfad806d65679547b6952",
+    "technical": {
+      "domain": "crm.yangiavlod.test",
+      "serverId": "68fcf2b8d6d507d3bcaa91a0",
+      "crmVersion": "2.4.0",
+      "crmStatus": "online",
+      "responseTimeMs": 364,
+      "lastCheckedAt": "2026-11-29T15:49:45.805Z"
+    },
+    "createdAt": "2026-08-03T09:54:32.805Z",
+    "updatedAt": "2026-11-08T15:54:32.805Z"
+  },
+  {
+    "_id": "6a7f10080667bfd48320a904",
+    "name": "Ma’rifat",
+    "city": "Andijon",
+    "website": null,
+    "status": "inactive",
+    "statusReason": "To‘lov o‘z vaqtida qilinmadi",
+    "service": {
+      "startDate": "2026-08-14T12:54:32.805Z",
+      "endDate": "2026-10-22T15:54:32.805Z"
+    },
+    "connectedAt": "2026-08-14T12:54:32.805Z",
+    "contact": {
+      "fullName": "Mohira Jo‘rayeva",
+      "phone": "+998 00 309 30 96",
+      "email": "info@marifat.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": null,
+    "leadId": "6a58d4886ac31adc67ed5c73",
+    "technical": {
+      "domain": "crm.marifat.test",
+      "serverId": "691de838892a64f579f8baf3",
+      "crmVersion": "2.4.1",
+      "crmStatus": "offline",
+      "responseTimeMs": null,
+      "lastCheckedAt": "2026-11-29T15:52:39.805Z"
+    },
+    "createdAt": "2026-08-14T12:54:32.805Z",
+    "updatedAt": "2026-11-23T15:54:32.805Z"
+  },
+  {
+    "_id": "6a929e48feb534d9e21061fe",
+    "name": "Intellekt",
+    "city": "Namangan",
+    "website": "https://intellekt.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-08-29T08:54:32.805Z",
+      "endDate": "2026-12-11T15:54:32.805Z"
+    },
+    "connectedAt": "2026-08-29T08:54:32.805Z",
+    "contact": {
+      "fullName": "Farhod Normatov",
+      "phone": "+998 00 267 17 26",
+      "email": "info@intellekt.test"
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": null,
+    "leadId": "6a5f33c8c2bb553c6e650b96",
+    "technical": {
+      "domain": "crm.intellekt.test",
+      "serverId": "693eddb8ae82e20e86523ee9",
+      "crmVersion": "2.4.1",
+      "crmStatus": "degraded",
+      "responseTimeMs": 2414,
+      "lastCheckedAt": "2026-11-29T15:50:42.805Z"
+    },
+    "createdAt": "2026-08-29T08:54:32.805Z",
+    "updatedAt": "2026-11-24T15:54:32.805Z"
+  },
+  {
+    "_id": "6aa18138ded2b452453ae284",
+    "name": "Bilimdon",
+    "city": "Farg‘ona",
+    "website": "https://bilimdon.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-09-09T15:54:32.805Z",
+      "endDate": "2027-09-09T15:54:32.805Z"
+    },
+    "connectedAt": "2026-09-09T15:54:32.805Z",
+    "contact": {
+      "fullName": "Laylo Mahmudova",
+      "phone": "+998 00 829 82 32",
+      "email": "info@bilimdon.test"
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": null,
+    "leadId": "6a8874b8de96f31c8f203c8c",
+    "technical": {
+      "domain": "crm.bilimdon.test",
+      "serverId": "695fd3389bd40c212445802e",
+      "crmVersion": "2.4.1",
+      "crmStatus": "online",
+      "responseTimeMs": 380,
+      "lastCheckedAt": "2026-11-29T15:52:39.805Z"
+    },
+    "createdAt": "2026-09-09T15:54:32.805Z",
+    "updatedAt": "2026-11-06T15:54:32.805Z"
+  },
+  {
+    "_id": "6ab2a4b8b3cbf7043c58deaf",
+    "name": "Nurafshon",
+    "city": "Toshkent",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-09-22T15:54:32.805Z",
+      "endDate": "2027-09-22T15:54:32.805Z"
+    },
+    "connectedAt": "2026-09-22T15:54:32.805Z",
+    "contact": {
+      "fullName": "Islom Haydarov",
+      "phone": "+998 00 953 35 63",
+      "email": "info@nurafshon.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": null,
+    "leadId": "6a9ede3804f4dc7115f1fcb1",
+    "technical": {
+      "domain": "crm.nurafshon.test",
+      "serverId": "68fcf2b8d6d507d3bcaa91a0",
+      "crmVersion": "2.4.1",
+      "crmStatus": "online",
+      "responseTimeMs": 354,
+      "lastCheckedAt": "2026-11-29T15:44:54.805Z"
+    },
+    "createdAt": "2026-09-22T15:54:32.805Z",
+    "updatedAt": "2026-11-10T15:54:32.805Z"
+  },
+  {
+    "_id": "6ac50ba8be3e651f7feae007",
+    "name": "Fan va Texnika",
+    "city": "Buxoro",
+    "website": "https://fanvatexnika.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-10-06T14:54:32.805Z",
+      "endDate": "2027-10-06T14:54:32.805Z"
+    },
+    "connectedAt": "2026-10-06T14:54:32.805Z",
+    "contact": {
+      "fullName": "Sevara Ismoilova",
+      "phone": "+998 00 798 30 03",
+      "email": "info@fanvatexnika.test"
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": null,
+    "leadId": "6a91a128a6bdf6c96dcc9268",
+    "technical": {
+      "domain": "crm.fanvatexnika.test",
+      "serverId": "6980c8b8c8786c84647e4e93",
+      "crmVersion": "2.4.1",
+      "crmStatus": "online",
+      "responseTimeMs": 179,
+      "lastCheckedAt": "2026-11-29T15:46:00.805Z"
+    },
+    "createdAt": "2026-10-06T14:54:32.805Z",
+    "updatedAt": "2026-11-19T15:54:32.805Z"
+  },
+  {
+    "_id": "6ad48948671acd6dfc8f1a98",
+    "name": "English Time",
+    "city": "Toshkent",
+    "website": "https://englishtime.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-10-18T08:54:32.805Z",
+      "endDate": "2027-10-18T08:54:32.805Z"
+    },
+    "connectedAt": "2026-10-18T08:54:32.805Z",
+    "contact": {
+      "fullName": "Temur Usmonov",
+      "phone": "+998 00 365 77 63",
+      "email": null
+    },
+    "managerId": "65a000000000000000000004",
+    "notes": "Qo‘shimcha modullarga qiziqish bildirgan",
+    "leadId": "6a9935c85769761c0647c109",
+    "technical": {
+      "domain": "crm.englishtime.test",
+      "serverId": "691de838892a64f579f8baf3",
+      "crmVersion": "2.4.1",
+      "crmStatus": "degraded",
+      "responseTimeMs": 1218,
+      "lastCheckedAt": "2026-11-29T15:48:06.805Z"
+    },
+    "createdAt": "2026-10-18T08:54:32.805Z",
+    "updatedAt": "2026-11-11T15:54:32.805Z"
+  },
+  {
+    "_id": "6b069438db8abb6cc9ad4bd5",
+    "name": "Smart Kids",
+    "city": "Samarqand",
+    "website": null,
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-11-25T07:54:32.805Z",
+      "endDate": "2027-11-25T07:54:32.805Z"
+    },
+    "connectedAt": "2026-11-25T07:54:32.805Z",
+    "contact": {
+      "fullName": "Dildora Ortiqova",
+      "phone": "+998 00 919 40 17",
+      "email": "info@smartkids.test"
+    },
+    "managerId": "65a000000000000000000005",
+    "notes": "Xizmat haqini har oy boshida to‘laydi",
+    "leadId": "6af41f383047f67125487c37",
+    "technical": {
+      "domain": null,
+      "serverId": null,
+      "crmVersion": null,
+      "crmStatus": "pending",
+      "responseTimeMs": null,
+      "lastCheckedAt": null
+    },
+    "createdAt": "2026-11-25T07:54:32.805Z",
+    "updatedAt": "2026-11-26T15:54:32.805Z"
+  },
+  {
+    "_id": "6b0ab2e8b656d4e3783cb916",
+    "name": "Omad Ta’lim",
+    "city": "Qarshi",
+    "website": "https://omadtalim.test",
+    "status": "active",
+    "statusReason": null,
+    "service": {
+      "startDate": "2026-11-28T10:54:32.805Z",
+      "endDate": "2027-11-28T10:54:32.805Z"
+    },
+    "connectedAt": "2026-11-28T10:54:32.805Z",
+    "contact": {
+      "fullName": "Alisher Komilov",
+      "phone": "+998 00 921 21 32",
+      "email": "info@omadtalim.test"
+    },
+    "managerId": "65a000000000000000000003",
+    "notes": "Qo‘shimcha modullarga qiziqish bildirgan",
+    "leadId": "6af44968faab3375ad406a2d",
+    "technical": {
+      "domain": null,
+      "serverId": null,
+      "crmVersion": null,
+      "crmStatus": "pending",
+      "responseTimeMs": null,
+      "lastCheckedAt": null
+    },
+    "createdAt": "2026-11-28T10:54:32.805Z",
+    "updatedAt": "2026-11-29T15:54:32.805Z"
+  }
+]

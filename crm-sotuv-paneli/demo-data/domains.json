@@ -1,0 +1,386 @@
+[
+  {
+    "_id": "695d3038275ce2309000d11c",
+    "name": "bilimplus.test",
+    "centerId": "695d30386294120b370d7a3f",
+    "registrar": "Ahost",
+    "registeredAt": "2025-02-17T15:54:32.805Z",
+    "expiresAt": "2027-07-28T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-11T15:54:32.805Z"
+    },
+    "createdAt": "2026-01-06T15:54:32.805Z",
+    "updatedAt": "2026-11-12T15:54:32.805Z"
+  },
+  {
+    "_id": "696e1b7855d564e4933314a0",
+    "name": "zukko.test",
+    "centerId": "696e1b785545f53ac5d9de28",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-03-20T11:54:32.805Z",
+    "expiresAt": "2027-07-14T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-24T15:54:32.805Z"
+    },
+    "createdAt": "2026-01-19T11:54:32.805Z",
+    "updatedAt": "2026-10-30T15:54:32.805Z"
+  },
+  {
+    "_id": "697b58881475adf36a151370",
+    "name": "ilmnuri.test",
+    "centerId": "697b5888352f2f9f80441322",
+    "registrar": "Ahost",
+    "registeredAt": "2025-02-24T12:54:32.805Z",
+    "expiresAt": "2027-03-04T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-05T15:54:32.805Z"
+    },
+    "createdAt": "2026-01-29T12:54:32.805Z",
+    "updatedAt": "2026-11-24T15:54:32.805Z"
+  },
+  {
+    "_id": "69909ab84db3919060f3d3d7",
+    "name": "kelajakavlodi.test",
+    "centerId": "69909ab87dacafcbe275df86",
+    "registrar": "Webname",
+    "registeredAt": "2025-12-30T15:54:32.805Z",
+    "expiresAt": "2027-10-15T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-19T15:54:32.805Z"
+    },
+    "createdAt": "2026-02-14T15:54:32.805Z",
+    "updatedAt": "2026-11-11T15:54:32.805Z"
+  },
+  {
+    "_id": "699f1b380f39a62a8bcb87ee",
+    "name": "iqtidor.test",
+    "centerId": "699f1b3831a3a31cad5b6d8f",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-06-23T15:54:32.805Z",
+    "expiresAt": "2026-12-18T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-19T15:54:32.805Z"
+    },
+    "createdAt": "2026-02-25T15:54:32.805Z",
+    "updatedAt": "2026-11-27T15:54:32.805Z"
+  },
+  {
+    "_id": "69b0148820e75aa5c06fa9ee",
+    "name": "mezontalim.test",
+    "centerId": "69b01488f77a1a4a98c3090a",
+    "registrar": "Namecheap",
+    "registeredAt": "2026-02-01T12:54:32.805Z",
+    "expiresAt": "2027-08-23T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-02T15:54:32.805Z"
+    },
+    "createdAt": "2026-03-10T12:54:32.805Z",
+    "updatedAt": "2026-11-23T15:54:32.805Z"
+  },
+  {
+    "_id": "69c2b3b8ada1942a0160a0f3",
+    "name": "sarbon.test",
+    "centerId": "69c2b3b89258cd098b285258",
+    "registrar": "Webname",
+    "registeredAt": "2025-06-18T15:54:32.805Z",
+    "expiresAt": "2027-12-06T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-23T15:54:32.805Z"
+    },
+    "createdAt": "2026-03-24T15:54:32.805Z",
+    "updatedAt": "2026-11-10T15:54:32.805Z"
+  },
+  {
+    "_id": "69d51aa8c0c30859ef36f624",
+    "name": "istiqbol.test",
+    "centerId": "69d51aa8a7344004c2069ea4",
+    "registrar": "Webname",
+    "registeredAt": "2025-07-20T14:54:32.805Z",
+    "expiresAt": "2027-05-31T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-25T15:54:32.805Z"
+    },
+    "createdAt": "2026-04-07T14:54:32.805Z",
+    "updatedAt": "2026-11-28T15:54:32.805Z"
+  },
+  {
+    "_id": "69e5f7d8c44c63eae16e7078",
+    "name": "tafakkur.test",
+    "centerId": "69e5f7d87015efd4421f2877",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-07-24T09:54:32.805Z",
+    "expiresAt": "2027-04-21T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-11T15:54:32.805Z"
+    },
+    "createdAt": "2026-04-20T09:54:32.805Z",
+    "updatedAt": "2026-11-14T15:54:32.805Z"
+  },
+  {
+    "_id": "69f5e5f8a9c7fd6fa53c43c0",
+    "name": "linguaplus.test",
+    "centerId": "69f5e5f8b056527fd9e0efd1",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-04-23T11:54:32.805Z",
+    "expiresAt": "2027-07-07T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-17T15:54:32.805Z"
+    },
+    "createdAt": "2026-05-02T11:54:32.805Z",
+    "updatedAt": "2026-11-11T15:54:32.805Z"
+  },
+  {
+    "_id": "6a05d4185319957b4eae718c",
+    "name": "matematikaolami.test",
+    "centerId": "6a05d4180e54dc97c8dee1f5",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-10-10T13:54:32.805Z",
+    "expiresAt": "2027-10-31T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-22T15:54:32.805Z"
+    },
+    "createdAt": "2026-05-14T13:54:32.805Z",
+    "updatedAt": "2026-11-20T15:54:32.805Z"
+  },
+  {
+    "_id": "6a198c886004e26742174218",
+    "name": "barkamol.test",
+    "centerId": "6a198c88e61d5ac93ffc2458",
+    "registrar": "Webname",
+    "registeredAt": "2025-08-14T12:54:32.805Z",
+    "expiresAt": "2027-06-17T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "error",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-31T15:54:32.805Z"
+    },
+    "createdAt": "2026-05-29T12:54:32.805Z",
+    "updatedAt": "2026-11-20T15:54:32.805Z"
+  },
+  {
+    "_id": "6a2bf3782a467f4eb67c98cb",
+    "name": "ziyonur.test",
+    "centerId": "6a2bf378668138eabe7a3bba",
+    "registrar": "Ahost",
+    "registeredAt": "2026-05-25T11:54:32.805Z",
+    "expiresAt": "2027-06-06T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-25T15:54:32.805Z"
+    },
+    "createdAt": "2026-06-12T11:54:32.805Z",
+    "updatedAt": "2026-11-07T15:54:32.805Z"
+  },
+  {
+    "_id": "6a3a90180fcd7612642fbdfd",
+    "name": "oltinqalam.test",
+    "centerId": "6a3a90185b61f40abc9170ea",
+    "registrar": "Ahost",
+    "registeredAt": "2025-09-18T13:54:32.805Z",
+    "expiresAt": "2027-07-03T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-16T15:54:32.805Z"
+    },
+    "createdAt": "2026-06-23T13:54:32.805Z",
+    "updatedAt": "2026-11-04T15:54:32.805Z"
+  },
+  {
+    "_id": "6a4e1048bbcf1eaa7e7593ee",
+    "name": "kodakademiyasi.test",
+    "centerId": "6a4e104876739737950855f2",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-06-29T08:54:32.805Z",
+    "expiresAt": "2027-02-11T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-12T15:54:32.805Z"
+    },
+    "createdAt": "2026-07-08T08:54:32.805Z",
+    "updatedAt": "2026-10-30T15:54:32.805Z"
+  },
+  {
+    "_id": "6a5e289892c0170a30b640dc",
+    "name": "durdona.test",
+    "centerId": "6a5e2898e23d9def27b84cf1",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-09-29T13:54:32.805Z",
+    "expiresAt": "2027-11-18T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-15T15:54:32.805Z"
+    },
+    "createdAt": "2026-07-20T13:54:32.805Z",
+    "updatedAt": "2026-11-14T15:54:32.805Z"
+  },
+  {
+    "_id": "6a706558aaad87f96b72c35d",
+    "name": "yangiavlod.test",
+    "centerId": "6a706558066881716418357f",
+    "registrar": "Namecheap",
+    "registeredAt": "2026-02-01T09:54:32.805Z",
+    "expiresAt": "2026-12-17T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-23T15:54:32.805Z"
+    },
+    "createdAt": "2026-08-03T09:54:32.805Z",
+    "updatedAt": "2026-11-07T15:54:32.805Z"
+  },
+  {
+    "_id": "6a7f10086e7adb474fef6722",
+    "name": "marifat.test",
+    "centerId": "6a7f10080667bfd48320a904",
+    "registrar": "Namecheap",
+    "registeredAt": "2025-09-22T12:54:32.805Z",
+    "expiresAt": "2027-12-29T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-21T15:54:32.805Z"
+    },
+    "createdAt": "2026-08-14T12:54:32.805Z",
+    "updatedAt": "2026-11-19T15:54:32.805Z"
+  },
+  {
+    "_id": "6a929e488f1279441060538a",
+    "name": "intellekt.test",
+    "centerId": "6a929e48feb534d9e21061fe",
+    "registrar": "Webname",
+    "registeredAt": "2026-03-18T08:54:32.805Z",
+    "expiresAt": "2027-11-25T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-10T15:54:32.805Z"
+    },
+    "createdAt": "2026-08-29T08:54:32.805Z",
+    "updatedAt": "2026-11-23T15:54:32.805Z"
+  },
+  {
+    "_id": "6aa18138e11b37d465ad2877",
+    "name": "bilimdon.test",
+    "centerId": "6aa18138ded2b452453ae284",
+    "registrar": "Webname",
+    "registeredAt": "2025-12-22T15:54:32.805Z",
+    "expiresAt": "2027-07-23T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-08T15:54:32.805Z"
+    },
+    "createdAt": "2026-09-09T15:54:32.805Z",
+    "updatedAt": "2026-11-13T15:54:32.805Z"
+  },
+  {
+    "_id": "6ab2a4b83e513c1f988d306a",
+    "name": "nurafshon.test",
+    "centerId": "6ab2a4b8b3cbf7043c58deaf",
+    "registrar": "Ahost",
+    "registeredAt": "2025-11-23T15:54:32.805Z",
+    "expiresAt": "2027-05-15T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-18T15:54:32.805Z"
+    },
+    "createdAt": "2026-09-22T15:54:32.805Z",
+    "updatedAt": "2026-11-27T15:54:32.805Z"
+  },
+  {
+    "_id": "6ac50ba8ec5c0b25069d79e4",
+    "name": "fanvatexnika.test",
+    "centerId": "6ac50ba8be3e651f7feae007",
+    "registrar": "Webname",
+    "registeredAt": "2026-04-25T14:54:32.805Z",
+    "expiresAt": "2027-02-07T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-02-02T15:54:32.805Z"
+    },
+    "createdAt": "2026-10-06T14:54:32.805Z",
+    "updatedAt": "2026-10-31T15:54:32.805Z"
+  },
+  {
+    "_id": "6ad48948a034103be8dcb672",
+    "name": "englishtime.test",
+    "centerId": "6ad48948671acd6dfc8f1a98",
+    "registrar": "Ahost",
+    "registeredAt": "2026-05-30T08:54:32.805Z",
+    "expiresAt": "2027-02-18T15:54:32.805Z",
+    "autoRenew": false,
+    "dnsStatus": "ok",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2027-01-05T15:54:32.805Z"
+    },
+    "createdAt": "2026-10-18T08:54:32.805Z",
+    "updatedAt": "2026-11-01T15:54:32.805Z"
+  },
+  {
+    "_id": "6b0ab2e850312c8a0bea6064",
+    "name": "omadtalim.test",
+    "centerId": "6b0ab2e8b656d4e3783cb916",
+    "registrar": "Namecheap",
+    "registeredAt": "2026-10-17T10:54:32.805Z",
+    "expiresAt": "2027-02-03T15:54:32.805Z",
+    "autoRenew": true,
+    "dnsStatus": "pending",
+    "ssl": {
+      "issuer": "Let’s Encrypt",
+      "expiresAt": "2026-12-24T15:54:32.805Z"
+    },
+    "createdAt": "2026-11-28T10:54:32.805Z",
+    "updatedAt": "2026-10-31T15:54:32.805Z"
+  }
+]

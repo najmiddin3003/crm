@@ -1,0 +1,80 @@
+[
+  {
+    "_id": "65a000000000000000000001",
+    "fullName": "Sardor Aliyev",
+    "email": "direktor@demo.test",
+    "phone": "+998 00 100 00 01",
+    "role": "director",
+    "isActive": true,
+    "blockedReason": null,
+    "blockedAt": null,
+    "createdAt": "2025-10-05T15:54:32.805Z",
+    "updatedAt": "2026-10-26T15:54:32.805Z",
+    "lastLoginAt": "2026-11-26T23:38:32.805Z"
+  },
+  {
+    "_id": "65a000000000000000000002",
+    "fullName": "Javohir Toshmatov",
+    "email": "it@demo.test",
+    "phone": "+998 00 100 00 02",
+    "role": "it",
+    "isActive": true,
+    "blockedReason": null,
+    "blockedAt": null,
+    "createdAt": "2025-10-05T15:54:32.805Z",
+    "updatedAt": "2026-10-13T15:54:32.805Z",
+    "lastLoginAt": "2026-11-28T01:15:32.805Z"
+  },
+  {
+    "_id": "65a000000000000000000003",
+    "fullName": "Madina Yusupova",
+    "email": "sotuv1@demo.test",
+    "phone": "+998 00 100 00 03",
+    "role": "sales",
+    "isActive": true,
+    "blockedReason": null,
+    "blockedAt": null,
+    "createdAt": "2025-10-05T15:54:32.805Z",
+    "updatedAt": "2026-11-03T15:54:32.805Z",
+    "lastLoginAt": "2026-11-27T01:27:32.805Z"
+  },
+  {
+    "_id": "65a000000000000000000004",
+    "fullName": "Bekzod Ergashev",
+    "email": "sotuv2@demo.test",
+    "phone": "+998 00 100 00 04",
+    "role": "sales",
+    "isActive": true,
+    "blockedReason": null,
+    "blockedAt": null,
+    "createdAt": "2025-10-05T15:54:32.805Z",
+    "updatedAt": "2026-11-23T15:54:32.805Z",
+    "lastLoginAt": "2026-11-27T15:06:32.805Z"
+  },
+  {
+    "_id": "65a000000000000000000005",
+    "fullName": "Nilufar Qodirova",
+    "email": "sotuv3@demo.test",
+    "phone": "+998 00 100 00 05",
+    "role": "sales",
+    "isActive": true,
+    "blockedReason": null,
+    "blockedAt": null,
+    "createdAt": "2025-10-05T15:54:32.805Z",
+    "updatedAt": "2026-10-02T15:54:32.805Z",
+    "lastLoginAt": "2026-11-29T00:12:32.805Z"
+  },
+  {
+    "_id": "65a000000000000000000006",
+    "fullName": "Otabek Rahimov",
+    "email": "it2@demo.test",
+    "phone": "+998 00 100 00 06",
+    "role": "it",
+    "isActive": false,
+    "blockedReason": "Ishdan bo‘shagan",
+    "blockedAt": "2026-10-15T15:54:32.805Z",
+    "createdAt": "2025-10-05T15:54:32.805Z",
+    "updatedAt": "2026-10-05T15:54:32.805Z",
+    "lastLoginAt": "2026-09-25T15:54:32.805Z"
+  }
+]

@@ -1,0 +1,662 @@
+[
+  {
+    "_id": "695d30384ba407a10166b5c5",
+    "centerId": "695d30386294120b370d7a3f",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-01-06T15:54:32.805Z",
+    "updatedAt": "2026-01-06T15:54:32.805Z"
+  },
+  {
+    "_id": "695e81b8e1869e87807f5869",
+    "centerId": "695d30386294120b370d7a3f",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-01-07T15:54:32.805Z",
+    "updatedAt": "2026-01-07T15:54:32.805Z"
+  },
+  {
+    "_id": "6af33e38be1fa73bff873d9f",
+    "centerId": "695d30386294120b370d7a3f",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.0"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-10T15:54:32.805Z",
+    "updatedAt": "2026-11-10T15:54:32.805Z"
+  },
+  {
+    "_id": "696e1b78a8fb64428e8a17d1",
+    "centerId": "696e1b785545f53ac5d9de28",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-01-19T11:54:32.805Z",
+    "updatedAt": "2026-01-19T11:54:32.805Z"
+  },
+  {
+    "_id": "69720ff897f6d06a1c530773",
+    "centerId": "696e1b785545f53ac5d9de28",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-01-22T11:54:32.805Z",
+    "updatedAt": "2026-01-22T11:54:32.805Z"
+  },
+  {
+    "_id": "697b58889d4398f1690c0ac9",
+    "centerId": "697b5888352f2f9f80441322",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-01-29T12:54:32.805Z",
+    "updatedAt": "2026-01-29T12:54:32.805Z"
+  },
+  {
+    "_id": "697f4d08bba726a487c458d8",
+    "centerId": "697b5888352f2f9f80441322",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-02"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-02-01T12:54:32.805Z",
+    "updatedAt": "2026-02-01T12:54:32.805Z"
+  },
+  {
+    "_id": "6af9d5b8552025f3639fb414",
+    "centerId": "697b5888352f2f9f80441322",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.3.5"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-15T15:54:32.805Z",
+    "updatedAt": "2026-11-15T15:54:32.805Z"
+  },
+  {
+    "_id": "69909ab8a15f3069c5ac585f",
+    "centerId": "69909ab87dacafcbe275df86",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-02-14T15:54:32.805Z",
+    "updatedAt": "2026-02-14T15:54:32.805Z"
+  },
+  {
+    "_id": "6991ec3876252daf9ddea0f3",
+    "centerId": "69909ab87dacafcbe275df86",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-fra-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-02-15T15:54:32.805Z",
+    "updatedAt": "2026-02-15T15:54:32.805Z"
+  },
+  {
+    "_id": "699f1b3811ca8e00abd8a3a0",
+    "centerId": "699f1b3831a3a31cad5b6d8f",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-02-25T15:54:32.805Z",
+    "updatedAt": "2026-02-25T15:54:32.805Z"
+  },
+  {
+    "_id": "69a1be3834dea72dfb9597f6",
+    "centerId": "699f1b3831a3a31cad5b6d8f",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-02"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-02-27T15:54:32.805Z",
+    "updatedAt": "2026-02-27T15:54:32.805Z"
+  },
+  {
+    "_id": "69b014886a5e06cd7c91375e",
+    "centerId": "69b01488f77a1a4a98c3090a",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-03-10T12:54:32.805Z",
+    "updatedAt": "2026-03-10T12:54:32.805Z"
+  },
+  {
+    "_id": "69b40908e89479a4b4c39ef6",
+    "centerId": "69b01488f77a1a4a98c3090a",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-nue-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-03-13T12:54:32.805Z",
+    "updatedAt": "2026-03-13T12:54:32.805Z"
+  },
+  {
+    "_id": "6af88438be17550cb2c9898b",
+    "centerId": "69b01488f77a1a4a98c3090a",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.0"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-14T15:54:32.805Z",
+    "updatedAt": "2026-11-14T15:54:32.805Z"
+  },
+  {
+    "_id": "6ada31b8ca72feabf4af41e0",
+    "centerId": "69b01488f77a1a4a98c3090a",
+    "kind": "status_changed",
+    "category": "general",
+    "params": {
+      "status": "inactive",
+      "reason": "To‘lov o‘z vaqtida qilinmadi"
+    },
+    "actorId": "65a000000000000000000001",
+    "createdAt": "2026-10-22T15:54:32.805Z",
+    "updatedAt": "2026-10-22T15:54:32.805Z"
+  },
+  {
+    "_id": "69c2b3b85b807d2c4e289314",
+    "centerId": "69c2b3b89258cd098b285258",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-03-24T15:54:32.805Z",
+    "updatedAt": "2026-03-24T15:54:32.805Z"
+  },
+  {
+    "_id": "69c4053813fac489ca96f65a",
+    "centerId": "69c2b3b89258cd098b285258",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-fra-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-03-25T15:54:32.805Z",
+    "updatedAt": "2026-03-25T15:54:32.805Z"
+  },
+  {
+    "_id": "6af1ecb8cce0e66795bb63c0",
+    "centerId": "69c2b3b89258cd098b285258",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.1"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-09T15:54:32.805Z",
+    "updatedAt": "2026-11-09T15:54:32.805Z"
+  },
+  {
+    "_id": "69d51aa8b69f058d2abc32b6",
+    "centerId": "69d51aa8a7344004c2069ea4",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-04-07T14:54:32.805Z",
+    "updatedAt": "2026-04-07T14:54:32.805Z"
+  },
+  {
+    "_id": "69d7bda80cb3edafc04bd611",
+    "centerId": "69d51aa8a7344004c2069ea4",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-tsh-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-04-09T14:54:32.805Z",
+    "updatedAt": "2026-04-09T14:54:32.805Z"
+  },
+  {
+    "_id": "69e5f7d8410a7522d5d722c7",
+    "centerId": "69e5f7d87015efd4421f2877",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-04-20T09:54:32.805Z",
+    "updatedAt": "2026-04-20T09:54:32.805Z"
+  },
+  {
+    "_id": "69e89ad832c5c4363cf11972",
+    "centerId": "69e5f7d87015efd4421f2877",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-02"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-04-22T09:54:32.805Z",
+    "updatedAt": "2026-04-22T09:54:32.805Z"
+  },
+  {
+    "_id": "69f5e5f84ccb472d8dadaa14",
+    "centerId": "69f5e5f8b056527fd9e0efd1",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-05-02T11:54:32.805Z",
+    "updatedAt": "2026-05-02T11:54:32.805Z"
+  },
+  {
+    "_id": "69f9da7867815c8dde71eca2",
+    "centerId": "69f5e5f8b056527fd9e0efd1",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-ams-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-05-05T11:54:32.805Z",
+    "updatedAt": "2026-05-05T11:54:32.805Z"
+  },
+  {
+    "_id": "6a05d41833f352634f05f2e6",
+    "centerId": "6a05d4180e54dc97c8dee1f5",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-05-14T13:54:32.805Z",
+    "updatedAt": "2026-05-14T13:54:32.805Z"
+  },
+  {
+    "_id": "6a087718a4f8144c18c2a372",
+    "centerId": "6a05d4180e54dc97c8dee1f5",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-nue-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-05-16T13:54:32.805Z",
+    "updatedAt": "2026-05-16T13:54:32.805Z"
+  },
+  {
+    "_id": "6a198c8803c75dc01879f60b",
+    "centerId": "6a198c88e61d5ac93ffc2458",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-05-29T12:54:32.805Z",
+    "updatedAt": "2026-05-29T12:54:32.805Z"
+  },
+  {
+    "_id": "6a1ade08e08a9ddd9a00be7c",
+    "centerId": "6a198c88e61d5ac93ffc2458",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-nue-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-05-30T12:54:32.805Z",
+    "updatedAt": "2026-05-30T12:54:32.805Z"
+  },
+  {
+    "_id": "6a2bf3788aa59455c841c1da",
+    "centerId": "6a2bf378668138eabe7a3bba",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-06-12T11:54:32.805Z",
+    "updatedAt": "2026-06-12T11:54:32.805Z"
+  },
+  {
+    "_id": "6a2d44f8bbea85a99fc40cba",
+    "centerId": "6a2bf378668138eabe7a3bba",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-fra-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-06-13T11:54:32.805Z",
+    "updatedAt": "2026-06-13T11:54:32.805Z"
+  },
+  {
+    "_id": "6a3a9018bb7614754f16a1fb",
+    "centerId": "6a3a90185b61f40abc9170ea",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-06-23T13:54:32.805Z",
+    "updatedAt": "2026-06-23T13:54:32.805Z"
+  },
+  {
+    "_id": "6a3d33183f4c991c24b88d8b",
+    "centerId": "6a3a90185b61f40abc9170ea",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-tsh-02"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-06-25T13:54:32.805Z",
+    "updatedAt": "2026-06-25T13:54:32.805Z"
+  },
+  {
+    "_id": "6af732b81d9c626a6a92b83c",
+    "centerId": "6a3a90185b61f40abc9170ea",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.1"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-13T15:54:32.805Z",
+    "updatedAt": "2026-11-13T15:54:32.805Z"
+  },
+  {
+    "_id": "6a4e104861c2a92ecb77bd47",
+    "centerId": "6a4e104876739737950855f2",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-07-08T08:54:32.805Z",
+    "updatedAt": "2026-07-08T08:54:32.805Z"
+  },
+  {
+    "_id": "6a50b3485bfe535c79572ac0",
+    "centerId": "6a4e104876739737950855f2",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-ams-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-07-10T08:54:32.805Z",
+    "updatedAt": "2026-07-10T08:54:32.805Z"
+  },
+  {
+    "_id": "6b0af9388695f822fabc67e6",
+    "centerId": "6a4e104876739737950855f2",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.0"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-28T15:54:32.805Z",
+    "updatedAt": "2026-11-28T15:54:32.805Z"
+  },
+  {
+    "_id": "6a5e2898043c414b9a6b3fac",
+    "centerId": "6a5e2898e23d9def27b84cf1",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-07-20T13:54:32.805Z",
+    "updatedAt": "2026-07-20T13:54:32.805Z"
+  },
+  {
+    "_id": "6a60cb9878209341704f61ff",
+    "centerId": "6a5e2898e23d9def27b84cf1",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-tsh-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-07-22T13:54:32.805Z",
+    "updatedAt": "2026-07-22T13:54:32.805Z"
+  },
+  {
+    "_id": "6a706558b6443f2111661507",
+    "centerId": "6a706558066881716418357f",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-08-03T09:54:32.805Z",
+    "updatedAt": "2026-08-03T09:54:32.805Z"
+  },
+  {
+    "_id": "6a7308588dc1ce9b75a382c9",
+    "centerId": "6a706558066881716418357f",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-08-05T09:54:32.805Z",
+    "updatedAt": "2026-08-05T09:54:32.805Z"
+  },
+  {
+    "_id": "6af1ecb8fa8795e54e865107",
+    "centerId": "6a706558066881716418357f",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.0"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-09T15:54:32.805Z",
+    "updatedAt": "2026-11-09T15:54:32.805Z"
+  },
+  {
+    "_id": "6a7f10084ad8e04219fba25d",
+    "centerId": "6a7f10080667bfd48320a904",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-08-14T12:54:32.805Z",
+    "updatedAt": "2026-08-14T12:54:32.805Z"
+  },
+  {
+    "_id": "6a81b308778ae443ba7beb23",
+    "centerId": "6a7f10080667bfd48320a904",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-02"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-08-16T12:54:32.805Z",
+    "updatedAt": "2026-08-16T12:54:32.805Z"
+  },
+  {
+    "_id": "6afb27381c2d1b5cbc8cc004",
+    "centerId": "6a7f10080667bfd48320a904",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.1"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-16T15:54:32.805Z",
+    "updatedAt": "2026-11-16T15:54:32.805Z"
+  },
+  {
+    "_id": "6adb83380da745b400256963",
+    "centerId": "6a7f10080667bfd48320a904",
+    "kind": "status_changed",
+    "category": "general",
+    "params": {
+      "status": "inactive",
+      "reason": "To‘lov o‘z vaqtida qilinmadi"
+    },
+    "actorId": "65a000000000000000000001",
+    "createdAt": "2026-10-23T15:54:32.805Z",
+    "updatedAt": "2026-10-23T15:54:32.805Z"
+  },
+  {
+    "_id": "6a929e488255a7cee263dfd2",
+    "centerId": "6a929e48feb534d9e21061fe",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-08-29T08:54:32.805Z",
+    "updatedAt": "2026-08-29T08:54:32.805Z"
+  },
+  {
+    "_id": "6a954148f0e9730cc6ef8749",
+    "centerId": "6a929e48feb534d9e21061fe",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-fra-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-08-31T08:54:32.805Z",
+    "updatedAt": "2026-08-31T08:54:32.805Z"
+  },
+  {
+    "_id": "6b05b3385803e213620aafac",
+    "centerId": "6a929e48feb534d9e21061fe",
+    "kind": "technical_updated",
+    "category": "technical",
+    "params": {
+      "version": "2.4.1"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-11-24T15:54:32.805Z",
+    "updatedAt": "2026-11-24T15:54:32.805Z"
+  },
+  {
+    "_id": "6aa181387c3b798f18ad134d",
+    "centerId": "6aa18138ded2b452453ae284",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-09-09T15:54:32.805Z",
+    "updatedAt": "2026-09-09T15:54:32.805Z"
+  },
+  {
+    "_id": "6aa4243827d4b851f6027a76",
+    "centerId": "6aa18138ded2b452453ae284",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-ams-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-09-11T15:54:32.805Z",
+    "updatedAt": "2026-09-11T15:54:32.805Z"
+  },
+  {
+    "_id": "6ab2a4b846f6ca61ac85653c",
+    "centerId": "6ab2a4b8b3cbf7043c58deaf",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-09-22T15:54:32.805Z",
+    "updatedAt": "2026-09-22T15:54:32.805Z"
+  },
+  {
+    "_id": "6ab699383e8f8013a76465ea",
+    "centerId": "6ab2a4b8b3cbf7043c58deaf",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-09-25T15:54:32.805Z",
+    "updatedAt": "2026-09-25T15:54:32.805Z"
+  },
+  {
+    "_id": "6ac50ba84cd8ef6374ec9741",
+    "centerId": "6ac50ba8be3e651f7feae007",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-10-06T14:54:32.805Z",
+    "updatedAt": "2026-10-06T14:54:32.805Z"
+  },
+  {
+    "_id": "6ac90028790e21a94d36b465",
+    "centerId": "6ac50ba8be3e651f7feae007",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-nue-01"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-10-09T14:54:32.805Z",
+    "updatedAt": "2026-10-09T14:54:32.805Z"
+  },
+  {
+    "_id": "6ad489483f8b12ff33abe2b5",
+    "centerId": "6ad48948671acd6dfc8f1a98",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000004",
+    "createdAt": "2026-10-18T08:54:32.805Z",
+    "updatedAt": "2026-10-18T08:54:32.805Z"
+  },
+  {
+    "_id": "6ad5dac8ebcbf4338b66f6eb",
+    "centerId": "6ad48948671acd6dfc8f1a98",
+    "kind": "server_changed",
+    "category": "technical",
+    "params": {
+      "server": "vps-hel-02"
+    },
+    "actorId": "65a000000000000000000002",
+    "createdAt": "2026-10-19T08:54:32.805Z",
+    "updatedAt": "2026-10-19T08:54:32.805Z"
+  },
+  {
+    "_id": "6b06943815807bc57975991d",
+    "centerId": "6b069438db8abb6cc9ad4bd5",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000005",
+    "createdAt": "2026-11-25T07:54:32.805Z",
+    "updatedAt": "2026-11-25T07:54:32.805Z"
+  },
+  {
+    "_id": "6b0ab2e80c53ecf2ffa0a54f",
+    "centerId": "6b0ab2e8b656d4e3783cb916",
+    "kind": "created",
+    "category": "general",
+    "params": {},
+    "actorId": "65a000000000000000000003",
+    "createdAt": "2026-11-28T10:54:32.805Z",
+    "updatedAt": "2026-11-28T10:54:32.805Z"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "staff_access",
+    "delegatedTo": null,
+    "delegatedAt": null,
+    "delegatedById": null
+  },
+  {
+    "_id": "telegram",
+    "connected": true,
+    "botUsername": "demo_crm_panel_bot",
+    "connectedAt": "2026-11-29T15:54:32.805Z",
+    "lastTestAt": null,
+    "chats": [
+      {
+        "_id": "6b0c4ab885af44653cf5d98e",
+        "title": "IT bo‘limi",
+        "chatId": "-1000000000001",
+        "isActive": true,
+        "kinds": [
+          "server_offline",
+          "server_warning",
+          "ssl_expiring",
+          "ssl_expired",
+          "domain_expiring",
+          "domain_expired",
+          "dns_error",
+          "crm_down",
+          "setup_pending"
+        ],
+        "createdAt": "2026-11-29T15:54:32.805Z",
+        "updatedAt": "2026-11-29T15:54:32.805Z"
+      },
+      {
+        "_id": "6b0c4ab853fe9e75e229ff02",
+        "title": "Sotuv bo‘limi",
+        "chatId": "-1000000000002",
+        "isActive": true,
+        "kinds": [
+          "lead_overdue",
+          "lead_due_today",
+          "service_expiring",
+          "service_expired"
+        ],
+        "createdAt": "2026-11-29T15:54:32.805Z",
+        "updatedAt": "2026-11-29T15:54:32.805Z"
+      }
+    ]
+  }
+]

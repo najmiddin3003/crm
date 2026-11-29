@@ -1,0 +1,965 @@
+[
+  {
+    "_id": "6a0071f80bfb3267ab11cea3",
+    "leadId": "6a0071f8e8dc0d42a8e5a7aa",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-05-10T11:54:32.805Z",
+    "updatedAt": "2026-05-10T11:54:32.805Z"
+  },
+  {
+    "_id": "6a085af8a5fae5a94bb94e39",
+    "leadId": "6a0071f8e8dc0d42a8e5a7aa",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-05-16T11:54:32.805Z",
+    "updatedAt": "2026-05-16T11:54:32.805Z"
+  },
+  {
+    "_id": "6a2bf378771d0da0eb6e56a9",
+    "leadId": "6a0071f8e8dc0d42a8e5a7aa",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-06-12T11:54:32.805Z",
+    "updatedAt": "2026-06-12T11:54:32.805Z"
+  },
+  {
+    "_id": "6a0c6b9813435edc612797c8",
+    "leadId": "6a0c6b98710ce7097b73fa44",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-05-19T13:54:32.805Z",
+    "updatedAt": "2026-05-19T13:54:32.805Z"
+  },
+  {
+    "_id": "6a1060185109a498b8b0aead",
+    "leadId": "6a0c6b98710ce7097b73fa44",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-05-22T13:54:32.805Z",
+    "updatedAt": "2026-05-22T13:54:32.805Z"
+  },
+  {
+    "_id": "6a3a9018dda0ee48a09a2284",
+    "leadId": "6a0c6b98710ce7097b73fa44",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-06-23T13:54:32.805Z",
+    "updatedAt": "2026-06-23T13:54:32.805Z"
+  },
+  {
+    "_id": "6a3503c8b7b2230692529eda",
+    "leadId": "6a3503c82327f47d330e8155",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-06-19T08:54:32.805Z",
+    "updatedAt": "2026-06-19T08:54:32.805Z"
+  },
+  {
+    "_id": "6a3a49c887df07384888ecf1",
+    "leadId": "6a3503c82327f47d330e8155",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-06-23T08:54:32.805Z",
+    "updatedAt": "2026-06-23T08:54:32.805Z"
+  },
+  {
+    "_id": "6a4e10481ad0d7efd2571539",
+    "leadId": "6a3503c82327f47d330e8155",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-07-08T08:54:32.805Z",
+    "updatedAt": "2026-07-08T08:54:32.805Z"
+  },
+  {
+    "_id": "6a281b18409025b1d7aa4ad8",
+    "leadId": "6a281b182a5e23509de01b69",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-06-09T13:54:32.805Z",
+    "updatedAt": "2026-06-09T13:54:32.805Z"
+  },
+  {
+    "_id": "6a300418e24f1a3a6c66ec11",
+    "leadId": "6a281b182a5e23509de01b69",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-06-15T13:54:32.805Z",
+    "updatedAt": "2026-06-15T13:54:32.805Z"
+  },
+  {
+    "_id": "6a5e2898214b50bb19563005",
+    "leadId": "6a281b182a5e23509de01b69",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-07-20T13:54:32.805Z",
+    "updatedAt": "2026-07-20T13:54:32.805Z"
+  },
+  {
+    "_id": "6a3cfad82ecd4e6a96afa622",
+    "leadId": "6a3cfad806d65679547b6952",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-06-25T09:54:32.805Z",
+    "updatedAt": "2026-06-25T09:54:32.805Z"
+  },
+  {
+    "_id": "6a43925857921415fab007ce",
+    "leadId": "6a3cfad806d65679547b6952",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-06-30T09:54:32.805Z",
+    "updatedAt": "2026-06-30T09:54:32.805Z"
+  },
+  {
+    "_id": "6a706558848c8f4d83dc8e0f",
+    "leadId": "6a3cfad806d65679547b6952",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-08-03T09:54:32.805Z",
+    "updatedAt": "2026-08-03T09:54:32.805Z"
+  },
+  {
+    "_id": "6a58d488dcf4634c12b66dea",
+    "leadId": "6a58d4886ac31adc67ed5c73",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-07-16T12:54:32.805Z",
+    "updatedAt": "2026-07-16T12:54:32.805Z"
+  },
+  {
+    "_id": "6a6360881161ab8a603706f7",
+    "leadId": "6a58d4886ac31adc67ed5c73",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-07-24T12:54:32.805Z",
+    "updatedAt": "2026-07-24T12:54:32.805Z"
+  },
+  {
+    "_id": "6a7f1008c92a349b1e17bb13",
+    "leadId": "6a58d4886ac31adc67ed5c73",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-08-14T12:54:32.805Z",
+    "updatedAt": "2026-08-14T12:54:32.805Z"
+  },
+  {
+    "_id": "6a5f33c8ac2570e2070bdbe7",
+    "leadId": "6a5f33c8c2bb553c6e650b96",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-07-21T08:54:32.805Z",
+    "updatedAt": "2026-07-21T08:54:32.805Z"
+  },
+  {
+    "_id": "6a65cb48486e020d50688689",
+    "leadId": "6a5f33c8c2bb553c6e650b96",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-07-26T08:54:32.805Z",
+    "updatedAt": "2026-07-26T08:54:32.805Z"
+  },
+  {
+    "_id": "6a929e488df7018aed4cb069",
+    "leadId": "6a5f33c8c2bb553c6e650b96",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-08-29T08:54:32.805Z",
+    "updatedAt": "2026-08-29T08:54:32.805Z"
+  },
+  {
+    "_id": "6a8874b83bbf585bc8daae25",
+    "leadId": "6a8874b8de96f31c8f203c8c",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-08-21T15:54:32.805Z",
+    "updatedAt": "2026-08-21T15:54:32.805Z"
+  },
+  {
+    "_id": "6a9300b87d73bd72e11174f5",
+    "leadId": "6a8874b8de96f31c8f203c8c",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-08-29T15:54:32.805Z",
+    "updatedAt": "2026-08-29T15:54:32.805Z"
+  },
+  {
+    "_id": "6aa1813856f3d862fcfe6d3d",
+    "leadId": "6a8874b8de96f31c8f203c8c",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-09-09T15:54:32.805Z",
+    "updatedAt": "2026-09-09T15:54:32.805Z"
+  },
+  {
+    "_id": "6a9ede38fafcda94ef370687",
+    "leadId": "6a9ede3804f4dc7115f1fcb1",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-09-07T15:54:32.805Z",
+    "updatedAt": "2026-09-07T15:54:32.805Z"
+  },
+  {
+    "_id": "6aa2d2b874ed826d958866f4",
+    "leadId": "6a9ede3804f4dc7115f1fcb1",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-09-10T15:54:32.805Z",
+    "updatedAt": "2026-09-10T15:54:32.805Z"
+  },
+  {
+    "_id": "6ab2a4b8e73e14e7e700015c",
+    "leadId": "6a9ede3804f4dc7115f1fcb1",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-09-22T15:54:32.805Z",
+    "updatedAt": "2026-09-22T15:54:32.805Z"
+  },
+  {
+    "_id": "6a91a12870e2f58953c71d32",
+    "leadId": "6a91a128a6bdf6c96dcc9268",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-08-28T14:54:32.805Z",
+    "updatedAt": "2026-08-28T14:54:32.805Z"
+  },
+  {
+    "_id": "6a9595a8d7f26d125c310cd1",
+    "leadId": "6a91a128a6bdf6c96dcc9268",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-08-31T14:54:32.805Z",
+    "updatedAt": "2026-08-31T14:54:32.805Z"
+  },
+  {
+    "_id": "6ac50ba882d64393003e1e90",
+    "leadId": "6a91a128a6bdf6c96dcc9268",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-10-06T14:54:32.805Z",
+    "updatedAt": "2026-10-06T14:54:32.805Z"
+  },
+  {
+    "_id": "6a9935c8ea3a38ff4381d9c8",
+    "leadId": "6a9935c85769761c0647c109",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-09-03T08:54:32.805Z",
+    "updatedAt": "2026-09-03T08:54:32.805Z"
+  },
+  {
+    "_id": "6aa3c1c8d12e325704c89053",
+    "leadId": "6a9935c85769761c0647c109",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-09-11T08:54:32.805Z",
+    "updatedAt": "2026-09-11T08:54:32.805Z"
+  },
+  {
+    "_id": "6ad48948889b36c0fdd04561",
+    "leadId": "6a9935c85769761c0647c109",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-10-18T08:54:32.805Z",
+    "updatedAt": "2026-10-18T08:54:32.805Z"
+  },
+  {
+    "_id": "6af41f380ed6040abbfe8ca4",
+    "leadId": "6af41f383047f67125487c37",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-11T07:54:32.805Z",
+    "updatedAt": "2026-11-11T07:54:32.805Z"
+  },
+  {
+    "_id": "6af96538332ac3963a5cf235",
+    "leadId": "6af41f383047f67125487c37",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-15T07:54:32.805Z",
+    "updatedAt": "2026-11-15T07:54:32.805Z"
+  },
+  {
+    "_id": "6b069438598544dec713fc32",
+    "leadId": "6af41f383047f67125487c37",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-25T07:54:32.805Z",
+    "updatedAt": "2026-11-25T07:54:32.805Z"
+  },
+  {
+    "_id": "6af44968d90bd40cc764ff08",
+    "leadId": "6af44968faab3375ad406a2d",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-11T10:54:32.805Z",
+    "updatedAt": "2026-11-11T10:54:32.805Z"
+  },
+  {
+    "_id": "6afc3268e013e5fb2c13b2cb",
+    "leadId": "6af44968faab3375ad406a2d",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-17T10:54:32.805Z",
+    "updatedAt": "2026-11-17T10:54:32.805Z"
+  },
+  {
+    "_id": "6b0ab2e885830796766dbe68",
+    "leadId": "6af44968faab3375ad406a2d",
+    "type": "stage_change",
+    "text": "won",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-28T10:54:32.805Z",
+    "updatedAt": "2026-11-28T10:54:32.805Z"
+  },
+  {
+    "_id": "6b09373811b28a6048b00926",
+    "leadId": "6b093738069363449982694f",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-27T07:54:32.805Z",
+    "updatedAt": "2026-11-27T07:54:32.805Z"
+  },
+  {
+    "_id": "6b06cc781c6540cc4fc923ba",
+    "leadId": "6b06cc78de115bedb0607953",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-25T11:54:32.805Z",
+    "updatedAt": "2026-11-25T11:54:32.805Z"
+  },
+  {
+    "_id": "6b06da88b91f4c097522a96f",
+    "leadId": "6b06cc78de115bedb0607953",
+    "type": "note",
+    "text": "Qaror yanvar oyida qabul qilinadi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-25T12:54:32.805Z",
+    "updatedAt": "2026-11-25T12:54:32.805Z"
+  },
+  {
+    "_id": "6b094548c6c695963fe20f72",
+    "leadId": "6b094548ee7b80c1488bb397",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-27T08:54:32.805Z",
+    "updatedAt": "2026-11-27T08:54:32.805Z"
+  },
+  {
+    "_id": "6b0953583e46abec982fa941",
+    "leadId": "6b095358861e3b13d954fa87",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-27T09:54:32.805Z",
+    "updatedAt": "2026-11-27T09:54:32.805Z"
+  },
+  {
+    "_id": "6b096168afd0ecf7c0316711",
+    "leadId": "6b095358861e3b13d954fa87",
+    "type": "note",
+    "text": "Qaror yanvar oyida qabul qilinadi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-27T10:54:32.805Z",
+    "updatedAt": "2026-11-27T10:54:32.805Z"
+  },
+  {
+    "_id": "6b06a24887e0851d98ef843a",
+    "leadId": "6b06a248bf0fbeb816154817",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-25T08:54:32.805Z",
+    "updatedAt": "2026-11-25T08:54:32.805Z"
+  },
+  {
+    "_id": "6b098b98e9b5e0bddd1d4022",
+    "leadId": "6b098b98111c08e6994a5b3b",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-27T13:54:32.805Z",
+    "updatedAt": "2026-11-27T13:54:32.805Z"
+  },
+  {
+    "_id": "6b0999a8da5ce05f0e80302f",
+    "leadId": "6b098b98111c08e6994a5b3b",
+    "type": "note",
+    "text": "Qaror yanvar oyida qabul qilinadi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-27T14:54:32.805Z",
+    "updatedAt": "2026-11-27T14:54:32.805Z"
+  },
+  {
+    "_id": "6afc2458fab94928d44e6c67",
+    "leadId": "6afc2458f59a38fc078de224",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-17T09:54:32.805Z",
+    "updatedAt": "2026-11-17T09:54:32.805Z"
+  },
+  {
+    "_id": "6b0817c8b2b93b17137d8b09",
+    "leadId": "6afc2458f59a38fc078de224",
+    "type": "stage_change",
+    "text": "contacted",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-26T11:28:08.805Z",
+    "updatedAt": "2026-11-26T11:28:08.805Z"
+  },
+  {
+    "_id": "6b0825d8dcd7771a83121726",
+    "leadId": "6afc2458f59a38fc078de224",
+    "type": "note",
+    "text": "Qaror yanvar oyida qabul qilinadi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-26T12:28:08.805Z",
+    "updatedAt": "2026-11-26T12:28:08.805Z"
+  },
+  {
+    "_id": "6af1d0987ef0bd9a685704ca",
+    "leadId": "6af1d098217228b625b311c7",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-09T13:54:32.805Z",
+    "updatedAt": "2026-11-09T13:54:32.805Z"
+  },
+  {
+    "_id": "6b006090c8ad077fd16cc887",
+    "leadId": "6af1d098217228b625b311c7",
+    "type": "stage_change",
+    "text": "contacted",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-20T15:00:32.805Z",
+    "updatedAt": "2026-11-20T15:00:32.805Z"
+  },
+  {
+    "_id": "6b0461b854bbef0eacfa845c",
+    "leadId": "6b0461b8a23e1f52d2022ebe",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-23T15:54:32.805Z",
+    "updatedAt": "2026-11-23T15:54:32.805Z"
+  },
+  {
+    "_id": "6b06d57878cd9708dac2e717",
+    "leadId": "6b0461b8a23e1f52d2022ebe",
+    "type": "stage_change",
+    "text": "contacted",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-25T12:32:56.805Z",
+    "updatedAt": "2026-11-25T12:32:56.805Z"
+  },
+  {
+    "_id": "6b06e38842dfca3a1668995b",
+    "leadId": "6b0461b8a23e1f52d2022ebe",
+    "type": "note",
+    "text": "Qaror yanvar oyida qabul qilinadi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-25T13:32:56.805Z",
+    "updatedAt": "2026-11-25T13:32:56.805Z"
+  },
+  {
+    "_id": "6b040d58a4ab69dd2d858f52",
+    "leadId": "6b040d5825b448cdeafc4ab3",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-23T09:54:32.805Z",
+    "updatedAt": "2026-11-23T09:54:32.805Z"
+  },
+  {
+    "_id": "6b09bcd046fd726f3e2d9419",
+    "leadId": "6b040d5825b448cdeafc4ab3",
+    "type": "stage_change",
+    "text": "contacted",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-27T17:24:32.805Z",
+    "updatedAt": "2026-11-27T17:24:32.805Z"
+  },
+  {
+    "_id": "6af84bf8bcf07d95cf4a3bc7",
+    "leadId": "6af84bf89c8e2c5d138fa944",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-14T11:54:32.805Z",
+    "updatedAt": "2026-11-14T11:54:32.805Z"
+  },
+  {
+    "_id": "6b0717d86438be0ef545b16e",
+    "leadId": "6af84bf89c8e2c5d138fa944",
+    "type": "stage_change",
+    "text": "contacted",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-25T17:16:08.805Z",
+    "updatedAt": "2026-11-25T17:16:08.805Z"
+  },
+  {
+    "_id": "6b0725e85bd3695e8c8a34c5",
+    "leadId": "6af84bf89c8e2c5d138fa944",
+    "type": "note",
+    "text": "Hozirgi tizimdan norozi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-25T18:16:08.805Z",
+    "updatedAt": "2026-11-25T18:16:08.805Z"
+  },
+  {
+    "_id": "6af7088884a179360b0310f3",
+    "leadId": "6af7088888b812ab312bb5b1",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-13T12:54:32.805Z",
+    "updatedAt": "2026-11-13T12:54:32.805Z"
+  },
+  {
+    "_id": "6afeafb8a110fd997ec63d33",
+    "leadId": "6af7088888b812ab312bb5b1",
+    "type": "stage_change",
+    "text": "contacted",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-19T08:13:44.805Z",
+    "updatedAt": "2026-11-19T08:13:44.805Z"
+  },
+  {
+    "_id": "6afebdc867aa88c4fec9f906",
+    "leadId": "6af7088888b812ab312bb5b1",
+    "type": "note",
+    "text": "Hozirgi tizimdan norozi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-19T09:13:44.805Z",
+    "updatedAt": "2026-11-19T09:13:44.805Z"
+  },
+  {
+    "_id": "6af716983f1ac0ad293f474c",
+    "leadId": "6af71698d1dbfa02446dcf9e",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-13T13:54:32.805Z",
+    "updatedAt": "2026-11-13T13:54:32.805Z"
+  },
+  {
+    "_id": "6b053fa0ce888db152633793",
+    "leadId": "6af71698d1dbfa02446dcf9e",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-24T07:41:20.805Z",
+    "updatedAt": "2026-11-24T07:41:20.805Z"
+  },
+  {
+    "_id": "6b06912013573b7b098be5a0",
+    "leadId": "6af71698d1dbfa02446dcf9e",
+    "type": "stage_change",
+    "text": "demo",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-25T07:41:20.805Z",
+    "updatedAt": "2026-11-25T07:41:20.805Z"
+  },
+  {
+    "_id": "6afeb94867db9284025f0438",
+    "leadId": "6afeb9487a8da67ca12b300c",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-19T08:54:32.805Z",
+    "updatedAt": "2026-11-19T08:54:32.805Z"
+  },
+  {
+    "_id": "6b01e204caef3d9e2fa64ac5",
+    "leadId": "6afeb9487a8da67ca12b300c",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-21T18:25:08.805Z",
+    "updatedAt": "2026-11-21T18:25:08.805Z"
+  },
+  {
+    "_id": "6b033384dcc657c93460beae",
+    "leadId": "6afeb9487a8da67ca12b300c",
+    "type": "stage_change",
+    "text": "demo",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-22T18:25:08.805Z",
+    "updatedAt": "2026-11-22T18:25:08.805Z"
+  },
+  {
+    "_id": "6b034194ec89b54642df30aa",
+    "leadId": "6afeb9487a8da67ca12b300c",
+    "type": "note",
+    "text": "3 ta filiali bor",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-22T19:25:08.805Z",
+    "updatedAt": "2026-11-22T19:25:08.805Z"
+  },
+  {
+    "_id": "6af83de81ae495aa0a337d58",
+    "leadId": "6af83de8675952892a0b5506",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-14T10:54:32.805Z",
+    "updatedAt": "2026-11-14T10:54:32.805Z"
+  },
+  {
+    "_id": "6b089148263e1605d8920b67",
+    "leadId": "6af83de8675952892a0b5506",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-26T20:06:32.805Z",
+    "updatedAt": "2026-11-26T20:06:32.805Z"
+  },
+  {
+    "_id": "6b09e2c87d2398346f36dcaf",
+    "leadId": "6af83de8675952892a0b5506",
+    "type": "stage_change",
+    "text": "demo",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-27T20:06:32.805Z",
+    "updatedAt": "2026-11-27T20:06:32.805Z"
+  },
+  {
+    "_id": "6b09f0d85b1e7bf52b93ea32",
+    "leadId": "6af83de8675952892a0b5506",
+    "type": "note",
+    "text": "3 ta filiali bor",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-27T21:06:32.805Z",
+    "updatedAt": "2026-11-27T21:06:32.805Z"
+  },
+  {
+    "_id": "6af981582f25c3c8ddef71d6",
+    "leadId": "6af98158e3a4247e1d1ea1fd",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-15T09:54:32.805Z",
+    "updatedAt": "2026-11-15T09:54:32.805Z"
+  },
+  {
+    "_id": "6b03a5904f613803317e2f11",
+    "leadId": "6af98158e3a4247e1d1ea1fd",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-23T02:31:44.805Z",
+    "updatedAt": "2026-11-23T02:31:44.805Z"
+  },
+  {
+    "_id": "6b04f7102fa1b9cec42036f0",
+    "leadId": "6af98158e3a4247e1d1ea1fd",
+    "type": "stage_change",
+    "text": "demo",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-24T02:31:44.805Z",
+    "updatedAt": "2026-11-24T02:31:44.805Z"
+  },
+  {
+    "_id": "6b0505207b79e04188ac8a02",
+    "leadId": "6af98158e3a4247e1d1ea1fd",
+    "type": "note",
+    "text": "3 ta filiali bor",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-24T03:31:44.805Z",
+    "updatedAt": "2026-11-24T03:31:44.805Z"
+  },
+  {
+    "_id": "6ae5bad87750b4aaeafd83d3",
+    "leadId": "6ae5bad85d2b91491d5dddae",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-10-31T09:54:32.805Z",
+    "updatedAt": "2026-10-31T09:54:32.805Z"
+  },
+  {
+    "_id": "6b03a590898a76f3067f7d92",
+    "leadId": "6ae5bad85d2b91491d5dddae",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-23T02:31:44.805Z",
+    "updatedAt": "2026-11-23T02:31:44.805Z"
+  },
+  {
+    "_id": "6b04f710a0980a6915d4eb2e",
+    "leadId": "6ae5bad85d2b91491d5dddae",
+    "type": "stage_change",
+    "text": "demo",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-24T02:31:44.805Z",
+    "updatedAt": "2026-11-24T02:31:44.805Z"
+  },
+  {
+    "_id": "6ae84fc89b8aa46102a581a5",
+    "leadId": "6ae84fc8fdf557b8a3334b33",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-02T08:54:32.805Z",
+    "updatedAt": "2026-11-02T08:54:32.805Z"
+  },
+  {
+    "_id": "6af4aa7080877dc35dfb74c1",
+    "leadId": "6ae84fc8fdf557b8a3334b33",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-11T17:48:32.805Z",
+    "updatedAt": "2026-11-11T17:48:32.805Z"
+  },
+  {
+    "_id": "6af5fbf04f24657b63129bfd",
+    "leadId": "6ae84fc8fdf557b8a3334b33",
+    "type": "stage_change",
+    "text": "negotiation",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-12T17:48:32.805Z",
+    "updatedAt": "2026-11-12T17:48:32.805Z"
+  },
+  {
+    "_id": "6ae09f08abaacb9776b84a3f",
+    "leadId": "6ae09f08816bd09023b020fa",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-10-27T12:54:32.805Z",
+    "updatedAt": "2026-10-27T12:54:32.805Z"
+  },
+  {
+    "_id": "6b000e4c528d53651231bde6",
+    "leadId": "6ae09f08816bd09023b020fa",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-20T09:09:32.805Z",
+    "updatedAt": "2026-11-20T09:09:32.805Z"
+  },
+  {
+    "_id": "6b015fcc703a6748c4320eaa",
+    "leadId": "6ae09f08816bd09023b020fa",
+    "type": "stage_change",
+    "text": "negotiation",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-21T09:09:32.805Z",
+    "updatedAt": "2026-11-21T09:09:32.805Z"
+  },
+  {
+    "_id": "6ae84fc8606946ea254b2807",
+    "leadId": "6ae84fc8f72bd470bf229eb7",
+    "type": "call",
+    "text": "Birinchi qo‘ng‘iroq, qiziqish bildirdi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-02T08:54:32.805Z",
+    "updatedAt": "2026-11-02T08:54:32.805Z"
+  },
+  {
+    "_id": "6af3961cdf3c381ff27a39cf",
+    "leadId": "6ae84fc8f72bd470bf229eb7",
+    "type": "demo",
+    "text": "Tizim imkoniyatlari ko‘rsatildi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-10T22:09:32.805Z",
+    "updatedAt": "2026-11-10T22:09:32.805Z"
+  },
+  {
+    "_id": "6af4e79c008fb1e6a8a662b5",
+    "leadId": "6ae84fc8f72bd470bf229eb7",
+    "type": "stage_change",
+    "text": "negotiation",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-11T22:09:32.805Z",
+    "updatedAt": "2026-11-11T22:09:32.805Z"
+  },
+  {
+    "_id": "6af4f5ac791af7aa7851ea89",
+    "leadId": "6ae84fc8f72bd470bf229eb7",
+    "type": "note",
+    "text": "Hozirgi tizimdan norozi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-11T23:09:32.805Z",
+    "updatedAt": "2026-11-11T23:09:32.805Z"
+  },
+  {
+    "_id": "6ad0f7384a2885e590c80995",
+    "leadId": "6ad0f7381f8456936ae9fba6",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-10-15T15:54:32.805Z",
+    "updatedAt": "2026-10-15T15:54:32.805Z"
+  },
+  {
+    "_id": "6b050a78fcb00301faf9a032",
+    "leadId": "6ad0f7381f8456936ae9fba6",
+    "type": "demo",
+    "text": "Onlayn demo o‘tkazildi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-24T03:54:32.805Z",
+    "updatedAt": "2026-11-24T03:54:32.805Z"
+  },
+  {
+    "_id": "6b065bf80ff779d83ea92906",
+    "leadId": "6ad0f7381f8456936ae9fba6",
+    "type": "stage_change",
+    "text": "negotiation",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-25T03:54:32.805Z",
+    "updatedAt": "2026-11-25T03:54:32.805Z"
+  },
+  {
+    "_id": "6b066a0855f31305cc9c9e23",
+    "leadId": "6ad0f7381f8456936ae9fba6",
+    "type": "note",
+    "text": "3 ta filiali bor",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-25T04:54:32.805Z",
+    "updatedAt": "2026-11-25T04:54:32.805Z"
+  },
+  {
+    "_id": "6ab001b8abac672b251b5558",
+    "leadId": "6ab001b82cc38a0ff99924c7",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-09-20T15:54:32.805Z",
+    "updatedAt": "2026-09-20T15:54:32.805Z"
+  },
+  {
+    "_id": "6ad313384f1d430eab45cc76",
+    "leadId": "6ab001b82cc38a0ff99924c7",
+    "type": "stage_change",
+    "text": "lost",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-10-17T06:18:32.805Z",
+    "updatedAt": "2026-10-17T06:18:32.805Z"
+  },
+  {
+    "_id": "6af5a8f8ae361b252e5224b1",
+    "leadId": "6af5a8f8acc77cba449f7209",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-12T11:54:32.805Z",
+    "updatedAt": "2026-11-12T11:54:32.805Z"
+  },
+  {
+    "_id": "6afe7c88cd5e48c75a302dac",
+    "leadId": "6af5a8f8acc77cba449f7209",
+    "type": "stage_change",
+    "text": "lost",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-19T04:35:20.805Z",
+    "updatedAt": "2026-11-19T04:35:20.805Z"
+  },
+  {
+    "_id": "6afe8a98c3a14b7196cc4094",
+    "leadId": "6af5a8f8acc77cba449f7209",
+    "type": "note",
+    "text": "3 ta filiali bor",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-11-19T05:35:20.805Z",
+    "updatedAt": "2026-11-19T05:35:20.805Z"
+  },
+  {
+    "_id": "6aba7fa8dddf6991b1e72822",
+    "leadId": "6aba7fa881a127ab71ed093e",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-09-28T14:54:32.805Z",
+    "updatedAt": "2026-09-28T14:54:32.805Z"
+  },
+  {
+    "_id": "6ae77c2455b9bd57501fb441",
+    "leadId": "6aba7fa881a127ab71ed093e",
+    "type": "stage_change",
+    "text": "lost",
+    "authorId": "65a000000000000000000005",
+    "createdAt": "2026-11-01T17:51:32.805Z",
+    "updatedAt": "2026-11-01T17:51:32.805Z"
+  },
+  {
+    "_id": "6ac7aea875888fdc33f9fdcc",
+    "leadId": "6ac7aea83b94f2847e0ff8ae",
+    "type": "call",
+    "text": "Narxlar haqida so‘radi",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-10-08T14:54:32.805Z",
+    "updatedAt": "2026-10-08T14:54:32.805Z"
+  },
+  {
+    "_id": "6af4474cdf376c22a104cd27",
+    "leadId": "6ac7aea83b94f2847e0ff8ae",
+    "type": "stage_change",
+    "text": "lost",
+    "authorId": "65a000000000000000000003",
+    "createdAt": "2026-11-11T10:45:32.805Z",
+    "updatedAt": "2026-11-11T10:45:32.805Z"
+  },
+  {
+    "_id": "6a7db0780d8bfe28ad8af503",
+    "leadId": "6a7db07840626fee9b422566",
+    "type": "call",
+    "text": "Qayta qo‘ng‘iroq qilishni so‘radi",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-08-13T11:54:32.805Z",
+    "updatedAt": "2026-08-13T11:54:32.805Z"
+  },
+  {
+    "_id": "6ac7d7b850003388837fec9e",
+    "leadId": "6a7db07840626fee9b422566",
+    "type": "stage_change",
+    "text": "lost",
+    "authorId": "65a000000000000000000004",
+    "createdAt": "2026-10-08T17:49:44.805Z",
+    "updatedAt": "2026-10-08T17:49:44.805Z"
+  }
+]
