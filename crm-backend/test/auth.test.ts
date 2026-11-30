@@ -296,8 +296,12 @@ describe("login urinishlari cheklovi", () => {
   it("parallel yuborilgan urinishlar ham chegaradan o'tmaydi (parol faqat chegaragacha tekshiriladi)", async () => {
     const replies = await Promise.all(Array.from({ length: LIMITS.perAccount * 4 }, () => login("sotuv3@demo.test", "xato")))
     const statuses = replies.map((reply) => reply.status)
-    assert.equal(statuses.filter((status) => status === 401).length, LIMITS.perAccount, statuses.join(","))
-    assert.equal(statuses.filter((status) => status === 429).length, LIMITS.perAccount * 3)
+    // Hisoblagichlar (hisob, IP, email) alohida oshadi: parallel so'rovlarda IP yoki email chegarasi
+    // ba'zan avvalroq yopiladi — o'tganlar chegaradan KAM bo'lishi mumkin, ko'p — hech qachon.
+    const passed = statuses.filter((status) => status === 401).length
+    assert.ok(passed <= LIMITS.perAccount, statuses.join(","))
+    assert.equal(statuses.filter((status) => status === 429).length, statuses.length - passed, statuses.join(","))
+    assert.equal((await login("sotuv3@demo.test")).status, 429)
   })
 
   describe("proxy orqasida (har xil IP)", () => {

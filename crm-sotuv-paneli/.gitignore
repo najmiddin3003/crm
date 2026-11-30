@@ -13,8 +13,10 @@
 # testing
 /coverage
 
-# next.js
+# next.js (.next-new, .next-old — serverda yangilash paytida, deploy/scripts/update.sh)
 /.next/
+/.next-new/
+/.next-old/
 /out/
 
 # production

@@ -8,6 +8,10 @@ import type { NextConfig } from "next";
 const apiProxyTarget = process.env.API_PROXY_TARGET?.trim().replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
+  // Serverda yangilash: yangi build alohida papkaga yig'iladi, ishlab turgan panel to'xtamaydi
+  // (deploy/scripts/update.sh). Odatda — standart `.next`.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
   async rewrites() {

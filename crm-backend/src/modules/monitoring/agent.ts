@@ -57,7 +57,8 @@ export async function ingestMetrics(key: string, body: unknown, now = new Date()
   if (!server) throw new AppError("unauthorized")
   const input = parseOrThrow(agentMetricsSchema, body)
   const elapsed = server.lastCheckedAt ? now.getTime() - server.lastCheckedAt.getTime() : Infinity
-  if (elapsed >= 0 && elapsed < AGENT_MIN_INTERVAL_MS) throw new AppError("too_many_requests")
+  // Ikki tomonga: parallel so'rov `now` olingandan keyin yozib ulgursa, farq manfiy bo'ladi.
+  if (Math.abs(elapsed) < AGENT_MIN_INTERVAL_MS) throw new AppError("too_many_requests")
 
   const usage = { cpu: round1(input.cpu), ram: round1(input.ram), disk: round1(input.disk) }
   const status = server.status === "maintenance" ? "maintenance" : statusFromUsage(usage)

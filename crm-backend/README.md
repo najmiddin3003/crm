@@ -43,8 +43,17 @@ Atlas yoki VPS bazasi: `.env` dagi `MONGODB_URI` ni almashtirish kifoya (manzil 
 | `npm run db:seed` | Demo ma'lumotlarni bo'sh bazaga yuklash (`-- --reset` — qaytadan, `-- --keep-dates` — sanalarni surmasdan) |
 | `npm run db:indexes` | Sxemalardagi indekslarni yaratish (production'da har deploydan keyin) |
 | `npm run agent:key -- <server nomi>` | Server metrika agenti uchun kalit (bir marta ko'rsatiladi; `--revoke` — bekor qilish) |
+| `npm run user -- create-director --email … --name "…" --phone "…"` | Birinchi direktor (yangi bazada) |
+| `npm run user -- set-password <email>` | Xodimga parol berish yoki almashtirish (sessiyalari yopiladi) |
 | `npm test` | Barcha testlar (vaqtinchalik baza o'zi ko'tariladi va o'chiriladi) |
 | `npm run typecheck` | TypeScript tiplarini tekshirish |
+
+Parol faqat shu buyruq orqali beriladi (panelda parol yo'q): klaviaturadan ikki marta so'raladi va
+ekranda ko'rinmaydi; kamida 10 belgi. Panelda qo'shilgan xodim parol berilmaguncha kira olmaydi.
+
+## Serverga o'rnatish
+
+VPS, pm2, nginx + HTTPS, zaxira va yangilash — [deploy/README.md](../deploy/README.md).
 
 ## Muhit o'zgaruvchilari
 
