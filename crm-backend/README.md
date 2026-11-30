@@ -63,14 +63,16 @@ src/
 │   ├── mongo.ts     # MongoDB ulanishi, ping, mongodb+srv uchun DNS
 │   ├── models.ts    # Barcha modellar ro'yxati, indekslarni yaratish
 │   ├── seed.ts      # Demo ma'lumotlarni yuklash (tekshiruv + bitta tranzaksiya)
+│   ├── transaction.ts # withTransaction — yozuvlar birga yoziladi yoki hech biri
 │   └── schema-helpers.ts
-├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors), cookies.ts
-├── lib/logger.ts    # pino, maxfiy maydonlar yashiriladi
+├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors), cookies.ts,
+│                    # list-query.ts (sahifalash, saralash), ids.ts (ObjectId parametrlar)
+├── lib/             # logger.ts (pino, maxfiy maydonlar yashiriladi), text.ts (qidiruv, telefon, o'zbek alifbosi)
 ├── routes/health.ts # GET /api/health
 └── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
     ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
     ├── users/           # user, staff-activity, staff-access
-    ├── centers/         # center, center-activity
+    ├── centers/         # center, center-activity + API: routes → schemas → service → view
     ├── infrastructure/  # server, domain, it-task
     ├── sales/           # lead, lead-activity
     ├── finance/         # transaction
@@ -116,6 +118,32 @@ Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi, sessi
 - **Ruxsat** — har so'rovda `req.auth` (xodim + samarali ruxsatlar: rol + topshirilgan huquq).
   Yo'llarda: `requireAuth` yoki `requirePermission("finance:view", ...)` — kirmagan 401, ruxsatsiz 403.
   Rol nomi bo'yicha tekshirilmaydi, faqat ruxsat bo'yicha (`src/config/rbac.ts`).
+
+## Markazlar (`/api/centers`)
+
+| So'rov | Ruxsat |
+|---|---|
+| `GET /`, `/stats`, `/filter-options`, `/:id`, `/:id/activity` | `centers:view:all` yoki `centers:view:own` |
+| `POST /` | `centers:create` (sotuv) |
+| `PATCH /:id` | `centers:edit:own` — faqat o'z markazi |
+| `PUT /:id/service` | `centers:service:manage` (istalgan) yoki `centers:edit:own` (o'ziniki) |
+| `PATCH /:id/technical` | `centers:technical:manage` (IT) |
+| `POST /:id/status` | `centers:toggle-status` (direktor), noaktiv qilishda sabab majburiy |
+
+- **Ko'rinish doirasi** — `view:own` bo'lsa faqat `managerId` o'zi bo'lgan markazlar; boshqa markaz → `404`.
+- **Javob qismlari ruxsatga bog'liq**: `contact`, `business` (menejer, izoh), `technical` (server, domen,
+  SSL) — ruxsat bo'lmasa javobda umuman yo'q. Qidiruv maydonlari ham shunga qarab (domen bo'yicha
+  qidiruv faqat texnik ruxsat bilan); texnik filtr (`crmStatus`, `serverId`) ruxsatsiz → `403`.
+- **Ro'yxat**: `page`, `pageSize` (≤100), `search`, `sortBy` (`name`, `city`, `connectedAt`, `serviceEndDate`),
+  `sortOrder`, filtrlar. Nom va shahar o'zbek alifbosi bo'yicha saralanadi (O‘, G‘, Sh, Ch — Z dan keyin):
+  MongoDB'da "uz" saralash yo'qligi uchun bu ilovada qilinadi. Sahifa oshib ketsa — oxirgi sahifa.
+- **Hisoblanadigan holatlar** saqlanmaydi: xizmat muddati (30 kun qolsa — "tugayapti"), domen (30 kun),
+  SSL (14 kun).
+- **Yozuvlar tranzaksiyada**: yangi markaz + tarix + IT'ga sozlash vazifasi (3 kun muddat) birga yoziladi.
+  Tarixga faqat haqiqiy o'zgarish yoziladi (muddat uzaytirildi, server almashdi, versiya, holat).
+- Server biriktirilganda CRM holati `pending` bo'lsa, server holatidan olinadi (`warning` → `degraded`);
+  haqiqiy tekshiruv — monitoring bosqichida.
+- `managerId`, `status` kabi maydonlarni tana orqali o'zgartirib bo'lmaydi (sxemada yo'q — tashlanadi).
 
 ## Qoidalar
 

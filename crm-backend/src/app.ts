@@ -14,6 +14,7 @@ import { errorHandler, notFoundHandler } from "./http/error-handler.ts"
 import { authRouter } from "./modules/auth/auth.routes.ts"
 import type { LoginLimiter } from "./modules/auth/login-limiter.ts"
 import { sessionMiddleware } from "./modules/auth/middleware.ts"
+import { centersRouter } from "./modules/centers/center.routes.ts"
 import { healthRouter } from "./routes/health.ts"
 
 const fullUrl = (req: { url?: string; originalUrl?: string }) => req.originalUrl ?? req.url
@@ -81,6 +82,7 @@ export function createApp({
   api.use("/health", healthRouter({ checkDb }))
   api.use(sessionMiddleware({ cookieSecure }))
   api.use("/auth", authRouter({ cookieSecure, limiter: loginLimiter }))
+  api.use("/centers", centersRouter())
 
   app.use("/api", api)
   app.use(notFoundHandler)
