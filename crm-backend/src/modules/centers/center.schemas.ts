@@ -53,10 +53,13 @@ const contactSchema = z.object({
   email: optionalText(z.string().max(254).regex(EMAIL)).transform((value) => value?.toLowerCase() ?? null),
 })
 
+/** Veb-sayt: bo'sh — null, aks holda http(s) manzil (lidni markazga aylantirishda ham). */
+export const websiteSchema = optionalText(z.string().max(200).regex(URL_PATTERN))
+
 const centerFields = {
   name: text(2, 120),
   city: text(2, 60),
-  website: optionalText(z.string().max(200).regex(URL_PATTERN)),
+  website: websiteSchema,
   contact: contactSchema,
   service: servicePeriodSchema,
   notes: optionalText(z.string().max(500)),

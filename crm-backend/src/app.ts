@@ -16,6 +16,7 @@ import type { LoginLimiter } from "./modules/auth/login-limiter.ts"
 import { sessionMiddleware } from "./modules/auth/middleware.ts"
 import { centersRouter } from "./modules/centers/center.routes.ts"
 import { infrastructureRouter } from "./modules/infrastructure/infrastructure.routes.ts"
+import { salesRouter } from "./modules/sales/sales.routes.ts"
 import { healthRouter } from "./routes/health.ts"
 
 const fullUrl = (req: { url?: string; originalUrl?: string }) => req.originalUrl ?? req.url
@@ -84,6 +85,7 @@ export function createApp({
   api.use(sessionMiddleware({ cookieSecure }))
   api.use("/auth", authRouter({ cookieSecure, limiter: loginLimiter }))
   api.use("/centers", centersRouter())
+  api.use("/leads", salesRouter())
   api.use(infrastructureRouter())
 
   app.use("/api", api)

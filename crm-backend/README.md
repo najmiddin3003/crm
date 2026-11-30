@@ -67,14 +67,15 @@ src/
 │   └── schema-helpers.ts
 ├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors), cookies.ts,
 │                    # list-query.ts (sahifalash, saralash), ids.ts (ObjectId parametrlar)
-├── lib/             # logger.ts (pino, maxfiy maydonlar yashiriladi), text.ts (qidiruv, telefon, o'zbek alifbosi)
+├── lib/             # logger.ts (pino, maxfiy maydonlar yashiriladi), text.ts (qidiruv, telefon, o'zbek alifbosi),
+│                    # datetime.ts (Toshkent kuni va oyi chegaralari)
 ├── routes/health.ts # GET /api/health
 └── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
     ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
     ├── users/           # user, staff-activity, staff-access
     ├── centers/         # center, center-activity + API: routes → schemas → service → view
     ├── infrastructure/  # server, domain, it-task + API (serverlar, domenlar, vazifalar, monitoring)
-    ├── sales/           # lead, lead-activity
+    ├── sales/           # lead, lead-activity + API (lidlar, bosqichlar, statistika, sotildi → markaz)
     ├── finance/         # transaction
     ├── settings/        # telegram-settings
     └── notifications/   # bildirishnoma turlari
@@ -164,6 +165,30 @@ Faqat IT xodimi: o'qish — `infrastructure:view`, o'zgartirish — `infrastruct
 - **Metrikalar hozircha demo**: serverlarda yig'uvchi agent yo'q, shuning uchun `metrics.ts` panel
   bilan bir xil deterministik qiymat beradi. Haqiqiy monitoring ulanganda faqat shu fayl almashadi.
 - Serverlar soni kichik — markazlar soni va saralash ilovada; domen va vazifalar — bazada (sahifalab).
+
+## Sotuv (`/api/leads`)
+
+| So'rov | Ruxsat |
+|---|---|
+| `GET /`, `/stats`, `/:id`, `/:id/activities` | `leads:view:all` (direktor) yoki `leads:view:own` (sotuv) |
+| `GET /manager-stats` | `leads:view:all` |
+| `POST /`, `PATCH /:id`, `POST /:id/stage`, `POST /:id/activities` | `leads:manage:own` — faqat o'z lidi |
+| `POST /:id/convert` | `leads:manage:own` + `centers:create` |
+
+- **Ko'rinish doirasi** — menejer faqat o'z lidlarini ko'radi, boshqasi → `404`; direktor hammasini
+  faqat ko'radi (o'zgartirishga `403`). `managerId` filtri doirani kengaytirmaydi.
+- **Ro'yxat**: `search` (markaz, mas'ul shaxs, telefon, shahar), `stage`, `source`, `managerId`,
+  `nextActionBefore`; `sortBy`: `stageChangedAt` (standart), `createdAt`, `centerName`, `dealAmount`,
+  `nextActionDueAt`. Bo'sh qiymatlar (summa, keyingi qadam) har doim oxirida.
+- **Bosqichlar**: `POST /:id/stage { stage, lostReason }` — "Rad etildi" uchun sabab majburiy,
+  keyingi qadam tozalanadi. "Sotildi" bu yo'l bilan emas, faqat `convert` orqali. Har o'zgarish
+  tarixga yoziladi.
+- **Sotildi → markaz** (`POST /:id/convert { service, website, dealAmount }`) — bitta tranzaksiyada:
+  markaz (lid ma'lumotlaridan) + markaz tarixi + IT'ga sozlash vazifasi + lid `won` + lid tarixi.
+  Markaz ma'lumoti xato bo'lsa hech narsa yozilmaydi; ikki marta bosilsa ham bitta markaz yaratiladi (`409`).
+- **Statistika** (`/stats`, doiraga qarab): bosqichlar bo'yicha soni, ochiq lidlar summasi, shu oy
+  sotilganlar (soni, summasi), konversiya (sotildi / (sotildi + rad etildi)), muddati o'tgan keyingi
+  qadamlar (Toshkent kalendar kuni bo'yicha). `/manager-stats` — menejerlar reytingi.
 
 ## Qoidalar
 
