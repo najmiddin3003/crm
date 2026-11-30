@@ -129,8 +129,21 @@
   saqlanmaydi (state → submit → tozalash, `useLayoutEffect` cleanup).
 - Testlarda qat’iy `waitForTimeout` o‘rniga shartni kutish (`until`) — mock kechikishi o‘zgaruvchan.
 - Backend ulash: `docs/API.md` (shartnoma), `services/core/http.ts` (HTTP mijoz, cookie, xato → AppError),
-  namuna adapterlar `auth.api.ts`, `centers.api.ts`; `createApiServices()` — ulanmagan modul `notConnected()`.
-  Backend manzili faqat `.env.local` da (`NEXT_PUBLIC_API_URL`), loyihada saqlanmaydi.
+  barcha modullarda `*.api.ts` adapter (`createApiServices()`, `NEXT_PUBLIC_DATA_SOURCE=api`).
+  Backend manzili faqat `.env.local` da (`NEXT_PUBLIC_API_URL`, `API_PROXY_TARGET`), loyihada saqlanmaydi.
+- Xato kodlari (panel ↔ backend bir xil): 400/422 `validation`, 401 `unauthorized`, 403 `forbidden`,
+  404 `not_found`, 409 `conflict`, 429 `too_many_requests`, 502/503/504 `unavailable` (tashqi xizmat —
+  masalan Telegram — javob bermadi; backend `TelegramUnavailableError` → `AppError("unavailable")`, 500 emas).
+  Yangi kod qo‘shilsa: `services/core/errors.ts`, `http.ts`, `i18n/.../errors.ts`, `docs/API.md` va
+  backend `http/errors.ts` + README — hammasi birga.
+- 401 — global: `providers/query-provider.tsx` istalgan query/mutatsiyada `unauthorized` bo‘lsa demo
+  cookie'larni tozalab `/login?next=<joriy manzil>` ga o‘tkazadi (login sahifasining o‘zida emas).
+  Komponentda 401 ni alohida ushlama.
+- Har muvaffaqiyatli mutatsiyadan keyin bildirishnomalar qayta so‘raladi; kerak bo‘lmasa (chiqish)
+  `meta: { skipNotificationsRefresh: true }`.
+- To‘liq tizim sinovi (backend + MongoDB + panel API rejimida): demo kirish tugmalari va
+  "Demo ma’lumotlarni tiklash" API rejimida yo‘q — testda login formasi; baza kontekstlar orasida
+  saqlanadi — har to‘plamdan oldin `npm run db:seed -- --reset`. Telegram bot faqat haqiqiy token bilan ulanadi.
 - Demo nusxa: `npm run demo:export` → `src/constants/data.ts` + `demo-data/*.json` (ilova ishlatmaydi).
   Seed o‘zgarsa — qayta eksport qilish.
 - Grafiklar: recharts 3.8.0 (aniq versiya, shadcn chart bilan mos). Grafik qilishdan oldin `dataviz`
