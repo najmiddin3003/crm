@@ -17,7 +17,7 @@ import { normalizeUzPhone, searchRegex, uzCollator } from "../src/lib/text.ts"
 import { decryptSecret, encryptSecret } from "../src/lib/secret-box.ts"
 import { getServiceState, serviceStateCondition } from "../src/modules/centers/service-state.ts"
 import { forEachLimit } from "../src/lib/concurrency.ts"
-import { createProbes } from "../src/modules/monitoring/probes.ts"
+import { createProbes, isPrivateAddress } from "../src/modules/monitoring/probes.ts"
 import { NOTIFICATION_KINDS } from "../src/modules/notifications/constants.ts"
 import { notificationText } from "../src/modules/notifications/texts.ts"
 import { createTelegramClient, TelegramUnavailableError } from "../src/modules/settings/telegram-client.ts"
@@ -196,7 +196,7 @@ describe("monitoring yordamchilari", () => {
     await new Promise<void>((resolve) => http.listen(0, "127.0.0.1", resolve))
     const { port } = http.address() as AddressInfo
     try {
-      const probes = createProbes({ timeoutMs: 2_000 })
+      const probes = createProbes({ timeoutMs: 2_000, allowPrivateNetworks: true })
       const redirect = await probes.http(`http://127.0.0.1:${port}/login`)
       assert.equal(redirect?.status, 302)
       assert.ok(redirect.ms >= 0)
@@ -204,7 +204,37 @@ describe("monitoring yordamchilari", () => {
     } finally {
       await new Promise((resolve) => http.close(resolve))
     }
-    assert.equal(await createProbes({ timeoutMs: 2_000 }).http(`http://127.0.0.1:${port}/`), null)
+    assert.equal(await createProbes({ timeoutMs: 2_000, allowPrivateNetworks: true }).http(`http://127.0.0.1:${port}/`), null)
+  })
+
+  it("SSRF: ichki tarmoqdagi server tekshirilmaydi (IP ham, unga ko'rsatgan domen ham)", async () => {
+    let hits = 0
+    const http = createServer((_req, res) => {
+      hits += 1
+      res.writeHead(200).end("ichki")
+    })
+    await new Promise<void>((resolve) => http.listen(0, "127.0.0.1", resolve))
+    const { port } = http.address() as AddressInfo
+    try {
+      const probes = createProbes({ timeoutMs: 2_000 })
+      assert.equal(await probes.http(`http://127.0.0.1:${port}/`), null)
+      assert.equal(await probes.http(`http://localhost:${port}/`), null)
+      assert.equal(await probes.http(`http://[::ffff:127.0.0.1]:${port}/`), null)
+      assert.equal(await probes.tls("127.0.0.1"), null)
+      assert.equal(await probes.tls("localhost"), null)
+      assert.equal(hits, 0)
+    } finally {
+      await new Promise((resolve) => http.close(resolve))
+    }
+  })
+
+  it("ichki manzillar ro'yxati", () => {
+    for (const address of ["127.0.0.1", "10.1.2.3", "172.20.0.1", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "::1", "fd00::1", "fe80::1", "::ffff:10.0.0.1"]) {
+      assert.equal(isPrivateAddress(address), true, address)
+    }
+    for (const address of ["8.8.8.8", "203.0.113.10", "2001:4860:4860::8888", "domen.test"]) {
+      assert.equal(isPrivateAddress(address), false, address)
+    }
   })
 
   it("bir vaqtda ko'pi bilan N ta", async () => {

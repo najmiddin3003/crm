@@ -55,22 +55,19 @@ export function authRouter({ cookieSecure, limiter = createLoginLimiter() }: Aut
     const { email, password } = parseOrThrow(loginSchema, req.body)
     const ip = req.ip ?? "unknown"
 
-    const retryAfter = await limiter.retryAfter(email, ip)
-    if (retryAfter !== null) {
-      res.setHeader("Retry-After", String(retryAfter))
+    const ticket = await limiter.attempt(email, ip)
+    if (ticket.retryAfter !== null) {
+      res.setHeader("Retry-After", String(ticket.retryAfter))
       throw new AppError("too_many_requests")
     }
 
     const user = await User.findOne({ email }).select("+passwordHash").lean()
     // Hisob yo'q bo'lsa ham parol tekshiruvi bajariladi — email borligi javob vaqtidan bilinmaydi.
     const valid = await verifyPassword(password, user?.passwordHash)
-    if (!user || !valid) {
-      await limiter.recordFailure(email, ip)
-      throw new AppError("unauthorized")
-    }
+    if (!user || !valid) throw new AppError("unauthorized")
     if (!user.isActive) throw new AppError("forbidden")
 
-    await limiter.reset(email)
+    await ticket.succeed()
     // Shu brauzerdagi oldingi sessiya bekor qilinadi (bir brauzer — bitta sessiya).
     const previous = readSessionToken(req)
     if (previous) await deleteSession(previous)

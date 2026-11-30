@@ -258,6 +258,8 @@ describe("server agenti", () => {
       body: JSON.stringify(body),
     })
   const metrics = { cpu: 42.36, ram: 61, disk: 70, uptimeSeconds: 3600 }
+  /** Keyingi metrika darhol qabul qilinsin (oraliq cheklovini testda kutmaslik uchun). */
+  const allowNext = () => Server.updateOne({ _id: serverId }, { $set: { lastCheckedAt: days(-1) } })
 
   it("kalitsiz yoki noto'g'ri kalit — 401; noto'g'ri qiymat — 400", async () => {
     assert.equal((await post(metrics)).status, 401)
@@ -270,6 +272,7 @@ describe("server agenti", () => {
   })
 
   it("metrika qabul qilinadi: yuklama, holat va tarix; kalit hech qayerda qaytmaydi", async () => {
+    await allowNext()
     const response = await post(metrics, `Bearer ${key}`)
     assert.equal(response.status, 204)
     const record = (await Server.findById(serverId).lean())!
@@ -285,15 +288,26 @@ describe("server agenti", () => {
   })
 
   it("yuqori yuklama — warning (o'zgarish vaqti bilan); texnik ishdagi server holati o'zgarmaydi", async () => {
+    await allowNext()
     await post({ ...metrics, cpu: 91 }, `Bearer ${key}`)
     const warning = (await Server.findById(serverId).lean())!
     assert.equal(warning.status, "warning")
     assert.ok(warning.statusChangedAt)
 
     await Server.updateOne({ _id: serverId }, { $set: { status: "maintenance" } })
+    await allowNext()
     await post(metrics, `Bearer ${key}`)
     assert.equal((await Server.findById(serverId).lean())!.status, "maintenance")
     await Server.updateOne({ _id: serverId }, { $set: { status: "online" } })
+  })
+
+  it("bitta kalitdan juda tez-tez (yoki bir vaqtda) — 429, ortiqcha yozuv yo'q", async () => {
+    await allowNext()
+    const before = await ServerMetric.countDocuments({ serverId })
+    const statuses = (await Promise.all(Array.from({ length: 5 }, () => post(metrics, `Bearer ${key}`)))).map((r) => r.status)
+    assert.deepEqual(statuses.toSorted(), [204, 429, 429, 429, 429])
+    assert.equal((await post(metrics, `Bearer ${key}`)).status, 429)
+    assert.equal(await ServerMetric.countDocuments({ serverId }), before + 1)
   })
 
   it("grafik: agentli server — haqiqiy qiymatlar (bo'lak bo'yicha o'rtacha), agentsiz — demo", async () => {

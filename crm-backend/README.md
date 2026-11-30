@@ -134,11 +134,38 @@ Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi, sessi
   JWT emas: xodim bloklansa yoki chiqsa, sessiya darhol yaroqsiz.
 - **Parol** — `node:crypto` scrypt (N=2^15, r=8, p=3), parametrlar xesh ichida. `passwordHash`
   javobga hech qachon chiqmaydi (`select: false` + `toJSON`). Email yo'q bo'lsa ham javob vaqti bir xil.
-- **Urinishlar cheklovi** — 15 daqiqada bitta email'ga 5 ta, bitta IP'dan 20 ta xato → `429` +
-  `Retry-After`. Hisoblagich bazada, server qayta ishga tushsa ham saqlanadi.
+- **Urinishlar cheklovi** — 15 daqiqada: bitta email'ga bitta IP'dan 5 ta, bitta IP'dan 20 ta, bitta
+  email'ga barcha IP'lardan 50 ta → `429` + `Retry-After`. Begona odam xato parol bilan direktorni
+  bloklay olmaydi — faqat o'z IP'sini. Urinish parol tekshirilishidan oldin atomik band qilinadi
+  (parallel so'rovlar ham chegaradan o'tmaydi), muvaffaqiyatli kirish hisobdan chiqariladi.
+  Hisoblagich bazada, server qayta ishga tushsa ham saqlanadi. Parol xeshi bir vaqtda ko'pi bilan 2 ta
+  hisoblanadi — hujum paytida ham server boshqa so'rovlarga javob beradi.
 - **Ruxsat** — har so'rovda `req.auth` (xodim + samarali ruxsatlar: rol + topshirilgan huquq).
   Yo'llarda: `requireAuth` yoki `requirePermission("finance:view", ...)` — kirmagan 401, ruxsatsiz 403.
   Rol nomi bo'yicha tekshirilmaydi, faqat ruxsat bo'yicha (`src/config/rbac.ts`).
+  Boshqa menejerning yozuvi — `404` (borligi ham bilinmaydi). Barcha yo'llar × rollar
+  `test/access-matrix.test.ts` da tekshiriladi; yangi yo'l matritsaga qo'shilmasa test yiqiladi.
+
+## Xavfsizlik
+
+- **CSRF** — asosiy himoya `SameSite=Lax` cookie. Qo'shimcha: o'zgartiruvchi so'rov (POST/PUT/PATCH/
+  DELETE) `Sec-Fetch-Site: cross-site` yoki `same-site` bo'lsa — `403` (qo'shni subdomen ham panel
+  nomidan so'rov yubora olmaydi). Sarlavha yo'q eski brauzerda `Origin` — `PANEL_URL` bilan
+  solishtiriladi. curl va monitoring agenti bu sarlavhalarni yubormaydi — ular o'tadi.
+- **Kiritilgan ma'lumot** — barcha tana va query Zod orqali (ortiqcha maydonlar tashlanadi), query
+  faqat oddiy satrlar (`?a[$gt]=` bazaga yetmaydi), qidiruv regex'i ekranlanadi va 100 belgi bilan cheklangan.
+- **Monitoring (SSRF)** — CRM va SSL tekshiruvi ichki tarmoqqa ulanmaydi: domen 127.0.0.1, 10.x,
+  172.16–31.x, 192.168.x, 169.254.x (bulut metadata), 100.64.x yoki IPv6 ichki manzilga ko'rsatsa —
+  "javob yo'q". Manzil ulanish paytida tekshiriladi, DNS javobini almashtirib aylanib o'tib bo'lmaydi.
+- **Loglar** — faqat metod, yo'l (query'siz: qidiruvda telefon, ism bo'lishi mumkin), holat va IP.
+  Cookie, `Authorization`, parol va token maydonlari yozilmaydi.
+- **Ishga tushishda ogohlantirish** (`src/config/env.ts` → `deploymentWarnings`): production'da
+  `TRUST_PROXY=0` (nginx orqasida hamma bitta IP bo'lib ko'rinadi), Secure bo'lmagan cookie, tashqariga
+  ochiq development rejimi, `PANEL_URL` yo'qligi.
+- **Umumiy so'rovlar cheklovi** (har bir IP'ga) — nginx'da (`limit_req`), deploy bosqichida.
+- **Qabul qilingan cheklovlar**: oyna qat'iy 15 daqiqalik (chegarada ikki baravar urinish mumkin);
+  panel domeni ostida begona subdomen bo'lmasligi kerak (u `crm_session` nomli cookie o'rnatib qo'yishi
+  mumkin) — kelajakda `__Host-` prefiksi.
 
 ## Markazlar (`/api/centers`)
 
@@ -332,7 +359,8 @@ Har bir VPS da cron orqali har daqiqada CPU / RAM / Disk yuklamasini yuboradi
 ```
 
 - So'rov: `Authorization: Bearer crm_agent_…`, tana `{ cpu, ram, disk, uptimeSeconds }` (foiz 0–100).
-  Noma'lum kalit → `401`, noto'g'ri qiymat → `400`, muvaffaqiyat → `204`.
+  Noma'lum kalit → `401`, noto'g'ri qiymat → `400`, muvaffaqiyat → `204`. Bitta serverdan 10 soniyada
+  bittadan ko'p → `429` (kalit sizib chiqsa ham bazani to'ldirib bo'lmaydi).
 - Server holati yuklamadan: CPU yoki RAM ≥ 85% yoki disk ≥ 90% → `warning`, aks holda `online`.
   Texnik ishdagi (`maintenance`) server holati o'zgartirilmaydi.
 - Agent ulangandan keyin `GET /servers/:id/metrics` shu serverning haqiqiy qiymatlarini beradi.

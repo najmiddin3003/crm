@@ -7,6 +7,8 @@
  */
 import { randomBytes, scrypt, timingSafeEqual } from "node:crypto"
 
+import { createSemaphore } from "../../lib/concurrency.ts"
+
 export interface ScryptParams {
   N: number
   r: number
@@ -19,12 +21,21 @@ const KEY_LENGTH = 64
 const SALT_LENGTH = 16
 const PREFIX = "scrypt"
 
+/**
+ * Bir vaqtda ko'pi bilan 2 ta xesh: thread pool (standart 4 ta) to'liq band bo'lmaydi — login'ga
+ * hujum paytida ham DNS, fayl va boshqa so'rovlar ishlayveradi (login navbatda kutadi).
+ */
+const limitHashing = createSemaphore(2)
+
 function derive(password: string, salt: Buffer, { N, r, p }: ScryptParams): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    // maxmem: standart 32 MB N=2^15, r=8 uchun yetmaydi (128·N·r = aynan 32 MB).
-    const options = { N, r, p, maxmem: 256 * N * r }
-    scrypt(password.normalize("NFKC"), salt, KEY_LENGTH, options, (error, key) => (error ? reject(error) : resolve(key)))
-  })
+  return limitHashing(
+    () =>
+      new Promise((resolve, reject) => {
+        // maxmem: standart 32 MB N=2^15, r=8 uchun yetmaydi (128·N·r = aynan 32 MB).
+        const options = { N, r, p, maxmem: 256 * N * r }
+        scrypt(password.normalize("NFKC"), salt, KEY_LENGTH, options, (error, key) => (error ? reject(error) : resolve(key)))
+      })
+  )
 }
 
 interface ParsedHash {

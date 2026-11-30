@@ -74,3 +74,35 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
   }
   return result.data
 }
+
+/** Sessiya cookie'si faqat HTTPS orqali: `COOKIE_SECURE`, berilmasa — production'da. */
+export function isCookieSecure(env: Env): boolean {
+  return env.COOKIE_SECURE ?? env.NODE_ENV === "production"
+}
+
+const LOOPBACK_HOSTS = new Set(["127.0.0.1", "::1", "localhost"])
+
+/**
+ * Xavfsizlikka ta'sir qiladigan, lekin serverni to'xtatmaydigan sozlash xatolari — ishga tushishda
+ * logga ogohlantirish bo'lib chiqadi (deploy paytida ko'zdan qochmasin).
+ */
+export function deploymentWarnings(env: Env): string[] {
+  const warnings: string[] = []
+  const exposed = env.TRUST_PROXY > 0 || !LOOPBACK_HOSTS.has(env.HOST)
+  if (env.NODE_ENV === "production" && env.TRUST_PROXY === 0) {
+    warnings.push(
+      "TRUST_PROXY=0: nginx orqasida barcha so'rovlar bitta IP'dan ko'rinadi va login cheklovi hammani birga bloklaydi. " +
+        "nginx bilan — TRUST_PROXY=1 (nginx X-Forwarded-For sarlavhasini qo'yishi kerak)"
+    )
+  }
+  if ((env.NODE_ENV === "production" || exposed) && !isCookieSecure(env)) {
+    warnings.push("Sessiya cookie'si Secure emas: HTTPS bilan ishlaganda NODE_ENV=production yoki COOKIE_SECURE=true bo'lsin")
+  }
+  if (env.NODE_ENV !== "production" && exposed) {
+    warnings.push("NODE_ENV=production berilmagan: server tashqariga ochiq, lekin development rejimida ishlayapti")
+  }
+  if (env.NODE_ENV === "production" && !env.PANEL_URL) {
+    warnings.push("PANEL_URL berilmagan: eski brauzerlar uchun Origin tekshiruvi (CSRF) va Telegram havolalari o'chiq")
+  }
+  return warnings
+}

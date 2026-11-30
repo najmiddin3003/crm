@@ -20,6 +20,8 @@ import { Server } from "../infrastructure/server.model.ts"
 
 const KEY_PREFIX = "crm_agent_"
 export const AGENT_SILENCE_MS = 5 * 60_000
+/** Bitta serverdan metrikalar orasidagi eng qisqa vaqt (agent — har daqiqada; kalit sizib chiqsa ham bazani to'ldirib bo'lmaydi). */
+export const AGENT_MIN_INTERVAL_MS = 10_000
 
 /** Yuklama chegaralari: shundan oshsa server `warning`. */
 export const LOAD_WARNING = { cpu: 85, ram: 85, disk: 90 } as const
@@ -51,19 +53,21 @@ export function parseAgentKey(header: string | undefined): string | null {
 
 /** Avval kalit (noma'lum — 401), keyin qiymatlar (noto'g'ri — 400). */
 export async function ingestMetrics(key: string, body: unknown, now = new Date()): Promise<void> {
-  const server = await Server.findOne({ agentKeyHash: hashAgentKey(key) }, { status: 1 }).lean()
+  const server = await Server.findOne({ agentKeyHash: hashAgentKey(key) }, { status: 1, lastCheckedAt: 1 }).lean()
   if (!server) throw new AppError("unauthorized")
   const input = parseOrThrow(agentMetricsSchema, body)
+  const elapsed = server.lastCheckedAt ? now.getTime() - server.lastCheckedAt.getTime() : Infinity
+  if (elapsed >= 0 && elapsed < AGENT_MIN_INTERVAL_MS) throw new AppError("too_many_requests")
 
   const usage = { cpu: round1(input.cpu), ram: round1(input.ram), disk: round1(input.disk) }
   const status = server.status === "maintenance" ? "maintenance" : statusFromUsage(usage)
   const set: Record<string, unknown> = { usage, uptimeSeconds: input.uptimeSeconds, lastCheckedAt: now, status }
   if (status !== server.status) set.statusChangedAt = now
 
-  await Promise.all([
-    Server.updateOne({ _id: server._id }, { $set: set }, { timestamps: false }),
-    ServerMetric.create({ serverId: server._id, timestamp: now, ...usage }),
-  ])
+  // Faqat o'qilgan holat o'zgarmagan bo'lsa: bir vaqtda kelgan ikki so'rovdan bittasi o'tadi.
+  const updated = await Server.updateOne({ _id: server._id, lastCheckedAt: server.lastCheckedAt }, { $set: set }, { timestamps: false })
+  if (updated.matchedCount === 0) throw new AppError("too_many_requests")
+  await ServerMetric.create({ serverId: server._id, timestamp: now, ...usage })
 }
 
 /** Agenti bor, lekin 5 daqiqadan beri metrika yubormagan serverlar — `offline`. */

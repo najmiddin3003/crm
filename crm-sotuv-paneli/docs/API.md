@@ -86,7 +86,8 @@ Ma’lumot darajasidagi qoidalar:
 
 Sessiya — httpOnly cookie `crm_session` (`SameSite=Lax`, production'da `Secure`). Bazada tokenning
 o‘zi emas, xeshi saqlanadi; faol bo‘lmasa 7 kunda, har holda 30 kunda tugaydi. Xodim bloklansa —
-keyingi so‘rovdayoq 401. Login: bitta email'ga 15 daqiqada 5 ta, bitta IP'dan 20 ta xato urinish.
+keyingi so‘rovdayoq 401. Login: 15 daqiqada bitta email'ga bitta IP'dan 5 ta, bitta IP'dan 20 ta, bitta
+email'ga jami 50 ta urinish. O‘zgartiruvchi so‘rov boshqa saytdan (`Sec-Fetch-Site: cross-site`/`same-site`) → 403.
 
 ### Markazlar (`CentersService`) — `src/modules/centers/types.ts`
 

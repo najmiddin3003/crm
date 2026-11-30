@@ -25,7 +25,7 @@ import { listen, silentLogger, type TestServer } from "./helpers/server.ts"
 
 const DEMO_DIR = fileURLToPath(new URL("../../crm-sotuv-paneli/demo-data", import.meta.url))
 const MINUTE_MS = 60_000
-const LIMITS = { windowMs: 15 * MINUTE_MS, perEmail: 3, perIp: 6 }
+const LIMITS = { windowMs: 15 * MINUTE_MS, perAccount: 3, perIp: 6, perEmail: 5 }
 
 let mongo: TestMongo
 let server: TestServer
@@ -271,7 +271,7 @@ describe("sessiya muddati", () => {
 
 describe("login urinishlari cheklovi", () => {
   it("bitta email'ga ko'p xato — 429 va Retry-After, to'g'ri parol ham rad; boshqa email ishlaydi", async () => {
-    for (let i = 0; i < LIMITS.perEmail; i++) assert.equal((await login("sotuv1@demo.test", "xato")).status, 401)
+    for (let i = 0; i < LIMITS.perAccount; i++) assert.equal((await login("sotuv1@demo.test", "xato")).status, 401)
     const blocked = await login("sotuv1@demo.test")
     assert.equal(blocked.status, 429)
     assert.deepEqual(blocked.body, { code: "too_many_requests" })
@@ -282,15 +282,56 @@ describe("login urinishlari cheklovi", () => {
   })
 
   it("muvaffaqiyatli kirish email hisoblagichini tozalaydi", async () => {
-    for (let i = 0; i < LIMITS.perEmail - 1; i++) await login("sotuv2@demo.test", "xato")
+    for (let i = 0; i < LIMITS.perAccount - 1; i++) await login("sotuv2@demo.test", "xato")
     assert.equal((await login("sotuv2@demo.test")).status, 200)
-    for (let i = 0; i < LIMITS.perEmail - 1; i++) await login("sotuv2@demo.test", "xato")
+    for (let i = 0; i < LIMITS.perAccount - 1; i++) await login("sotuv2@demo.test", "xato")
     assert.equal((await login("sotuv2@demo.test")).status, 200)
   })
 
   it("bitta IP'dan turli email'lar bilan ko'p xato — 429", async () => {
     for (let i = 0; i < LIMITS.perIp; i++) assert.equal((await login(`yoq${i}@demo.test`, "xato")).status, 401)
     assert.equal((await login("direktor@demo.test")).status, 429)
+  })
+
+  it("parallel yuborilgan urinishlar ham chegaradan o'tmaydi (parol faqat chegaragacha tekshiriladi)", async () => {
+    const replies = await Promise.all(Array.from({ length: LIMITS.perAccount * 4 }, () => login("sotuv3@demo.test", "xato")))
+    const statuses = replies.map((reply) => reply.status)
+    assert.equal(statuses.filter((status) => status === 401).length, LIMITS.perAccount, statuses.join(","))
+    assert.equal(statuses.filter((status) => status === 429).length, LIMITS.perAccount * 3)
+  })
+
+  describe("proxy orqasida (har xil IP)", () => {
+    let proxied: TestServer
+    before(async () => {
+      const app = createApp({ logger: silentLogger, checkDb: async () => true, trustProxy: 1, loginLimiter: createLoginLimiter(LIMITS) })
+      proxied = await listen(app)
+    })
+    after(async () => {
+      await proxied?.close()
+    })
+
+    const loginFrom = async (ip: string, email: string, password = DEMO_PASSWORD) => {
+      const response = await fetch(`${proxied.url}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Forwarded-For": ip },
+        body: JSON.stringify({ email, password }),
+      })
+      await response.body?.cancel()
+      return response.status
+    }
+
+    it("begona IP'dan xatolar egasini bloklamaydi", async () => {
+      for (let i = 0; i < LIMITS.perAccount; i++) assert.equal(await loginFrom("203.0.113.10", "direktor@demo.test", "xato"), 401)
+      assert.equal(await loginFrom("203.0.113.10", "direktor@demo.test"), 429)
+      assert.equal(await loginFrom("198.51.100.20", "direktor@demo.test"), 200)
+    })
+
+    it("ko'p IP'dan bitta email'ga taqsimlangan hujum — email bo'yicha umumiy chegara", async () => {
+      for (let i = 0; i < LIMITS.perEmail; i++) {
+        assert.equal(await loginFrom(`203.0.113.${20 + i}`, "it@demo.test", "xato"), 401)
+      }
+      assert.equal(await loginFrom("198.51.100.30", "it@demo.test"), 429)
+    })
   })
 
   it("noto'g'ri formatdagi so'rov hisoblanmaydi", async () => {

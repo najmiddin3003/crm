@@ -10,6 +10,7 @@ import type { Logger } from "pino"
 import { pinoHttp } from "pino-http"
 
 import { pingMongo } from "./db/mongo.ts"
+import { csrfGuard } from "./http/csrf.ts"
 import { errorHandler, notFoundHandler } from "./http/error-handler.ts"
 import { authRouter } from "./modules/auth/auth.routes.ts"
 import type { LoginLimiter } from "./modules/auth/login-limiter.ts"
@@ -25,7 +26,9 @@ import { createTelegramClient, type TelegramClient } from "./modules/settings/te
 import { usersRouter } from "./modules/users/users.routes.ts"
 import { healthRouter } from "./routes/health.ts"
 
-const fullUrl = (req: { url?: string; originalUrl?: string }) => req.originalUrl ?? req.url
+/** Logga faqat yo'l yoziladi: query'da qidiruv matni (ism, telefon) bo'lishi mumkin. */
+const pathOnly = (url: string | undefined) => (url ?? "").split("?")[0]
+const fullPath = (req: { url?: string; originalUrl?: string }) => pathOnly(req.originalUrl ?? req.url)
 
 export interface AppOptions {
   logger: Logger
@@ -41,6 +44,8 @@ export interface AppOptions {
   telegram?: TelegramClient
   /** Bot tokenini shifrlash kaliti (`SETTINGS_ENCRYPTION_KEY`). */
   encryptionKey?: Buffer
+  /** Panel manzili (`PANEL_URL`): `Sec-Fetch-Site` yubormaydigan eski brauzerlar uchun `Origin` tekshiruvi. */
+  panelUrl?: string
 }
 
 export function createApp({
@@ -51,6 +56,7 @@ export function createApp({
   loginLimiter,
   telegram = createTelegramClient(),
   encryptionKey,
+  panelUrl,
 }: AppOptions): Express {
   const app = express()
   app.set("trust proxy", trustProxy)
@@ -69,14 +75,14 @@ export function createApp({
       customLogLevel: (_req, res, error) =>
         error || res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "warn" : "info",
       // originalUrl: router ichida `req.url` qisqaradi (`/api/auth/login` → `/login`).
-      customSuccessMessage: (req, res) => `${req.method} ${fullUrl(req)} ${res.statusCode}`,
-      customErrorMessage: (req, res) => `${req.method} ${fullUrl(req)} ${res.statusCode}`,
+      customSuccessMessage: (req, res) => `${req.method} ${fullPath(req)} ${res.statusCode}`,
+      customErrorMessage: (req, res) => `${req.method} ${fullPath(req)} ${res.statusCode}`,
       // Ixcham log: sarlavhalar (cookie, user-agent) yozilmaydi.
       serializers: {
         req: (req: { id: unknown; method: string; url: string; remoteAddress?: string }) => ({
           id: req.id,
           method: req.method,
-          url: req.url,
+          url: pathOnly(req.url),
           ip: req.remoteAddress,
         }),
         res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
@@ -93,6 +99,7 @@ export function createApp({
     res.setHeader("Cache-Control", "no-store")
     next()
   })
+  api.use(csrfGuard({ panelUrl }))
   api.use("/health", healthRouter({ checkDb }))
   api.use(sessionMiddleware({ cookieSecure }))
   api.use("/auth", authRouter({ cookieSecure, limiter: loginLimiter }))

@@ -4,7 +4,7 @@
  * keyin baza ulanishi yopiladi.
  */
 import { createApp } from "./app.ts"
-import { loadEnv, type Env } from "./config/env.ts"
+import { deploymentWarnings, isCookieSecure, loadEnv, type Env } from "./config/env.ts"
 import { connectMongo, disconnectMongo } from "./db/mongo.ts"
 import { createJobs } from "./jobs/index.ts"
 import { startScheduler, type Scheduler } from "./jobs/scheduler.ts"
@@ -24,6 +24,7 @@ async function main() {
   }
 
   const logger = createLogger(env)
+  for (const warning of deploymentWarnings(env)) logger.warn(warning)
   try {
     await connectMongo({
       uri: env.MONGODB_URI,
@@ -42,8 +43,9 @@ async function main() {
     logger,
     telegram,
     trustProxy: env.TRUST_PROXY,
-    cookieSecure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
+    cookieSecure: isCookieSecure(env),
     encryptionKey: env.SETTINGS_ENCRYPTION_KEY,
+    panelUrl: env.PANEL_URL,
   })
   const server = app.listen(env.PORT, env.HOST, (error) => {
     if (error) {

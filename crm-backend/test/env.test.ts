@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { loadEnv } from "../src/config/env.ts"
+import { deploymentWarnings, isCookieSecure, loadEnv } from "../src/config/env.ts"
 
 const LOCAL_URI = "mongodb://127.0.0.1:27027/?replicaSet=rs0"
 
@@ -66,5 +66,36 @@ describe("loadEnv", () => {
     assert.throws(() => loadEnv({ MONGODB_URI: LOCAL_URI, JOBS_ENABLED: "yes" }), /JOBS_ENABLED/)
     assert.equal(loadEnv({ MONGODB_URI: LOCAL_URI, PANEL_URL: "https://panel.demo.test/" }).PANEL_URL, "https://panel.demo.test")
     assert.throws(() => loadEnv({ MONGODB_URI: LOCAL_URI, PANEL_URL: "ftp://panel.demo.test" }), /PANEL_URL/)
+  })
+})
+
+describe("deploymentWarnings", () => {
+  const env = (extra: Record<string, string> = {}) => loadEnv({ MONGODB_URI: "mongodb://127.0.0.1:27027", ...extra })
+  const PROD = { NODE_ENV: "production", TRUST_PROXY: "1", PANEL_URL: "https://panel.markaz.test" }
+
+  it("to'g'ri production (nginx orqasida) va lokal ishga tushirish — ogohlantirish yo'q", () => {
+    assert.deepEqual(deploymentWarnings(env(PROD)), [])
+    assert.deepEqual(deploymentWarnings(env()), [])
+    assert.equal(isCookieSecure(env(PROD)), true)
+    assert.equal(isCookieSecure(env()), false)
+  })
+
+  it("production'da TRUST_PROXY=0 — login cheklovi haqida", () => {
+    const warnings = deploymentWarnings(env({ ...PROD, TRUST_PROXY: "0" }))
+    assert.equal(warnings.length, 1)
+    assert.match(warnings[0]!, /TRUST_PROXY=0/)
+  })
+
+  it("NODE_ENV unutilgan, lekin proxy orqasida — cookie Secure emas va development rejimi", () => {
+    const warnings = deploymentWarnings(env({ TRUST_PROXY: "1" }))
+    assert.equal(warnings.length, 2)
+    assert.match(warnings.join(" | "), /Secure emas/)
+    assert.match(warnings.join(" | "), /development/)
+  })
+
+  it("production'da COOKIE_SECURE=false yoki PANEL_URL yo'q", () => {
+    assert.match(deploymentWarnings(env({ ...PROD, COOKIE_SECURE: "false" })).join(" | "), /Secure emas/)
+    const { PANEL_URL: _panelUrl, ...noPanel } = PROD
+    assert.match(deploymentWarnings(env(noPanel)).join(" | "), /PANEL_URL/)
   })
 })
