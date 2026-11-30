@@ -139,13 +139,20 @@ export async function removeTelegramChat(id: Types.ObjectId): Promise<TelegramVi
 
 // --- Sinov xabari ---
 
+/** Ishlatishga tayyor bot: ochilgan token va aktiv chatlar. Ulanmagan yoki token ochilmasa — `null`. */
+export async function loadBot(
+  encryptionKey: Buffer | undefined
+): Promise<{ token: string; chats: TelegramChatRecord[] } | null> {
+  const settings = await loadSettings(true)
+  const token = isConnected(settings) && encryptionKey ? decryptSecret(settings.tokenCipher!, encryptionKey) : null
+  return token ? { token, chats: settings.chats.filter((chat) => chat.isActive) } : null
+}
+
 /** Har bir aktiv chatga sinov xabari. Natija — muvaffaqiyatli yuborilganlar soni. */
 export async function sendTelegramTest(deps: SettingsDeps, now = new Date()): Promise<{ sentTo: number }> {
-  const settings = await loadSettings(true)
-  const token =
-    isConnected(settings) && deps.encryptionKey ? decryptSecret(settings.tokenCipher!, deps.encryptionKey) : null
-  if (!token) throw new AppError("conflict", undefined, { telegram: "not_connected" })
-  const active = settings.chats.filter((chat) => chat.isActive)
+  const bot = await loadBot(deps.encryptionKey)
+  if (!bot) throw new AppError("conflict", undefined, { telegram: "not_connected" })
+  const { token, chats: active } = bot
   if (active.length === 0) throw new AppError("conflict", undefined, { chats: "empty" })
 
   const results = await Promise.all(active.map((chat) => deps.telegram.sendMessage(token, chat.chatId, TEST_MESSAGE)))

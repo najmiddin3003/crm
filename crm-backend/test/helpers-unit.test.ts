@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import { createServer } from "node:http"
+import type { AddressInfo } from "node:net"
 import { describe, it } from "node:test"
 
 import { pageWindow } from "../src/http/list-query.ts"
@@ -14,6 +16,10 @@ import {
 import { normalizeUzPhone, searchRegex, uzCollator } from "../src/lib/text.ts"
 import { decryptSecret, encryptSecret } from "../src/lib/secret-box.ts"
 import { getServiceState, serviceStateCondition } from "../src/modules/centers/service-state.ts"
+import { forEachLimit } from "../src/lib/concurrency.ts"
+import { createProbes } from "../src/modules/monitoring/probes.ts"
+import { NOTIFICATION_KINDS } from "../src/modules/notifications/constants.ts"
+import { notificationText } from "../src/modules/notifications/texts.ts"
 import { createTelegramClient, TelegramUnavailableError } from "../src/modules/settings/telegram-client.ts"
 
 const DAY = 86_400_000
@@ -180,3 +186,55 @@ describe("Telegram mijozi", () => {
     assert.equal(await client(offline).sendMessage(TOKEN, "-100123", "Salom"), false)
   })
 })
+
+describe("monitoring yordamchilari", () => {
+  it("HTTP tekshiruvi: holat kodi va vaqt; yo'naltirishga ergashmaydi; javob yo'q — null", async () => {
+    const http = createServer((req, res) => {
+      if (req.url === "/login") return res.writeHead(302, { Location: "/boshqa" }).end()
+      res.writeHead(503).end("band")
+    })
+    await new Promise<void>((resolve) => http.listen(0, "127.0.0.1", resolve))
+    const { port } = http.address() as AddressInfo
+    try {
+      const probes = createProbes({ timeoutMs: 2_000 })
+      const redirect = await probes.http(`http://127.0.0.1:${port}/login`)
+      assert.equal(redirect?.status, 302)
+      assert.ok(redirect.ms >= 0)
+      assert.equal((await probes.http(`http://127.0.0.1:${port}/`))?.status, 503)
+    } finally {
+      await new Promise((resolve) => http.close(resolve))
+    }
+    assert.equal(await createProbes({ timeoutMs: 2_000 }).http(`http://127.0.0.1:${port}/`), null)
+  })
+
+  it("bir vaqtda ko'pi bilan N ta", async () => {
+    let active = 0
+    let peak = 0
+    const done: number[] = []
+    await forEachLimit([1, 2, 3, 4, 5, 6, 7], 3, async (item) => {
+      active += 1
+      peak = Math.max(peak, active)
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      done.push(item)
+      active -= 1
+    })
+    assert.equal(peak, 3)
+    assert.deepEqual(done.sort(), [1, 2, 3, 4, 5, 6, 7])
+  })
+
+  it("bildirishnoma matni — panel lug'atidagi shablon", () => {
+    assert.equal(
+      notificationText("server_warning", { server: "vps-fra-01", cpu: "87", ram: "91" }),
+      "vps-fra-01 — yuklama yuqori (CPU 87%, RAM 91%)"
+    )
+    assert.equal(notificationText("lead_overdue", { lead: "Ziyo", action: "Qo'ng'iroq" }), "Ziyo — «Qo'ng'iroq» muddati o‘tdi")
+  })
+
+  it("Telegram shablonlari panel lug'ati bilan aynan bir xil", async () => {
+    const url = new URL("../../crm-sotuv-paneli/src/i18n/locales/uz/notifications.ts", import.meta.url)
+    const { notifications } = (await import(url.href)) as { notifications: { kinds: Record<string, string> } }
+    assert.deepEqual(Object.keys(notifications.kinds).sort(), [...NOTIFICATION_KINDS].sort())
+    for (const kind of NOTIFICATION_KINDS) assert.equal(notificationText(kind, {}), notifications.kinds[kind], kind)
+  })
+})
+

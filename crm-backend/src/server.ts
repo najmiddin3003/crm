@@ -6,7 +6,11 @@
 import { createApp } from "./app.ts"
 import { loadEnv, type Env } from "./config/env.ts"
 import { connectMongo, disconnectMongo } from "./db/mongo.ts"
+import { createJobs } from "./jobs/index.ts"
+import { startScheduler, type Scheduler } from "./jobs/scheduler.ts"
 import { createLogger } from "./lib/logger.ts"
+import { createProbes } from "./modules/monitoring/probes.ts"
+import { createTelegramClient } from "./modules/settings/telegram-client.ts"
 
 const SHUTDOWN_TIMEOUT_MS = 10_000
 
@@ -33,8 +37,10 @@ async function main() {
     process.exit(1)
   }
 
+  const telegram = createTelegramClient()
   const app = createApp({
     logger,
+    telegram,
     trustProxy: env.TRUST_PROXY,
     cookieSecure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
     encryptionKey: env.SETTINGS_ENCRYPTION_KEY,
@@ -47,6 +53,19 @@ async function main() {
     logger.info(`Backend tayyor: http://${env.HOST}:${env.PORT}/api`)
   })
 
+  let scheduler: Scheduler | null = null
+  if (env.JOBS_ENABLED) {
+    const jobs = createJobs({
+      probes: createProbes(),
+      telegram,
+      encryptionKey: env.SETTINGS_ENCRYPTION_KEY,
+      panelUrl: env.PANEL_URL,
+    })
+    scheduler = startScheduler(jobs, { logger })
+  } else {
+    logger.info("Fon ishlari o'chiq (JOBS_ENABLED=true bilan yoqiladi)")
+  }
+
   let stopping = false
   const shutdown = (signal: NodeJS.Signals) => {
     if (stopping) return
@@ -57,7 +76,8 @@ async function main() {
       process.exit(1)
     }, SHUTDOWN_TIMEOUT_MS).unref()
     server.close(() => {
-      disconnectMongo()
+      Promise.resolve(scheduler?.stop())
+        .then(() => disconnectMongo())
         .catch((error: unknown) => logger.error({ err: error }, "Baza ulanishini yopishda xato"))
         .finally(() => process.exit(0))
     })

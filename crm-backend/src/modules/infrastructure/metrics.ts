@@ -1,11 +1,16 @@
 /**
  * Server monitoring metrikalari (CPU / RAM / Disk, foizda).
  *
- * Hozircha serverlarda yig'uvchi agent yo'q, shuning uchun qiymatlar DEMO: panelning demo rejimi
- * bilan aynan bir xil deterministik generator (crm-sotuv-paneli/src/modules/infrastructure/api/
- * infrastructure.mock.ts → generateMetrics). Bir xil vaqt nuqtasi uchun har safar bir xil qiymat.
- * Haqiqiy monitoring ulanganda faqat shu fayl almashtiriladi — API javobi o'zgarmaydi.
+ * Agent ulangan server (modules/monitoring/agent.ts) — haqiqiy qiymatlar `server_metrics` dan,
+ * har bir oraliq bo'lagi bo'yicha o'rtacha (`aggregateMetrics`); agent jim bo'lgan bo'laklar bo'sh.
+ *
+ * Agentsiz server — DEMO: panelning demo rejimi bilan aynan bir xil deterministik generator
+ * (crm-sotuv-paneli/src/modules/infrastructure/api/infrastructure.mock.ts → generateMetrics).
+ * Bir xil vaqt nuqtasi uchun har safar bir xil qiymat.
  */
+import type { Types } from "mongoose"
+
+import { ServerMetric } from "./server-metric.model.ts"
 import type { ServerRecord } from "./server.model.ts"
 import type { MetricRange } from "./infrastructure.schemas.ts"
 
@@ -18,7 +23,7 @@ export interface MetricPoint {
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
-const RANGE_CONFIG: Record<MetricRange, { points: number; stepMs: number }> = {
+export const RANGE_CONFIG: Record<MetricRange, { points: number; stepMs: number }> = {
   "1h": { points: 60, stepMs: 60_000 },
   "24h": { points: 96, stepMs: 15 * 60_000 },
   "7d": { points: 168, stepMs: 60 * 60_000 },
@@ -77,4 +82,29 @@ export function generateMetrics(server: MetricServer, range: MetricRange, now = 
     const disk = clampPercent(base.disk - ((end - time) / (7 * DAY_MS)) * 1.5)
     return { timestamp: new Date(time).toISOString(), cpu, ram, disk }
   })
+}
+
+/** Agent yuborgan metrikalar: oraliq bo'laklari bo'yicha o'rtacha, eskidan yangiga. */
+export async function aggregateMetrics(serverId: Types.ObjectId, range: MetricRange, now = Date.now()): Promise<MetricPoint[]> {
+  const { points, stepMs } = RANGE_CONFIG[range]
+  const start = Math.floor(now / stepMs) * stepMs - (points - 1) * stepMs
+  const millis = { $toLong: "$timestamp" }
+  const rows = await ServerMetric.aggregate<{ _id: number; cpu: number; ram: number; disk: number }>([
+    { $match: { serverId, timestamp: { $gte: new Date(start) } } },
+    {
+      $group: {
+        _id: { $subtract: [millis, { $mod: [millis, stepMs] }] },
+        cpu: { $avg: "$cpu" },
+        ram: { $avg: "$ram" },
+        disk: { $avg: "$disk" },
+      },
+    },
+    { $sort: { _id: 1 } },
+  ])
+  return rows.map((row) => ({
+    timestamp: new Date(Number(row._id)).toISOString(),
+    cpu: clampPercent(row.cpu),
+    ram: clampPercent(row.ram),
+    disk: clampPercent(row.disk),
+  }))
 }

@@ -40,6 +40,19 @@ const envSchema = z.object({
    * Yaratish: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
    * Berilmasa — Telegram botni ulab bo'lmaydi (qolgan hammasi ishlaydi).
    */
+  /**
+   * Fon ishlari (CRM, DNS/SSL tekshiruvi, Telegram'ga xabar). Standart — o'chiq: lokal va demo bazada
+   * `.test` domenlar tekshirilib, hammasi "ishlamayapti" bo'lib qolmasligi uchun.
+   */
+  JOBS_ENABLED: z
+    .enum(["true", "false"], { error: "true yoki false" })
+    .transform((value) => value === "true")
+    .default(false),
+  /** Panel manzili (masalan, https://panel.markaz.uz) — Telegram xabarlaridagi havolalar uchun. */
+  PANEL_URL: z
+    .url({ protocol: /^https?$/, error: "http(s):// bilan boshlanadigan manzil" })
+    .transform((value) => value.replace(/\/+$/, ""))
+    .optional(),
   SETTINGS_ENCRYPTION_KEY: z
     .string()
     .transform((value) => Buffer.from(value, "base64"))

@@ -122,8 +122,10 @@ Markaz **o‘chirilmaydi** — faqat noaktiv qilinadi. Yangi markaz yaratilganda
 | GET | `/it-tasks` | `listTasks(params)` | `infrastructure:view` |
 | POST | `/it-tasks/:id/status` | `setTaskStatus(id, status)` | `infrastructure:manage` |
 
-Metrikalar: `MetricPoint[]` — `{ timestamp, cpu, ram, disk }` (foiz, 0–100). Hozircha backend ham demo qiymat
-qaytaradi (serverlarda agent yo‘q); haqiqiy monitoring ulanganda javob ko‘rinishi o‘zgarmaydi.
+Metrikalar: `MetricPoint[]` — `{ timestamp, cpu, ram, disk }` (foiz, 0–100). Metrika agenti ulangan serverda —
+haqiqiy qiymatlar (agent jim bo‘lgan bo‘laklar ro‘yxatda bo‘lmaydi, ya’ni nuqtalar soni kam bo‘lishi mumkin),
+agentsiz serverda — demo qiymatlar. Server `status`, `usage` va CRM, DNS, SSL holatlarini backend'ning fon
+ishlari yozadi (crm-backend/README.md → "Fon ishlari").
 
 ### Sotuv (`SalesService`) — `src/modules/sales/types.ts`
 

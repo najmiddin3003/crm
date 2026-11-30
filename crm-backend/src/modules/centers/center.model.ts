@@ -30,6 +30,8 @@ export interface CenterRecord {
     crmStatus: CrmStatus
     responseTimeMs: number | null
     lastCheckedAt: Date | null
+    /** CRM holati oxirgi marta o'zgargan vaqt (monitoring yozadi). */
+    statusChangedAt?: Date
   }
   createdAt: Date
   updatedAt: Date
@@ -62,6 +64,7 @@ const centerSchema = new Schema<CenterRecord>(
       crmStatus: { type: String, enum: CRM_STATUSES, required: true, default: "pending" },
       responseTimeMs: { type: Number, default: null, min: 0, validate: integer },
       lastCheckedAt: { type: Date, default: null },
+      statusChangedAt: { type: Date },
     },
   },
   collectionOptions("centers")

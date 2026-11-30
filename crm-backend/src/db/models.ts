@@ -4,6 +4,7 @@
  */
 import type { Model } from "mongoose"
 
+import { JobLock } from "../jobs/job-lock.model.ts"
 import { LoginAttempt } from "../modules/auth/login-attempt.model.ts"
 import { Session } from "../modules/auth/session.model.ts"
 import { CenterActivity } from "../modules/centers/center-activity.model.ts"
@@ -11,10 +12,12 @@ import { Center } from "../modules/centers/center.model.ts"
 import { Transaction } from "../modules/finance/transaction.model.ts"
 import { Domain } from "../modules/infrastructure/domain.model.ts"
 import { ItTask } from "../modules/infrastructure/it-task.model.ts"
+import { ServerMetric } from "../modules/infrastructure/server-metric.model.ts"
 import { Server } from "../modules/infrastructure/server.model.ts"
 import { NotificationRead } from "../modules/notifications/notification-read.model.ts"
 import { LeadActivity } from "../modules/sales/lead-activity.model.ts"
 import { Lead } from "../modules/sales/lead.model.ts"
+import { TelegramDelivery } from "../modules/settings/telegram-delivery.model.ts"
 import { TELEGRAM_SETTINGS_ID, TelegramSettings } from "../modules/settings/telegram-settings.model.ts"
 import { STAFF_ACCESS_ID, StaffAccess } from "../modules/users/staff-access.model.ts"
 import { StaffActivity } from "../modules/users/staff-activity.model.ts"
@@ -48,7 +51,14 @@ export const SETTINGS_MODELS = {
 } as const satisfies Record<string, AnyModel>
 
 /** Ish jarayonida yaratiladigan kolleksiyalar (demo-data'da yo'q, seed `--reset` da tozalaydi). */
-export const RUNTIME_MODELS = [Session, LoginAttempt, NotificationRead] as const satisfies readonly AnyModel[]
+export const RUNTIME_MODELS = [
+  Session,
+  LoginAttempt,
+  NotificationRead,
+  TelegramDelivery,
+  JobLock,
+  ServerMetric,
+] as const satisfies readonly AnyModel[]
 
 export const ALL_MODELS: readonly AnyModel[] = [
   ...Object.values(COLLECTION_MODELS),

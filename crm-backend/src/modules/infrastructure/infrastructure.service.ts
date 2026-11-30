@@ -25,7 +25,7 @@ import type {
   TaskListQuery,
 } from "./infrastructure.schemas.ts"
 import { ItTask, type ItTaskRecord } from "./it-task.model.ts"
-import { clampPercent, generateMetrics, type MetricPoint } from "./metrics.ts"
+import { aggregateMetrics, clampPercent, generateMetrics, type MetricPoint } from "./metrics.ts"
 import { Server, type ServerRecord } from "./server.model.ts"
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -204,7 +204,9 @@ export async function updateServer(id: Types.ObjectId, input: ServerUpdateInput)
 }
 
 export async function getServerMetrics(id: Types.ObjectId, range: MetricRange): Promise<MetricPoint[]> {
-  return generateMetrics(await findServer(id), range)
+  const server = await Server.findById(id).select("+agentKeyHash").lean()
+  if (!server) throw new AppError("not_found")
+  return server.agentKeyHash ? aggregateMetrics(server._id, range) : generateMetrics(server, range)
 }
 
 // --- Domenlar ---

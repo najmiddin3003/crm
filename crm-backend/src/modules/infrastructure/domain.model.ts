@@ -16,6 +16,8 @@ export interface DomainRecord {
   expiresAt: Date
   autoRenew: boolean
   dnsStatus: DnsStatus
+  /** DNS holati oxirgi marta o'zgargan vaqt (monitoring yozadi). */
+  dnsChangedAt?: Date
   ssl: { issuer: string; expiresAt: Date }
   createdAt: Date
   updatedAt: Date
@@ -30,6 +32,7 @@ const domainSchema = new Schema<DomainRecord>(
     expiresAt: { type: Date, required: true },
     autoRenew: { type: Boolean, required: true, default: false },
     dnsStatus: { type: String, enum: DNS_STATUSES, required: true, default: "pending" },
+    dnsChangedAt: { type: Date },
     ssl: {
       issuer: requiredText(120),
       expiresAt: { type: Date, required: true },

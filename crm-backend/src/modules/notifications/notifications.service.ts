@@ -39,7 +39,37 @@ export interface Recipient {
   permissions: readonly Permission[]
 }
 
-type Draft = Omit<AppNotification, "read">
+export type Draft = Omit<AppNotification, "read">
+
+/**
+ * Kimga nima ko'rinadi. Xodim uchun — ruxsatlaridan (`scopeFor`), Telegram uchun — butun tizim
+ * (`SYSTEM_SCOPE`: har bir chat o'zi tanlagan turlarni oladi).
+ */
+export interface NotificationScope {
+  /** Xizmat muddati: barcha markazlar / faqat o'ziniki. */
+  services: "all" | "own" | null
+  crmDown: boolean
+  /** Serverlar, domen va SSL, sozlash vazifalari. */
+  infrastructure: boolean
+  /** Lidlar bo'yicha keyingi qadam: barcha menejerlar / faqat o'ziniki. */
+  leads: "all" | "own" | null
+  /** "own" uchun — xodim ID'si. */
+  userId: Types.ObjectId | null
+}
+
+export const SYSTEM_SCOPE: NotificationScope = { services: "all", crmDown: true, infrastructure: true, leads: "all", userId: null }
+
+export function scopeFor(recipient: Recipient): NotificationScope {
+  const can = (permission: Permission) => recipient.permissions.includes(permission)
+  return {
+    services: can("centers:service:manage") ? "all" : can("centers:edit:own") ? "own" : null,
+    // CRM holati — texnik holatni ko'radigan rahbarga; IT serverlar bo'yicha alohida xabar oladi.
+    crmDown: can("centers:technical:view") && !can("infrastructure:view"),
+    infrastructure: can("infrastructure:view"),
+    leads: can("leads:manage:own") ? "own" : null,
+    userId: recipient.user._id,
+  }
+}
 
 const SEVERITY_ORDER: Record<NotificationSeverity, number> = { critical: 0, warning: 1, info: 2 }
 
@@ -53,10 +83,13 @@ const paths = {
 
 const daysLeft = (date: Date, now: Date) => String(Math.max(1, Math.ceil((date.getTime() - now.getTime()) / DAY_MS)))
 
-/** Xodimga tegishli bildirishnomalar: avval muhimlari, ichida — yangilari. */
-export async function buildNotifications(recipient: Recipient, now = new Date()): Promise<Draft[]> {
-  const can = (permission: Permission) => recipient.permissions.includes(permission)
-  const userId = recipient.user._id
+/**
+ * Bildirishnomalar: avval muhimlari, ichida — yangilari.
+ * Vaqt (va ID) — hodisa boshlangan payt: holat o'zgargan vaqt, muddatlar uchun — ogohlantirish
+ * boshlangan kun. Monitoring har tekshiruvda `lastCheckedAt` ni yangilasa ham ID o'zgarmaydi.
+ */
+export async function buildNotifications(scope: NotificationScope, now = new Date()): Promise<Draft[]> {
+  const ownFilter = (mode: "all" | "own") => (mode === "own" ? { managerId: scope.userId } : {})
   const items: Draft[] = []
   const push = (
     kind: NotificationKind,
@@ -71,13 +104,12 @@ export async function buildNotifications(recipient: Recipient, now = new Date())
   }
 
   // Xizmat muddati — direktor (barcha markazlar), sotuv menejeri (o'z markazlari).
-  const serviceScope = can("centers:service:manage") ? "all" : can("centers:edit:own") ? "own" : null
-  if (serviceScope) {
+  if (scope.services) {
     const centers = await Center.find(
       {
         status: "active",
         "service.endDate": { $lte: new Date(now.getTime() + SERVICE_EXPIRING_DAYS * DAY_MS) },
-        ...(serviceScope === "own" ? { managerId: userId } : {}),
+        ...ownFilter(scope.services),
       },
       { name: 1, service: 1 }
     ).lean()
@@ -95,31 +127,32 @@ export async function buildNotifications(recipient: Recipient, now = new Date())
     }
   }
 
-  // CRM ishlamayapti — texnik holatni ko'radigan rahbar (IT serverlar bo'yicha alohida xabar oladi).
-  if (can("centers:technical:view") && !can("infrastructure:view")) {
+  if (scope.crmDown) {
     const centers = await Center.find(
       { status: "active", "technical.crmStatus": "offline" },
       { name: 1, technical: 1, updatedAt: 1 }
     ).lean()
     for (const center of centers) {
-      push("crm_down", "critical", center._id, center.technical.lastCheckedAt ?? center.updatedAt, paths.center(center._id), {
+      const since = center.technical.statusChangedAt ?? center.technical.lastCheckedAt ?? center.updatedAt
+      push("crm_down", "critical", center._id, since, paths.center(center._id), {
         center: center.name,
       })
     }
   }
 
   // IT: serverlar, domen va SSL, sozlash kutayotgan markazlar.
-  if (can("infrastructure:view")) {
+  if (scope.infrastructure) {
     const [servers, domains, tasks] = await Promise.all([
-      Server.find({ status: { $in: ["offline", "warning"] } }, { name: 1, status: 1, usage: 1, lastCheckedAt: 1 }).lean(),
-      Domain.find({}, { name: 1, expiresAt: 1, dnsStatus: 1, ssl: 1, updatedAt: 1 }).lean(),
+      Server.find({ status: { $in: ["offline", "warning"] } }, { name: 1, status: 1, usage: 1, lastCheckedAt: 1, statusChangedAt: 1 }).lean(),
+      Domain.find({}, { name: 1, expiresAt: 1, dnsStatus: 1, dnsChangedAt: 1, ssl: 1, updatedAt: 1 }).lean(),
       ItTask.find({ type: "setup", status: { $ne: "done" }, centerId: { $ne: null } }, { centerId: 1, createdAt: 1 }).lean(),
     ])
     for (const server of servers) {
+      const since = server.statusChangedAt ?? server.lastCheckedAt
       if (server.status === "offline") {
-        push("server_offline", "critical", server._id, server.lastCheckedAt, paths.server(server._id), { server: server.name })
+        push("server_offline", "critical", server._id, since, paths.server(server._id), { server: server.name })
       } else {
-        push("server_warning", "warning", server._id, server.lastCheckedAt, paths.server(server._id), {
+        push("server_warning", "warning", server._id, since, paths.server(server._id), {
           server: server.name,
           cpu: String(Math.round(server.usage.cpu)),
           ram: String(Math.round(server.usage.ram)),
@@ -136,7 +169,9 @@ export async function buildNotifications(recipient: Recipient, now = new Date())
           days: daysLeft(domain.expiresAt, now),
         })
       }
-      if (domain.dnsStatus === "error") push("dns_error", "critical", domain._id, domain.updatedAt, href, { domain: domain.name })
+      if (domain.dnsStatus === "error") {
+        push("dns_error", "critical", domain._id, domain.dnsChangedAt ?? domain.updatedAt, href, { domain: domain.name })
+      }
       const sslExpires = domain.ssl.expiresAt
       const ssl = getSslStatus(sslExpires, now)
       if (ssl === "expired") push("ssl_expired", "critical", domain._id, sslExpires, href, { domain: domain.name })
@@ -158,11 +193,11 @@ export async function buildNotifications(recipient: Recipient, now = new Date())
     }
   }
 
-  // Sotuv: o'z lidlari bo'yicha keyingi qadam muddati (Toshkent kalendar kuni bo'yicha).
-  if (can("leads:manage:own")) {
+  // Sotuv: lidlar bo'yicha keyingi qadam muddati (Toshkent kalendar kuni bo'yicha).
+  if (scope.leads) {
     const tomorrow = new Date(startOfTashkentDay(now).getTime() + DAY_MS)
     const leads = await Lead.find(
-      { managerId: userId, stage: { $in: OPEN_LEAD_STAGES }, "nextAction.dueAt": { $lt: tomorrow } },
+      { ...ownFilter(scope.leads), stage: { $in: OPEN_LEAD_STAGES }, "nextAction.dueAt": { $lt: tomorrow } },
       { centerName: 1, nextAction: 1 }
     ).lean()
     for (const lead of leads) {
@@ -198,18 +233,18 @@ async function saveReadIds(userId: Types.ObjectId, ids: Iterable<string>, curren
 }
 
 export async function listNotifications(recipient: Recipient, now = new Date()) {
-  const [drafts, read] = await Promise.all([buildNotifications(recipient, now), readIds(recipient.user._id)])
+  const [drafts, read] = await Promise.all([buildNotifications(scopeFor(recipient), now), readIds(recipient.user._id)])
   const items = drafts.map((item) => ({ ...item, read: read.has(item.id) }))
   return { items, unreadCount: items.filter((item) => !item.read).length }
 }
 
 export async function markRead(recipient: Recipient, ids: string[], now = new Date()) {
-  const [current, read] = await Promise.all([buildNotifications(recipient, now), readIds(recipient.user._id)])
+  const [current, read] = await Promise.all([buildNotifications(scopeFor(recipient), now), readIds(recipient.user._id)])
   await saveReadIds(recipient.user._id, [...read, ...ids], current)
 }
 
 export async function markAllRead(recipient: Recipient, now = new Date()) {
-  const current = await buildNotifications(recipient, now)
+  const current = await buildNotifications(scopeFor(recipient), now)
   await saveReadIds(
     recipient.user._id,
     current.map((item) => item.id),

@@ -59,4 +59,12 @@ describe("loadEnv", () => {
       (error: Error) => error.message.includes("SETTINGS_ENCRYPTION_KEY") && !error.message.includes(short)
     )
   })
+
+  it("JOBS_ENABLED standart — o'chiq; PANEL_URL oxiridagi / olib tashlanadi", () => {
+    assert.equal(loadEnv({ MONGODB_URI: LOCAL_URI }).JOBS_ENABLED, false)
+    assert.equal(loadEnv({ MONGODB_URI: LOCAL_URI, JOBS_ENABLED: "true" }).JOBS_ENABLED, true)
+    assert.throws(() => loadEnv({ MONGODB_URI: LOCAL_URI, JOBS_ENABLED: "yes" }), /JOBS_ENABLED/)
+    assert.equal(loadEnv({ MONGODB_URI: LOCAL_URI, PANEL_URL: "https://panel.demo.test/" }).PANEL_URL, "https://panel.demo.test")
+    assert.throws(() => loadEnv({ MONGODB_URI: LOCAL_URI, PANEL_URL: "ftp://panel.demo.test" }), /PANEL_URL/)
+  })
 })

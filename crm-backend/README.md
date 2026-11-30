@@ -42,6 +42,7 @@ Atlas yoki VPS bazasi: `.env` dagi `MONGODB_URI` ni almashtirish kifoya (manzil 
 | `npm run db:local` | Lokal MongoDB (faqat development) |
 | `npm run db:seed` | Demo ma'lumotlarni bo'sh bazaga yuklash (`-- --reset` — qaytadan, `-- --keep-dates` — sanalarni surmasdan) |
 | `npm run db:indexes` | Sxemalardagi indekslarni yaratish (production'da har deploydan keyin) |
+| `npm run agent:key -- <server nomi>` | Server metrika agenti uchun kalit (bir marta ko'rsatiladi; `--revoke` — bekor qilish) |
 | `npm test` | Barcha testlar (vaqtinchalik baza o'zi ko'tariladi va o'chiriladi) |
 | `npm run typecheck` | TypeScript tiplarini tekshirish |
 
@@ -50,6 +51,10 @@ Atlas yoki VPS bazasi: `.env` dagi `MONGODB_URI` ni almashtirish kifoya (manzil 
 `.env.example` ga qarang. Ishga tushishda tekshiriladi (`src/config/env.ts`) — xato bo'lsa server
 qaysi o'zgaruvchi noto'g'riligini aytib to'xtaydi. `MONGODB_URI` qiymati logga va xato xabariga
 hech qachon yozilmaydi.
+
+`JOBS_ENABLED=true` — fon ishlarini yoqadi (pastda "Fon ishlari"). Standart — o'chiq: lokal demo bazada
+`.test` domenlar tekshirilsa, hammasi "ishlamayapti" bo'lib qoladi. `PANEL_URL` — Telegram xabarlarida
+hodisaga havola uchun panel manzili.
 
 `SETTINGS_ENCRYPTION_KEY` — Telegram bot tokenini bazada shifrlash kaliti (32 bayt, base64). Berilmasa
 qolgan hammasi ishlaydi, faqat botni ulab bo'lmaydi. Kalit almashsa yoki yo'qolsa saqlangan token
@@ -76,18 +81,23 @@ src/
 ├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors), cookies.ts,
 │                    # list-query.ts (sahifalash, saralash), ids.ts (ObjectId parametrlar)
 ├── lib/             # logger.ts (pino, maxfiy maydonlar yashiriladi), text.ts (qidiruv, telefon, o'zbek alifbosi),
-│                    # datetime.ts (Toshkent kuni va oyi chegaralari), secret-box.ts (AES-256-GCM shifrlash)
+│                    # datetime.ts (Toshkent kuni va oyi chegaralari), secret-box.ts (AES-256-GCM shifrlash),
+│                    # concurrency.ts (bir vaqtda N ta)
+├── jobs/            # scheduler.ts (qulf MongoDB'da), index.ts (fon ishlari ro'yxati)
 ├── routes/health.ts # GET /api/health
 └── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
     ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
     ├── users/           # user, staff-activity, staff-access + API (xodimlar, bloklash, huquq topshirish)
     ├── centers/         # center, center-activity + API: routes → schemas → service → view
-    ├── infrastructure/  # server, domain, it-task + API (serverlar, domenlar, vazifalar, monitoring)
+    ├── infrastructure/  # server, domain, it-task, server-metric + API (serverlar, domenlar, vazifalar, metrikalar)
+    ├── monitoring/      # probes.ts (HTTP/TLS/DNS), crm-check, domain-check, agent (metrikalar qabul qilish)
     ├── sales/           # lead, lead-activity + API (lidlar, bosqichlar, statistika, sotildi → markaz)
     ├── finance/         # transaction + API (kirim-chiqim, bekor qilish, ko'rsatkichlar, hisobotlar)
-    ├── settings/        # telegram-settings + API (bot ulash, chatlar, sinov xabari), telegram-client.ts
-    └── notifications/   # bildirishnoma turlari + API (hisoblash, o'qilgan holati)
-scripts/             # local-db.ts, seed.ts, indexes.ts, mongod-binary.ts
+    ├── settings/        # telegram-settings + API (bot ulash, chatlar, sinov xabari), telegram-client.ts,
+    │                    # telegram-notify.ts (hodisalarni chatlarga yuborish), telegram-delivery
+    └── notifications/   # bildirishnoma turlari + API (hisoblash, o'qilgan holati), texts.ts (Telegram matni)
+scripts/             # local-db.ts, seed.ts, indexes.ts, mongod-binary.ts, agent-key.ts
+agent/               # metrics-agent.sh — VPS'da cron bilan ishlaydigan metrika agenti
 test/                # *.test.ts + helpers/ (vaqtinchalik MongoDB, test server)
 ```
 
@@ -97,7 +107,8 @@ Kolleksiyalar panelning demo bazasi bilan bir xil ([demo-data](../crm-sotuv-pane
 `users`, `servers`, `centers`, `center_activities`, `domains`, `it_tasks`, `leads`, `lead_activities`,
 `transactions`, `staff_activities`, `settings` (`staff_access` va `telegram` hujjatlari).
 Ish jarayonida yaratiladiganlari: `sessions`, `login_attempts` (ikkalasi ham TTL bilan o'zi tozalanadi),
-`notification_reads` (xodimning o'qigan bildirishnomalari).
+`notification_reads` (xodimning o'qigan bildirishnomalari), `server_metrics` (agent metrikalari, 8 kun),
+`telegram_deliveries` (Telegram'ga yuborilganlar, 30 kun), `job_locks` (fon ishlari holati).
 
 - `_id` — ObjectId, sanalar — Date, `__v` yo'q. API javobida ular avtomatik ravishda 24 belgili
   hex satr va ISO sanaga aylanadi — panel kutgan ko'rinish.
@@ -152,7 +163,7 @@ Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi, sessi
 - **Yozuvlar tranzaksiyada**: yangi markaz + tarix + IT'ga sozlash vazifasi (3 kun muddat) birga yoziladi.
   Tarixga faqat haqiqiy o'zgarish yoziladi (muddat uzaytirildi, server almashdi, versiya, holat).
 - Server biriktirilganda CRM holati `pending` bo'lsa, server holatidan olinadi (`warning` → `degraded`);
-  haqiqiy tekshiruv — monitoring bosqichida.
+  keyin haqiqiy holatni fon ishi yozadi (pastda "Fon ishlari").
 - `managerId`, `status` kabi maydonlarni tana orqali o'zgartirib bo'lmaydi (sxemada yo'q — tashlanadi).
 
 ## IT moduli (`/infrastructure/overview`, `/servers`, `/domains`, `/it-tasks`)
@@ -169,10 +180,10 @@ Faqat IT xodimi: o'qish — `infrastructure:view`, o'zgartirish — `infrastruct
 | `GET /domains`, `PATCH /domains/:id` | Markaz nomi va SSL holati bilan; filtr: `dnsStatus`, `sslStatus`, `expiringWithinDays` |
 | `GET /it-tasks`, `POST /it-tasks/:id/status` | Standart tartib: jarayonda → bajarilishi kerak → bajarilgan, ichida muddat bo'yicha |
 
-- Serverning `status`, `usage`, `uptimeSeconds` formadan o'zgartirilmaydi — ularni monitoring yozadi.
-  Yangi server hozircha `online`, yuklama 0 (panel demo rejimidagidek).
-- **Metrikalar hozircha demo**: serverlarda yig'uvchi agent yo'q, shuning uchun `metrics.ts` panel
-  bilan bir xil deterministik qiymat beradi. Haqiqiy monitoring ulanganda faqat shu fayl almashadi.
+- Serverning `status`, `usage`, `uptimeSeconds` formadan o'zgartirilmaydi — ularni metrika agenti yozadi.
+  Yangi server `online`, yuklama 0 — agent ulanguncha.
+- **Metrikalar**: agent ulangan serverda — haqiqiy (`server_metrics`, oraliq bo'laklari bo'yicha o'rtacha,
+  agent jim bo'lgan bo'laklar bo'sh); agentsiz serverda — panel bilan bir xil demo qiymatlar.
 - Serverlar soni kichik — markazlar soni va saralash ilovada; domen va vazifalar — bazada (sahifalab).
 
 ## Sotuv (`/api/leads`)
@@ -280,6 +291,51 @@ Hammasi — `settings:manage` (IT xodimi).
   tokenni panel orqali kiritadi.
 - Telegram so'rovlari 10 soniyada uziladi; token so'rov manzilida bo'lgani uchun Telegram xatolari
   logga manzilsiz yoziladi. Testlarda soxta mijoz ishlatiladi (`createApp({ telegram })`).
+
+## Fon ishlari
+
+`JOBS_ENABLED=true` bo'lsa server bilan birga ishga tushadi. Tekshiruvlar bazadagi holatni yangilaydi —
+panel bildirishnomalari ham, Telegram xabarlari ham shundan hisoblanadi.
+
+| Ish | Har | Nima qiladi |
+|---|---|---|
+| `crm-check` | 5 daqiqa | Aktiv markaz CRM'iga `https://<domen>/`: javob yo'q / 5xx → `offline`, 3 soniyadan sekin → `degraded`, aks holda `online` (`pending` va `maintenance` tekshirilmaydi) |
+| `domain-check` | 6 soat | DNS yozuvi (A/AAAA) → `dnsStatus`; SSL sertifikat muddati va beruvchisi 443-portdan o'qiladi |
+| `server-heartbeat` | 1 daqiqa | Agenti bor, lekin 5 daqiqa metrika yubormagan server → `offline` |
+| `telegram-notify` | 5 daqiqa | Yangi hodisalarni chatlarga yuboradi (pastda) |
+
+- Bir nechta nusxa ishlasa ham ish bitta joyda bajariladi: qulf `job_locks` da (`lockedUntil`), nusxa
+  yiqilsa qulf muddati o'tib o'zi ochiladi. Oxirgi natija va xato ham shu yerda (`lastError`).
+- Aniqlab bo'lmagan natija (DNS server javob bermadi) bazani o'zgartirmaydi.
+- Domenning ro'yxatdan o'tish muddati tashqi WHOIS xizmatisiz aniqlanmaydi — uni IT xodimi kiritadi.
+- Holat o'zgargan vaqt alohida saqlanadi (`statusChangedAt`, `dnsChangedAt`): monitoring har tekshiruvda
+  `lastCheckedAt` ni yangilasa ham bildirishnoma ID'si o'zgarmaydi — "o'qilgan" belgisi saqlanadi,
+  Telegram'ga takror ketmaydi.
+
+**Telegram.** Butun tizim bo'yicha hodisalar olinadi, har bir aktiv chat faqat o'zi tanlagan turlarni
+oladi — yangilari bitta yig'ma xabar bo'lib (uzun ro'yxat 3500 belgidan bo'linadi, bir yurishda 100 tagacha).
+Avval `telegram_deliveries` ga belgi qo'yiladi (`chatId` + hodisa ID — unikal), keyin yuboriladi:
+bir hodisa bir chatga ikki marta ketmaydi. Telegram qabul qilmasa belgi olib tashlanadi — keyingi
+safar qayta urinadi. Belgi 30 kun saqlanadi: hodisa shuncha vaqt hal bo'lmasa, eslatma qayta keladi.
+
+## Monitoring agenti (`POST /api/agent/metrics`)
+
+Har bir VPS da cron orqali har daqiqada CPU / RAM / Disk yuklamasini yuboradi
+([agent/metrics-agent.sh](agent/metrics-agent.sh) — `sh`, `awk`, `df`, `curl`).
+
+1. Backend'da kalit: `npm run agent:key -- vps-hel-01` (kalit bir marta ko'rsatiladi, bazada faqat
+   SHA-256 xeshi; qayta chaqirilsa — yangi kalit, eskisi ishlamaydi).
+2. Serverda: skriptni `/opt/crm/metrics-agent.sh` ga ko'chirib, `chmod +x`, cron'ga qo'shish:
+
+```
+* * * * * CRM_API_URL=https://panel.markaz.uz/api CRM_AGENT_KEY=crm_agent_... /opt/crm/metrics-agent.sh
+```
+
+- So'rov: `Authorization: Bearer crm_agent_…`, tana `{ cpu, ram, disk, uptimeSeconds }` (foiz 0–100).
+  Noma'lum kalit → `401`, noto'g'ri qiymat → `400`, muvaffaqiyat → `204`.
+- Server holati yuklamadan: CPU yoki RAM ≥ 85% yoki disk ≥ 90% → `warning`, aks holda `online`.
+  Texnik ishdagi (`maintenance`) server holati o'zgartirilmaydi.
+- Agent ulangandan keyin `GET /servers/:id/metrics` shu serverning haqiqiy qiymatlarini beradi.
 
 ## Qoidalar
 

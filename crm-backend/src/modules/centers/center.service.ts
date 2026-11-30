@@ -307,10 +307,11 @@ export async function updateCenterTechnical(
       if (input.serverId && !server) throw new AppError("validation", undefined, { serverId: "invalid" })
       technical.serverId = server?._id ?? null
       if (server) {
-        // Serverga joylanmagan markaz uchun — server holati; aniq holatni monitoring beradi (10-bosqich).
+        // Serverga joylanmagan markaz uchun — server holati; keyin aniq holatni monitoring yozadi.
         if (technical.crmStatus === "pending") {
           technical.crmStatus = crmStatusForServer(server.status)
           technical.lastCheckedAt = now
+          technical.statusChangedAt = now
         }
         await addActivity(session, center._id, viewer.user._id, "server_changed", "technical", { server: server.name })
       }

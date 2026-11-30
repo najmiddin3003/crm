@@ -17,6 +17,7 @@ import { sessionMiddleware } from "./modules/auth/middleware.ts"
 import { centersRouter } from "./modules/centers/center.routes.ts"
 import { financeRouter } from "./modules/finance/finance.routes.ts"
 import { infrastructureRouter } from "./modules/infrastructure/infrastructure.routes.ts"
+import { agentRouter } from "./modules/monitoring/agent.routes.ts"
 import { notificationsRouter } from "./modules/notifications/notifications.routes.ts"
 import { salesRouter } from "./modules/sales/sales.routes.ts"
 import { settingsRouter } from "./modules/settings/settings.routes.ts"
@@ -100,6 +101,7 @@ export function createApp({
   api.use(infrastructureRouter())
   api.use(financeRouter())
   api.use(usersRouter())
+  api.use("/agent", agentRouter())
   api.use("/notifications", notificationsRouter())
   api.use("/settings", settingsRouter({ telegram, encryptionKey }))
 

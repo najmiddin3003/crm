@@ -19,6 +19,10 @@ export interface ServerRecord {
   usage: { cpu: number; ram: number; disk: number }
   uptimeSeconds: number
   lastCheckedAt: Date
+  /** Holat oxirgi marta o'zgargan vaqt (monitoring yozadi). Bildirishnoma ID'si shundan — har tekshiruvda o'zgarmaydi. */
+  statusChangedAt?: Date
+  /** Metrika agenti kalitining SHA-256 xeshi (kalitning o'zi saqlanmaydi). Bor bo'lsa — metrikalar haqiqiy. */
+  agentKeyHash?: string | null
   notes: string | null
   createdAt: Date
   updatedAt: Date
@@ -45,6 +49,8 @@ const serverSchema = new Schema<ServerRecord>(
     usage: { cpu: percent, ram: percent, disk: percent },
     uptimeSeconds: { type: Number, required: true, min: 0, validate: integer },
     lastCheckedAt: { type: Date, required: true },
+    statusChangedAt: { type: Date },
+    agentKeyHash: { type: String, select: false },
     notes: optionalText(2000),
   },
   collectionOptions("servers")
@@ -53,5 +59,6 @@ const serverSchema = new Schema<ServerRecord>(
 serverSchema.index({ name: 1 }, { unique: true })
 serverSchema.index({ status: 1 })
 serverSchema.index({ provider: 1 })
+serverSchema.index({ agentKeyHash: 1 }, { unique: true, partialFilterExpression: { agentKeyHash: { $type: "string" } } })
 
 export const Server = model<ServerRecord>("Server", serverSchema)
