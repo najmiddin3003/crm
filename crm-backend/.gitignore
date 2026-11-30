@@ -1,0 +1,15 @@
+# paketlar
+node_modules/
+
+# muhit (haqiqiy qiymatlar faqat .env da — commit qilinmaydi)
+.env
+.env.*
+!.env.example
+
+# lokal MongoDB ma'lumotlari va testlar uchun vaqtinchalik papkalar
+.mongo-data/
+.tmp/
+
+# build va loglar
+dist/
+*.log

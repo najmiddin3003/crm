@@ -1,0 +1,25 @@
+{
+  // Kod Node 24 da to'g'ridan-to'g'ri ishga tushadi (type stripping) — build yo'q.
+  // tsc faqat tiplarni tekshiradi (`npm run typecheck`). Shuning uchun:
+  //   - import'larda `.ts` kengaytmasi yoziladi;
+  //   - faqat "o'chiriladigan" TS sintaksisi: enum, namespace, constructor parametr-xususiyatlari YO'Q.
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "test", "scripts"]
+}
