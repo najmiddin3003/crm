@@ -17,7 +17,10 @@ import { sessionMiddleware } from "./modules/auth/middleware.ts"
 import { centersRouter } from "./modules/centers/center.routes.ts"
 import { financeRouter } from "./modules/finance/finance.routes.ts"
 import { infrastructureRouter } from "./modules/infrastructure/infrastructure.routes.ts"
+import { notificationsRouter } from "./modules/notifications/notifications.routes.ts"
 import { salesRouter } from "./modules/sales/sales.routes.ts"
+import { settingsRouter } from "./modules/settings/settings.routes.ts"
+import { createTelegramClient, type TelegramClient } from "./modules/settings/telegram-client.ts"
 import { usersRouter } from "./modules/users/users.routes.ts"
 import { healthRouter } from "./routes/health.ts"
 
@@ -33,6 +36,10 @@ export interface AppOptions {
   cookieSecure?: boolean
   /** Login urinishlari cheklovi (testlarda boshqa chegaralar bilan). */
   loginLimiter?: LoginLimiter
+  /** Telegram Bot API (testlarda soxta mijoz — haqiqiy Telegram'ga so'rov ketmaydi). */
+  telegram?: TelegramClient
+  /** Bot tokenini shifrlash kaliti (`SETTINGS_ENCRYPTION_KEY`). */
+  encryptionKey?: Buffer
 }
 
 export function createApp({
@@ -41,6 +48,8 @@ export function createApp({
   checkDb = pingMongo,
   cookieSecure = false,
   loginLimiter,
+  telegram = createTelegramClient(),
+  encryptionKey,
 }: AppOptions): Express {
   const app = express()
   app.set("trust proxy", trustProxy)
@@ -91,6 +100,8 @@ export function createApp({
   api.use(infrastructureRouter())
   api.use(financeRouter())
   api.use(usersRouter())
+  api.use("/notifications", notificationsRouter())
+  api.use("/settings", settingsRouter({ telegram, encryptionKey }))
 
   app.use("/api", api)
   app.use(notFoundHandler)

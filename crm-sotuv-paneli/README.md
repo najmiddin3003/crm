@@ -92,8 +92,7 @@ To‘liq shartnoma — **[docs/API.md](docs/API.md)**: barcha endpoint'lar, ruxs
 2. Har bir modul uchun adapter (`src/modules/<modul>/api/<modul>.api.ts`). Tayyor namunalar:
    `auth.api.ts`, `centers.api.ts`; umumiy HTTP mijoz — `src/services/core/http.ts`
    (cookie bilan ishlaydi, HTTP xatolarini `AppError` ga o‘giradi).
-3. `src/services/index.ts` → `createApiServices()` da adapterni ulang. Hali ulanmagan modullar
-   tushunarli xato beradi — backend'ni modulma-modul ulash mumkin.
+3. `src/services/index.ts` → `createApiServices()` da adapterni ulang (barcha modullar ulangan).
 4. Boshlang‘ich ma’lumot uchun: `demo-data/*.json` (MongoDB'ga `mongoimport` bilan, `demo-data/README.md`).
 
 ### Modullar

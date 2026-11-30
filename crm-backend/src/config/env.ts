@@ -35,6 +35,16 @@ const envSchema = z.object({
     .enum(["true", "false"], { error: "true yoki false" })
     .transform((value) => value === "true")
     .optional(),
+  /**
+   * Bazadagi maxfiy sozlamalarni (Telegram bot tokeni) shifrlash kaliti: 32 bayt, base64.
+   * Yaratish: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+   * Berilmasa — Telegram botni ulab bo'lmaydi (qolgan hammasi ishlaydi).
+   */
+  SETTINGS_ENCRYPTION_KEY: z
+    .string()
+    .transform((value) => Buffer.from(value, "base64"))
+    .refine((key) => key.length === 32, "32 baytlik base64 kalit bo'lishi kerak")
+    .optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

@@ -37,6 +37,7 @@ export const FIELD_ERROR_CODES = [
   "self",
   "last_director",
   "not_connected",
+  "not_configured",
   "empty",
 ] as const
 export type FieldErrorCode = (typeof FIELD_ERROR_CODES)[number]

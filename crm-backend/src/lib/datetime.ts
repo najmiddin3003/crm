@@ -37,3 +37,13 @@ export function tashkentMonthKey(date: Date): string {
   const { year, month } = tashkentYearMonth(date)
   return `${year}-${String(month + 1).padStart(2, "0")}`
 }
+
+/** "2026-11-30" — Toshkent kalendar kuni (panelning `dateKey` bilan bir xil). */
+export function tashkentDateKey(date: Date): string {
+  return new Date(date.getTime() + OFFSET_MS).toISOString().slice(0, 10)
+}
+
+/** Kalendar kunlari farqi (Toshkent): bugun — 0, ertaga — 1, kecha — -1. */
+export function calendarDaysUntil(date: Date, now = new Date()): number {
+  return Math.round((startOfTashkentDay(date).getTime() - startOfTashkentDay(now).getTime()) / DAY_MS)
+}

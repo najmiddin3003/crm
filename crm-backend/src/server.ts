@@ -37,6 +37,7 @@ async function main() {
     logger,
     trustProxy: env.TRUST_PROXY,
     cookieSecure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
+    encryptionKey: env.SETTINGS_ENCRYPTION_KEY,
   })
   const server = app.listen(env.PORT, env.HOST, (error) => {
     if (error) {

@@ -1,7 +1,7 @@
 /**
  * Telegram sozlamalari (`settings` kolleksiyasida yagona hujjat).
- * Bot tokeni bu yerda hozircha yo'q — 9-bosqichda shifrlangan holda qo'shiladi va hech bir
- * javobda qaytarilmaydi.
+ * Bot tokeni — faqat shifrlangan holda (`tokenCipher`, `lib/secret-box.ts`), standart holda
+ * so'rovlarda olinmaydi (`select: false`) va hech bir javobda qaytarilmaydi.
  */
 import { model, Schema, type Types } from "mongoose"
 
@@ -28,6 +28,8 @@ export interface TelegramSettingsRecord {
   connectedAt: Date | null
   lastTestAt: Date | null
   chats: TelegramChatRecord[]
+  /** Shifrlangan bot tokeni. Yo'q bo'lsa — bot ulanmagan (demo ma'lumotda token yo'q). */
+  tokenCipher?: string | null
 }
 
 const telegramChatSchema = new Schema<TelegramChatRecord>(
@@ -48,6 +50,7 @@ const telegramSettingsSchema = new Schema<TelegramSettingsRecord>(
     connectedAt: { type: Date, default: null },
     lastTestAt: { type: Date, default: null },
     chats: { type: [telegramChatSchema], default: [] },
+    tokenCipher: { type: String, select: false },
   },
   collectionOptions("settings", false)
 )

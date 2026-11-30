@@ -8,8 +8,7 @@
  *   1. `.env.local`: `NEXT_PUBLIC_DATA_SOURCE=api` va `NEXT_PUBLIC_API_URL=<backend manzili>`.
  *   2. Har bir modul uchun adapter yozing (`src/modules/<modul>/api/<modul>.api.ts`), masalan
  *      tayyor namunalar: `auth.api.ts`, `centers.api.ts` (HTTP mijoz — `services/core/http.ts`).
- *   3. Quyidagi `createApiServices()` ichida ularni ulang. Hali yozilmagan modul chaqirilsa —
- *      tushunarli xato qaytadi, qolgan modullar ishlayveradi (bosqichma-bosqich ulash mumkin).
+ *   3. Quyidagi `createApiServices()` ichida ularni ulang (hozir barcha modullar ulangan).
  *   Ruxsatlar backend'da `src/config/rbac.ts` dagi jadval bo‘yicha tekshirilishi shart.
  */
 import { env } from "@/config/env"
@@ -24,19 +23,19 @@ import { financeMockService } from "@/modules/finance/api/finance.mock"
 import type { FinanceService } from "@/modules/finance/api/finance.service"
 import { infrastructureApiService } from "@/modules/infrastructure/api/infrastructure.api"
 import { infrastructureMockService } from "@/modules/infrastructure/api/infrastructure.mock"
+import { notificationsApiService } from "@/modules/notifications/api/notifications.api"
 import { notificationsMockService } from "@/modules/notifications/api/notifications.mock"
 import type { NotificationsService } from "@/modules/notifications/api/notifications.service"
 import type { InfrastructureService } from "@/modules/infrastructure/api/infrastructure.service"
 import { salesApiService } from "@/modules/sales/api/sales.api"
 import { salesMockService } from "@/modules/sales/api/sales.mock"
 import type { SalesService } from "@/modules/sales/api/sales.service"
+import { settingsApiService } from "@/modules/settings/api/settings.api"
 import { settingsMockService } from "@/modules/settings/api/settings.mock"
 import type { SettingsService } from "@/modules/settings/api/settings.service"
 import { usersApiService } from "@/modules/users/api/users.api"
 import { usersMockService } from "@/modules/users/api/users.mock"
 import type { UsersService } from "@/modules/users/api/users.service"
-
-import { AppError } from "./core/errors"
 
 export interface Services {
   auth: AuthService
@@ -62,27 +61,6 @@ function createMockServices(): Services {
   }
 }
 
-/**
- * Hali adapteri yozilmagan modul: har qanday metod chaqirilsa — aniq xabar bilan rad etiladi
- * (sahifada "Tarmoq xatosi" holati ko‘rinadi), ilovaning qolgan qismi ishlayveradi.
- */
-function notConnected<T extends object>(moduleName: string): T {
-  return new Proxy({} as T, {
-    get(_target, property) {
-      // Ixtiyoriy demo metodi API rejimida bo‘lmaydi; `then` — Promise deb o‘ylanmasligi uchun.
-      if (property === "then" || property === "resetDemoData") return undefined
-      return () =>
-        Promise.reject(
-          new AppError(
-            "network",
-            `[services] ${moduleName}.${String(property)}: API adapteri hali yozilmagan ` +
-              `(src/modules/${moduleName}/api/${moduleName}.api.ts, docs/API.md).`
-          )
-        )
-    },
-  })
-}
-
 function createApiServices(): Services {
   return {
     auth: authApiService,
@@ -91,8 +69,8 @@ function createApiServices(): Services {
     sales: salesApiService,
     finance: financeApiService,
     users: usersApiService,
-    notifications: notConnected<NotificationsService>("notifications"),
-    settings: notConnected<SettingsService>("settings"),
+    notifications: notificationsApiService,
+    settings: settingsApiService,
   }
 }
 

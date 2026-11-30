@@ -55,7 +55,7 @@ Javob tanasi (hammasi ixtiyoriy): `{ "code": "...", "message": "...", "fieldErro
 | tarmoq | `network` | Server javob bermadi |
 
 `fieldErrors` kodlari panelda tarjima qilinadi: `required`, `invalid`, `duplicate`, `future`,
-`date_order`, `self`, `last_director`, `not_connected`, `empty`.
+`date_order`, `self`, `last_director`, `not_connected`, `not_configured`, `empty`.
 
 ### Ruxsatlar va "samarali ruxsatlar"
 
@@ -212,6 +212,9 @@ Turlar ro‘yxati: `src/modules/notifications/types.ts`, guruhlari: `notificatio
 Hammasi — `settings:manage`. **Bot tokeni faqat yoziladi**: backend saqlaydi, hech bir javobda
 qaytarmaydi (`TelegramSettings` da token maydoni yo‘q). Xabarlarni backend yuboradi: har bir chat
 uchun `kinds` ro‘yxatidagi bildirishnoma turlari; webhook ham backend'da sozlanadi.
+`connect`: token Telegram'da tekshiriladi (rad etilsa — 400 `token: invalid`); serverda shifrlash
+kaliti bo‘lmasa — 409 `telegram: not_configured`. `test`: bot ulanmagan — 409 `telegram: not_connected`,
+aktiv chat yo‘q — 409 `chats: empty`.
 `resetDemoData` — faqat demo rejim, API'da kerak emas.
 
 ## 4. Telegram webhook (kelajak uchun)

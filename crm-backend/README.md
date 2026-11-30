@@ -51,6 +51,14 @@ Atlas yoki VPS bazasi: `.env` dagi `MONGODB_URI` ni almashtirish kifoya (manzil 
 qaysi o'zgaruvchi noto'g'riligini aytib to'xtaydi. `MONGODB_URI` qiymati logga va xato xabariga
 hech qachon yozilmaydi.
 
+`SETTINGS_ENCRYPTION_KEY` — Telegram bot tokenini bazada shifrlash kaliti (32 bayt, base64). Berilmasa
+qolgan hammasi ishlaydi, faqat botni ulab bo'lmaydi. Kalit almashsa yoki yo'qolsa saqlangan token
+ochilmaydi — botni qayta ulash kerak. Yaratish:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
 ## Papka tuzilmasi
 
 ```
@@ -68,7 +76,7 @@ src/
 ├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors), cookies.ts,
 │                    # list-query.ts (sahifalash, saralash), ids.ts (ObjectId parametrlar)
 ├── lib/             # logger.ts (pino, maxfiy maydonlar yashiriladi), text.ts (qidiruv, telefon, o'zbek alifbosi),
-│                    # datetime.ts (Toshkent kuni va oyi chegaralari)
+│                    # datetime.ts (Toshkent kuni va oyi chegaralari), secret-box.ts (AES-256-GCM shifrlash)
 ├── routes/health.ts # GET /api/health
 └── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
     ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
@@ -77,8 +85,8 @@ src/
     ├── infrastructure/  # server, domain, it-task + API (serverlar, domenlar, vazifalar, monitoring)
     ├── sales/           # lead, lead-activity + API (lidlar, bosqichlar, statistika, sotildi → markaz)
     ├── finance/         # transaction + API (kirim-chiqim, bekor qilish, ko'rsatkichlar, hisobotlar)
-    ├── settings/        # telegram-settings
-    └── notifications/   # bildirishnoma turlari
+    ├── settings/        # telegram-settings + API (bot ulash, chatlar, sinov xabari), telegram-client.ts
+    └── notifications/   # bildirishnoma turlari + API (hisoblash, o'qilgan holati)
 scripts/             # local-db.ts, seed.ts, indexes.ts, mongod-binary.ts
 test/                # *.test.ts + helpers/ (vaqtinchalik MongoDB, test server)
 ```
@@ -88,7 +96,8 @@ test/                # *.test.ts + helpers/ (vaqtinchalik MongoDB, test server)
 Kolleksiyalar panelning demo bazasi bilan bir xil ([demo-data](../crm-sotuv-paneli/demo-data)):
 `users`, `servers`, `centers`, `center_activities`, `domains`, `it_tasks`, `leads`, `lead_activities`,
 `transactions`, `staff_activities`, `settings` (`staff_access` va `telegram` hujjatlari).
-Ish jarayonida yaratiladiganlari: `sessions`, `login_attempts` (ikkalasi ham TTL bilan o'zi tozalanadi).
+Ish jarayonida yaratiladiganlari: `sessions`, `login_attempts` (ikkalasi ham TTL bilan o'zi tozalanadi),
+`notification_reads` (xodimning o'qigan bildirishnomalari).
 
 - `_id` — ObjectId, sanalar — Date, `__v` yo'q. API javobida ular avtomatik ravishda 24 belgili
   hex satr va ISO sanaga aylanadi — panel kutgan ko'rinish.
@@ -232,6 +241,45 @@ qaytarib olish — `users:delegate` (faqat direktor).
 - Har bir o'zgarish `staff_activities` ga o'zgarish bilan bitta tranzaksiyada yoziladi. Xodim
   o'zgarishlari `settings.staff_access.revision` orqali ketma-ket bajariladi — ikki direktor bir
   vaqtda bir-birini bloklasa ham kamida bittasi aktiv qoladi.
+
+## Bildirishnomalar (`/notifications`)
+
+Har bir kirgan xodim uchun. Bildirishnomalar saqlanmaydi — har so'rovda bazadagi holatdan xodimning
+ruxsatlariga qarab hisoblanadi (paneldagi demo bilan bir xil qoidalar):
+
+| Kim | Nimani ko'radi |
+|---|---|
+| Direktor | Barcha markazlarning xizmat muddati (30 kun qolgan / tugagan), CRM ishlamayotgan markazlar |
+| IT xodimi | Ishlamayotgan va yuklamasi yuqori serverlar, domen va SSL muddati, DNS xatosi, sozlash kutayotgan markazlar |
+| Sotuv menejeri | O'z markazlarining xizmat muddati, o'z lidlaridagi muddati o'tgan va bugungi qadamlar |
+
+| So'rov | Izoh |
+|---|---|
+| `GET /notifications` | `{ items, unreadCount }`; avval muhimlari (`critical` → `warning` → `info`), ichida yangilari |
+| `POST /notifications/read { ids }` | Tanlanganlarni o'qilgan qilish (bir so'rovda 500 tagacha) → `204` |
+| `POST /notifications/read-all` | Hammasini o'qilgan qilish → `204` |
+
+- Matn yuborilmaydi — faqat `kind` va `params`; panel matnni lug'atdan yasaydi.
+- ID barqaror: `tur:obyekt:sana` (Toshkent kuni). O'qilgan holat shu ID bo'yicha saqlanadi; faqat
+  hozir mavjud bildirishnomalar saqlanadi — hal bo'lgan hodisalar ro'yxatdan o'zi chiqib ketadi.
+
+## Sozlamalar (`/settings`)
+
+Hammasi — `settings:manage` (IT xodimi).
+
+| So'rov | Izoh |
+|---|---|
+| `GET /settings/telegram` | Ulanganmi, bot nomi, oxirgi sinov, chatlar. **Token hech qachon qaytmaydi** |
+| `POST /settings/telegram/connect { token }` | Token Telegram'da tekshiriladi (`getMe`) va shifrlab saqlanadi. Rad etilsa — `400 { token: "invalid" }`; kalit yo'q — `409 { telegram: "not_configured" }` |
+| `DELETE /settings/telegram` | Botni uzish — token bazadan o'chadi, chatlar qoladi |
+| `POST /settings/telegram/chats`, `PATCH`/`DELETE /settings/telegram/chats/:id` | Chat ID — `-100…` yoki musbat son; takrorlansa — `409 { chatId: "duplicate" }`; kamida bitta xabar turi |
+| `POST /settings/telegram/test` | Har bir aktiv chatga sinov xabari → `{ sentTo }`; bot ulanmagan — `409 { telegram: "not_connected" }`, aktiv chat yo'q — `409 { chats: "empty" }` |
+| `GET /settings/system` | `{ dataSource: "api" }` |
+
+- Demo ma'lumotda token yo'q, shuning uchun API rejimida bot "ulanmagan" ko'rinadi — IT xodimi
+  tokenni panel orqali kiritadi.
+- Telegram so'rovlari 10 soniyada uziladi; token so'rov manzilida bo'lgani uchun Telegram xatolari
+  logga manzilsiz yoziladi. Testlarda soxta mijoz ishlatiladi (`createApp({ telegram })`).
 
 ## Qoidalar
 

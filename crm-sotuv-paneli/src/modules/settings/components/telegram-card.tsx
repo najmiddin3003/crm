@@ -4,6 +4,7 @@ import { BotIcon, InfoIcon, SendIcon, UnplugIcon } from "lucide-react"
 import { useId, useLayoutEffect, useState } from "react"
 import { toast } from "sonner"
 
+import { env } from "@/config/env"
 import { useT } from "@/i18n/client"
 import { isAppError } from "@/services/core/errors"
 import { ConfirmDialog } from "@/shared/components/confirm-dialog"
@@ -49,8 +50,9 @@ export function TelegramCard({ settings }: { settings: TelegramSettings }) {
         toast.success(t("settings.telegram.connectedToast", { bot: next.botUsername ?? "" }))
       },
       onError: (error) => {
-        if (isAppError(error) && error.fieldErrors?.token) setTokenError(t("settings.telegram.tokenInvalid"))
-        else toast.error(errorMessage(error))
+        const fields = isAppError(error) ? error.fieldErrors : undefined
+        if (fields?.token) setTokenError(t("settings.telegram.tokenInvalid"))
+        else toast.error(fields?.telegram === "not_configured" ? t("settings.telegram.notConfigured") : errorMessage(error))
       },
     })
   }
@@ -122,10 +124,12 @@ export function TelegramCard({ settings }: { settings: TelegramSettings }) {
               />
               {tokenError ? <FieldError>{tokenError}</FieldError> : <FieldDescription>{t("settings.telegram.tokenHint")}</FieldDescription>}
             </Field>
-            <Alert>
-              <InfoIcon />
-              <AlertDescription>{t("settings.telegram.demoNotice")}</AlertDescription>
-            </Alert>
+            {env.dataSource === "mock" && (
+              <Alert>
+                <InfoIcon />
+                <AlertDescription>{t("settings.telegram.demoNotice")}</AlertDescription>
+              </Alert>
+            )}
             <div className="flex flex-wrap justify-end gap-2">
               {settings.connected && (
                 <Button type="button" variant="ghost" onClick={() => setShowForm(false)} disabled={connect.isPending}>

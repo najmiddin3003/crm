@@ -48,4 +48,15 @@ describe("loadEnv", () => {
     assert.throws(() => loadEnv({ MONGODB_URI: LOCAL_URI, MONGODB_DB: "crm baza" }), /MONGODB_DB/)
     assert.throws(() => loadEnv({ MONGODB_URI: LOCAL_URI, DNS_SERVERS: "dns.google" }), /DNS_SERVERS/)
   })
+
+  it("SETTINGS_ENCRYPTION_KEY: 32 bayt — Buffer; boshqa uzunlik — xato, kalit xabarda yo'q", () => {
+    const key = Buffer.alloc(32, 7).toString("base64")
+    assert.equal(loadEnv({ MONGODB_URI: LOCAL_URI, SETTINGS_ENCRYPTION_KEY: key }).SETTINGS_ENCRYPTION_KEY?.length, 32)
+    assert.equal(loadEnv({ MONGODB_URI: LOCAL_URI, SETTINGS_ENCRYPTION_KEY: "" }).SETTINGS_ENCRYPTION_KEY, undefined)
+    const short = Buffer.alloc(16, 7).toString("base64")
+    assert.throws(
+      () => loadEnv({ MONGODB_URI: LOCAL_URI, SETTINGS_ENCRYPTION_KEY: short }),
+      (error: Error) => error.message.includes("SETTINGS_ENCRYPTION_KEY") && !error.message.includes(short)
+    )
+  })
 })
