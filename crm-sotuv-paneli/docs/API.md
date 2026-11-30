@@ -47,7 +47,7 @@ Javob tanasi (hammasi ixtiyoriy): `{ "code": "...", "message": "...", "fieldErro
 | HTTP | `AppError.code` | Qachon |
 |---|---|---|
 | 400 / 422 | `validation` | Maydon xatosi. `fieldErrors` — `{ "contact.phone": "invalid" }` |
-| 401 | `unauthorized` | Sessiya yo‘q yoki tugagan |
+| 401 | `unauthorized` | Sessiya yo‘q yoki tugagan. Panel istalgan sahifada login’ga qaytaradi (`?next=` joriy manzil bilan) |
 | 403 | `forbidden` | Ruxsat yo‘q (yoki hisob bloklangan — login'da) |
 | 404 | `not_found` | Topilmadi **yoki ko‘rishga ruxsat yo‘q** (boshqa menejerning yozuvi — 403 emas, 404) |
 | 409 | `conflict` | Holat to‘qnashuvi (masalan, bekor qilingan yozuvni tahrirlash, takroriy email) |
