@@ -21,6 +21,7 @@ import { centersMockService } from "@/modules/centers/api/centers.mock"
 import type { CentersService } from "@/modules/centers/api/centers.service"
 import { financeMockService } from "@/modules/finance/api/finance.mock"
 import type { FinanceService } from "@/modules/finance/api/finance.service"
+import { infrastructureApiService } from "@/modules/infrastructure/api/infrastructure.api"
 import { infrastructureMockService } from "@/modules/infrastructure/api/infrastructure.mock"
 import { notificationsMockService } from "@/modules/notifications/api/notifications.mock"
 import type { NotificationsService } from "@/modules/notifications/api/notifications.service"
@@ -83,7 +84,7 @@ function createApiServices(): Services {
   return {
     auth: authApiService,
     centers: centersApiService,
-    infrastructure: notConnected<InfrastructureService>("infrastructure"),
+    infrastructure: infrastructureApiService,
     sales: notConnected<SalesService>("sales"),
     finance: notConnected<FinanceService>("finance"),
     users: notConnected<UsersService>("users"),

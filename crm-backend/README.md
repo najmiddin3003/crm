@@ -73,7 +73,7 @@ src/
     ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
     ├── users/           # user, staff-activity, staff-access
     ├── centers/         # center, center-activity + API: routes → schemas → service → view
-    ├── infrastructure/  # server, domain, it-task
+    ├── infrastructure/  # server, domain, it-task + API (serverlar, domenlar, vazifalar, monitoring)
     ├── sales/           # lead, lead-activity
     ├── finance/         # transaction
     ├── settings/        # telegram-settings
@@ -144,6 +144,26 @@ Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi, sessi
 - Server biriktirilganda CRM holati `pending` bo'lsa, server holatidan olinadi (`warning` → `degraded`);
   haqiqiy tekshiruv — monitoring bosqichida.
 - `managerId`, `status` kabi maydonlarni tana orqali o'zgartirib bo'lmaydi (sxemada yo'q — tashlanadi).
+
+## IT moduli (`/infrastructure/overview`, `/servers`, `/domains`, `/it-tasks`)
+
+Faqat IT xodimi: o'qish — `infrastructure:view`, o'zgartirish — `infrastructure:manage`
+(direktor va sotuv menejeri → `403`).
+
+| So'rov | Izoh |
+|---|---|
+| `GET /infrastructure/overview` | Serverlar holati, o'rtacha yuklama (ishlamayotganisiz), domen/SSL/DNS, ochiq vazifalar |
+| `GET /servers`, `GET /servers/:id` | Markazlar soni (`centerCount`) hisoblanadi; saralash: `name`, `status`, `cpu`, `ram`, `centerCount` |
+| `POST /servers`, `PATCH /servers/:id` | Nom kichik harfga o'giriladi, band nom → `409 { name: "duplicate" }`; resurs xatosi — `specs` |
+| `GET /servers/:id/metrics?range=1h\|24h\|7d` | CPU/RAM/Disk nuqtalari (60 / 96 / 168 ta) |
+| `GET /domains`, `PATCH /domains/:id` | Markaz nomi va SSL holati bilan; filtr: `dnsStatus`, `sslStatus`, `expiringWithinDays` |
+| `GET /it-tasks`, `POST /it-tasks/:id/status` | Standart tartib: jarayonda → bajarilishi kerak → bajarilgan, ichida muddat bo'yicha |
+
+- Serverning `status`, `usage`, `uptimeSeconds` formadan o'zgartirilmaydi — ularni monitoring yozadi.
+  Yangi server hozircha `online`, yuklama 0 (panel demo rejimidagidek).
+- **Metrikalar hozircha demo**: serverlarda yig'uvchi agent yo'q, shuning uchun `metrics.ts` panel
+  bilan bir xil deterministik qiymat beradi. Haqiqiy monitoring ulanganda faqat shu fayl almashadi.
+- Serverlar soni kichik — markazlar soni va saralash ilovada; domen va vazifalar — bazada (sahifalab).
 
 ## Qoidalar
 

@@ -122,7 +122,8 @@ Markaz **o‘chirilmaydi** — faqat noaktiv qilinadi. Yangi markaz yaratilganda
 | GET | `/it-tasks` | `listTasks(params)` | `infrastructure:view` |
 | POST | `/it-tasks/:id/status` | `setTaskStatus(id, status)` | `infrastructure:manage` |
 
-Metrikalar: `MetricPoint[]` — `{ timestamp, cpu, ram, disk }` (foiz, 0–100).
+Metrikalar: `MetricPoint[]` — `{ timestamp, cpu, ram, disk }` (foiz, 0–100). Hozircha backend ham demo qiymat
+qaytaradi (serverlarda agent yo‘q); haqiqiy monitoring ulanganda javob ko‘rinishi o‘zgarmaydi.
 
 ### Sotuv (`SalesService`) — `src/modules/sales/types.ts`
 
