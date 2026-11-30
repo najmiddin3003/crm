@@ -21,7 +21,13 @@ async function main() {
 
   const logger = createLogger(env)
   try {
-    await connectMongo({ uri: env.MONGODB_URI, dbName: env.MONGODB_DB, dnsServers: env.DNS_SERVERS, logger })
+    await connectMongo({
+      uri: env.MONGODB_URI,
+      dbName: env.MONGODB_DB,
+      dnsServers: env.DNS_SERVERS,
+      autoIndex: env.NODE_ENV !== "production",
+      logger,
+    })
   } catch (error) {
     logger.fatal({ err: error }, "MongoDB'ga ulanib bo'lmadi (lokal baza uchun: npm run db:local)")
     process.exit(1)

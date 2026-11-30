@@ -16,6 +16,7 @@
 npm install
 cp .env.example .env
 npm run db:local     # 1-terminal: lokal MongoDB (127.0.0.1:27027, replica set rs0)
+npm run db:seed      # demo ma'lumotlar (bir marta)
 npm run dev          # 2-terminal: http://127.0.0.1:4000/api/health
 ```
 
@@ -28,6 +29,8 @@ Atlas yoki VPS bazasi: `.env` dagi `MONGODB_URI` ni almashtirish kifoya (manzil 
 | `npm run dev` | Server, fayl o'zgarsa o'zi qayta ishga tushadi |
 | `npm start` | Server (production) |
 | `npm run db:local` | Lokal MongoDB (faqat development) |
+| `npm run db:seed` | Demo ma'lumotlarni bo'sh bazaga yuklash (`-- --reset` — qaytadan, `-- --keep-dates` — sanalarni surmasdan) |
+| `npm run db:indexes` | Sxemalardagi indekslarni yaratish (production'da har deploydan keyin) |
 | `npm test` | Barcha testlar (vaqtinchalik baza o'zi ko'tariladi va o'chiriladi) |
 | `npm run typecheck` | TypeScript tiplarini tekshirish |
 
@@ -44,14 +47,49 @@ src/
 ├── server.ts        # Kirish nuqtasi: env → logger → MongoDB → HTTP, to'g'ri to'xtatish
 ├── app.ts           # Express ilovasi: log, helmet, JSON, /api yo'llari, xatolar
 ├── config/env.ts    # Muhit o'zgaruvchilari (Zod)
-├── db/mongo.ts      # MongoDB ulanishi, ping, mongodb+srv uchun DNS
+├── config/rbac.ts   # Rollar va ruxsatlar — paneldagi bilan AYNAN bir xil nusxa (test tekshiradi)
+├── db/
+│   ├── mongo.ts     # MongoDB ulanishi, ping, mongodb+srv uchun DNS
+│   ├── models.ts    # Barcha modellar ro'yxati, indekslarni yaratish
+│   ├── seed.ts      # Demo ma'lumotlarni yuklash (tekshiruv + bitta tranzaksiya)
+│   └── schema-helpers.ts
 ├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors)
 ├── lib/logger.ts    # pino, maxfiy maydonlar yashiriladi
 ├── routes/health.ts # GET /api/health
-└── modules/         # (2-bosqichdan) auth, centers, infrastructure, sales, finance, users, ...
-scripts/             # local-db.ts (lokal MongoDB), mongod-binary.ts
+└── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
+    ├── users/           # user, staff-activity, staff-access
+    ├── centers/         # center, center-activity
+    ├── infrastructure/  # server, domain, it-task
+    ├── sales/           # lead, lead-activity
+    ├── finance/         # transaction
+    ├── settings/        # telegram-settings
+    └── notifications/   # bildirishnoma turlari
+scripts/             # local-db.ts, seed.ts, indexes.ts, mongod-binary.ts
 test/                # *.test.ts + helpers/ (vaqtinchalik MongoDB, test server)
 ```
+
+## Ma'lumotlar bazasi
+
+Kolleksiyalar panelning demo bazasi bilan bir xil ([demo-data](../crm-sotuv-paneli/demo-data)):
+`users`, `servers`, `centers`, `center_activities`, `domains`, `it_tasks`, `leads`, `lead_activities`,
+`transactions`, `staff_activities`, `settings` (`staff_access` va `telegram` hujjatlari).
+
+- `_id` — ObjectId, sanalar — Date, `__v` yo'q. API javobida ular avtomatik ravishda 24 belgili
+  hex satr va ISO sanaga aylanadi — panel kutgan ko'rinish.
+- Bog'lanishlar faqat ID orqali (`managerId`, `centerId`, `serverId`...), nomlar saqlanmaydi —
+  javobda "populate" qilinadi. Hisoblanadigan qiymatlar (SSL holati, markazlar soni) saqlanmaydi.
+- Hech narsa o'chirilmaydi: markaz — noaktiv, kirim/chiqim — bekor qilinadi, xodim — bloklanadi.
+- Indekslar sxemada (`*.model.ts`). Development'da ulanishda avtomatik yaratiladi, production'da —
+  `npm run db:indexes` bilan.
+
+**Seed** (`npm run db:seed`) `crm-sotuv-paneli/demo-data/*.json` ni yuklaydi:
+1. `_id` takrori va bog'lanishlar tekshiriladi (masalan, markazning menejeri `users` da bormi);
+2. sanalar bugungi kunga suriladi — "muddati tugayapti" kabi holatlar paneldagi demo bilan bir xil chiqadi;
+3. har bir yozuv sxema bo'yicha tekshiriladi, sxemada yo'q maydon bo'lsa — rad etiladi;
+4. hammasi **bitta tranzaksiyada** yoziladi: xato bo'lsa baza avvalgi holicha qoladi.
+
+Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi). `NODE_ENV=production`
+da umuman ishlamaydi. Demo xodimlarda hozircha parol yo'q — kirish 3-bosqichda (auth) qo'shiladi.
 
 ## Qoidalar
 

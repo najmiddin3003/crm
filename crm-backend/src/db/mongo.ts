@@ -9,6 +9,9 @@ import type { Logger } from "pino"
 
 const FALLBACK_DNS = ["8.8.8.8", "1.1.1.1"]
 
+/** O'zimiz yopayotgan bo'lsak — "ulanish uzildi" ogohlantirishi chiqmaydi. */
+let closing = false
+
 const isLoopback = (server: string) =>
   server.startsWith("127.") || server === "::1" || server.startsWith("[::1]")
 
@@ -33,9 +36,17 @@ export interface ConnectOptions {
   dbName: string
   logger: Logger
   dnsServers?: readonly string[]
+  /** Sxemadagi indekslarni ulanishda avtomatik yaratish (production'da — o'chiq, `npm run db:indexes`). */
+  autoIndex?: boolean
 }
 
-export async function connectMongo({ uri, dbName, logger, dnsServers }: ConnectOptions): Promise<void> {
+export async function connectMongo({
+  uri,
+  dbName,
+  logger,
+  dnsServers,
+  autoIndex = true,
+}: ConnectOptions): Promise<void> {
   const servers = pickDnsServers(uri, dns.getServers(), dnsServers)
   if (servers) {
     dns.setServers(servers)
@@ -43,15 +54,19 @@ export async function connectMongo({ uri, dbName, logger, dnsServers }: ConnectO
   }
 
   mongoose.set("strictQuery", true)
+  closing = false
   const { connection } = mongoose
-  connection.on("disconnected", () => logger.warn("MongoDB ulanishi uzildi"))
+  connection.on("disconnected", () => {
+    if (!closing) logger.warn("MongoDB ulanishi uzildi")
+  })
   connection.on("reconnected", () => logger.info("MongoDB'ga qayta ulandi"))
 
-  await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 10_000 })
+  await mongoose.connect(uri, { dbName, autoIndex, serverSelectionTimeoutMS: 10_000 })
   logger.info({ db: dbName }, "MongoDB'ga ulandi")
 }
 
 export async function disconnectMongo(): Promise<void> {
+  closing = true
   await mongoose.disconnect()
 }
 
