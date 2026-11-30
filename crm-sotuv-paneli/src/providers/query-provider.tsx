@@ -7,10 +7,14 @@ import { getErrorCode } from "@/services/core/errors"
 
 function createQueryClient() {
   const client: QueryClient = new QueryClient({
-    // Istalgan o‘zgarish (markaz, server, lid...) bildirishnomalarga ta’sir qilishi mumkin —
-    // shuning uchun har bir muvaffaqiyatli mutatsiyadan keyin ular qayta so‘raladi.
     mutationCache: new MutationCache({
-      onSuccess: () => client.invalidateQueries({ queryKey: ["notifications"] }),
+      // Istalgan o‘zgarish (markaz, server, lid...) bildirishnomalarga ta’sir qilishi mumkin —
+      // shuning uchun muvaffaqiyatli mutatsiyadan keyin ular qayta so‘raladi. Chiqishda emas:
+      // sessiya allaqachon yopilgan, so‘rov faqat 401 qaytaradi (`meta.skipNotificationsRefresh`).
+      onSuccess: (_data, _variables, _context, mutation) => {
+        if (mutation.meta?.skipNotificationsRefresh === true) return
+        return client.invalidateQueries({ queryKey: ["notifications"] })
+      },
     }),
     defaultOptions: {
       queries: {

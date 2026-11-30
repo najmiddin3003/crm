@@ -30,6 +30,8 @@ export function useLogout() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: () => services.auth.logout(),
+    // Sessiya yopildi — bildirishnomalarni qayta so‘rash faqat 401 qaytaradi.
+    meta: { skipNotificationsRefresh: true },
     onSuccess: () => {
       queryClient.clear()
       // To‘liq qayta yuklash — xotiradagi barcha holat (kesh, forma qiymatlari) tozalanadi.
