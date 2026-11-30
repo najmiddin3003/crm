@@ -32,6 +32,7 @@ import { salesMockService } from "@/modules/sales/api/sales.mock"
 import type { SalesService } from "@/modules/sales/api/sales.service"
 import { settingsMockService } from "@/modules/settings/api/settings.mock"
 import type { SettingsService } from "@/modules/settings/api/settings.service"
+import { usersApiService } from "@/modules/users/api/users.api"
 import { usersMockService } from "@/modules/users/api/users.mock"
 import type { UsersService } from "@/modules/users/api/users.service"
 
@@ -89,7 +90,7 @@ function createApiServices(): Services {
     infrastructure: infrastructureApiService,
     sales: salesApiService,
     finance: financeApiService,
-    users: notConnected<UsersService>("users"),
+    users: usersApiService,
     notifications: notConnected<NotificationsService>("notifications"),
     settings: notConnected<SettingsService>("settings"),
   }

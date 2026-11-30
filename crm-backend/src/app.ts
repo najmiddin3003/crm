@@ -18,6 +18,7 @@ import { centersRouter } from "./modules/centers/center.routes.ts"
 import { financeRouter } from "./modules/finance/finance.routes.ts"
 import { infrastructureRouter } from "./modules/infrastructure/infrastructure.routes.ts"
 import { salesRouter } from "./modules/sales/sales.routes.ts"
+import { usersRouter } from "./modules/users/users.routes.ts"
 import { healthRouter } from "./routes/health.ts"
 
 const fullUrl = (req: { url?: string; originalUrl?: string }) => req.originalUrl ?? req.url
@@ -89,6 +90,7 @@ export function createApp({
   api.use("/leads", salesRouter())
   api.use(infrastructureRouter())
   api.use(financeRouter())
+  api.use(usersRouter())
 
   app.use("/api", api)
   app.use(notFoundHandler)

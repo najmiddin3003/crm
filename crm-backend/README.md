@@ -72,7 +72,7 @@ src/
 ├── routes/health.ts # GET /api/health
 └── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
     ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
-    ├── users/           # user, staff-activity, staff-access
+    ├── users/           # user, staff-activity, staff-access + API (xodimlar, bloklash, huquq topshirish)
     ├── centers/         # center, center-activity + API: routes → schemas → service → view
     ├── infrastructure/  # server, domain, it-task + API (serverlar, domenlar, vazifalar, monitoring)
     ├── sales/           # lead, lead-activity + API (lidlar, bosqichlar, statistika, sotildi → markaz)
@@ -208,6 +208,30 @@ Faqat direktor: o'qish — `finance:view`, kiritish — `finance:manage` (IT va 
   lekin qoldiq, jami va hisobotlarga kirmaydi; uni tahrirlab bo'lmaydi (`409`).
 - Oy va yil — Toshkent vaqti bo'yicha (oylik guruhlash bazada `timezone: "+05:00"` bilan).
 - Qidiruv: izoh, markaz nomi, bekor qilish sababi. `createdById`, `status` tanadan olinmaydi.
+
+## Xodimlar (`/users`, `/staff-access`)
+
+Boshqarish — `users:manage` (direktor yoki huquq topshirilgan IT xodimi), huquqni topshirish va
+qaytarib olish — `users:delegate` (faqat direktor).
+
+| So'rov | Izoh |
+|---|---|
+| `GET /users`, `/users/:id` | Filtr: `role`, `status` (`active` / `invited` / `blocked`), `isActive`, `search` (ism, email, telefon); saralash: `fullName`, `createdAt`, `lastLoginAt` |
+| `POST /users`, `PATCH /users/:id` | Email kichik harfga, telefon `+998 XX XXX XX XX` ko'rinishiga keltiriladi; band email → `409 { email: "duplicate" }` |
+| `POST /users/:id/block`, `/unblock` | Sabab majburiy (kamida 3 belgi); bloklangan xodimning sessiyalari darhol o'chadi |
+| `GET /users/:id/assignments` | Bloklashdan oldin: aktiv markazlar va ochiq lidlar soni |
+| `GET /users/activity?limit=20` | O'zgarishlar tarixi (1–100), eng yangisi birinchi |
+| `GET`, `PUT { userId }`, `DELETE /staff-access` | Huquq holati / faqat aktiv IT xodimiga topshirish / qaytarib olish |
+
+- **O'chirish yo'q** — faqat bloklash. Parol panelda yo'q: yangi xodim "taklif qilingan"
+  (`lastLoginAt: null`, parol o'rnatilmaguncha kira olmaydi).
+- O'zini bloklash yoki o'z rolini o'zgartirish → `409` (`self`); yagona aktiv direktorni
+  bloklash yoki rolini o'zgartirish → `409` (`last_director`).
+- Huquq topshirilgan IT xodimi direktor hisobini o'zgartira olmaydi va direktor rolini bera
+  olmaydi → `403`. Huquq egasi bloklansa yoki IT rolidan chiqsa — huquq avtomatik bekor bo'ladi.
+- Har bir o'zgarish `staff_activities` ga o'zgarish bilan bitta tranzaksiyada yoziladi. Xodim
+  o'zgarishlari `settings.staff_access.revision` orqali ketma-ket bajariladi — ikki direktor bir
+  vaqtda bir-birini bloklasa ham kamida bittasi aktiv qoladi.
 
 ## Qoidalar
 
