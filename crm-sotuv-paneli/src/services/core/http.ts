@@ -9,7 +9,7 @@
  */
 import { env } from "@/config/env"
 
-import { AppError, type AppErrorCode } from "./errors"
+import { AppError, isAppErrorCode, type AppErrorCode } from "./errors"
 
 type QueryValue = string | number | boolean | null | undefined | { from: string; to: string }
 export type Query = Record<string, QueryValue>
@@ -21,11 +21,12 @@ const STATUS_CODES: Record<number, AppErrorCode> = {
   404: "not_found",
   409: "conflict",
   422: "validation",
+  429: "too_many_requests",
 }
 
 /** Backend xato javobi: `{ code?, message?, fieldErrors? }` (hammasi ixtiyoriy). */
 interface ErrorBody {
-  code?: AppErrorCode
+  code?: string
   message?: string
   fieldErrors?: Record<string, string>
 }
@@ -44,7 +45,8 @@ export function toQueryString(query: Query = {}): string {
 }
 
 export function toAppError(status: number, body: ErrorBody | null): AppError {
-  const code = body?.code ?? STATUS_CODES[status] ?? "unknown"
+  // Panel bilmaydigan kod kelsa — HTTP status bo‘yicha (matn lug‘atda bo‘lishi kerak).
+  const code = isAppErrorCode(body?.code) ? body.code : (STATUS_CODES[status] ?? "unknown")
   return new AppError(code, body?.message, body?.fieldErrors)
 }
 

@@ -30,6 +30,11 @@ const envSchema = z.object({
   TRUST_PROXY: z.coerce.number().int().min(0).max(10).default(0),
   /** Faqat mongodb+srv:// uchun: "8.8.8.8,1.1.1.1". */
   DNS_SERVERS: dnsServers.optional(),
+  /** Sessiya cookie'si faqat HTTPS orqali yuborilsin. Berilmasa: production'da — ha, aks holda — yo'q. */
+  COOKIE_SECURE: z
+    .enum(["true", "false"], { error: "true yoki false" })
+    .transform((value) => value === "true")
+    .optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

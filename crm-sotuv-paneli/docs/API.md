@@ -17,7 +17,11 @@ sahifalar o‘zgarmaydi.
 # .env.local (loyihaga commit qilinmaydi)
 NEXT_PUBLIC_DATA_SOURCE=api
 NEXT_PUBLIC_API_URL=/api
+API_PROXY_TARGET=http://127.0.0.1:4000   # panel /api/* ni shu backendga uzatadi
 ```
+
+Brauzer faqat panel domeni bilan ishlaydi: `/api/*` so‘rovlarini Next.js backendga uzatadi
+(`next.config.ts` → `rewrites`). Shuning uchun sessiya cookie'si bir domenda, CORS kerak emas.
 
 `src/services/index.ts` → `createApiServices()` ichida modul adapterlari ulanadi. Hali yozilmagan
 modul chaqirilsa — tushunarli xato qaytadi, qolganlari ishlayveradi (bosqichma-bosqich ulash mumkin).
@@ -47,6 +51,7 @@ Javob tanasi (hammasi ixtiyoriy): `{ "code": "...", "message": "...", "fieldErro
 | 403 | `forbidden` | Ruxsat yo‘q (yoki hisob bloklangan — login'da) |
 | 404 | `not_found` | Topilmadi **yoki ko‘rishga ruxsat yo‘q** (boshqa menejerning yozuvi — 403 emas, 404) |
 | 409 | `conflict` | Holat to‘qnashuvi (masalan, bekor qilingan yozuvni tahrirlash, takroriy email) |
+| 429 | `too_many_requests` | Urinishlar juda ko‘p (login). `Retry-After` — necha soniyadan keyin |
 | tarmoq | `network` | Server javob bermadi |
 
 `fieldErrors` kodlari panelda tarjima qilinadi: `required`, `invalid`, `duplicate`, `future`,
@@ -73,11 +78,15 @@ Ma’lumot darajasidagi qoidalar:
 
 | Metod | Yo‘l | Service | Izoh |
 |---|---|---|---|
-| POST | `/auth/login` | `login({ email, password })` | → `SessionUser`. Noto‘g‘ri → 401, bloklangan → 403 |
+| POST | `/auth/login` | `login({ email, password })` | → `SessionUser`. Noto‘g‘ri → 401, bloklangan → 403, ko‘p urinish → 429 |
 | POST | `/auth/logout` | `logout()` | → 204 |
 | GET | `/auth/me` | `getSession()` | → `SessionUser` (`permissions` bilan) yoki 401 |
 
 `SessionUser`: `{ _id, fullName, email, role, permissions: Permission[] }`.
+
+Sessiya — httpOnly cookie `crm_session` (`SameSite=Lax`, production'da `Secure`). Bazada tokenning
+o‘zi emas, xeshi saqlanadi; faol bo‘lmasa 7 kunda, har holda 30 kunda tugaydi. Xodim bloklansa —
+keyingi so‘rovdayoq 401. Login: bitta email'ga 15 daqiqada 5 ta, bitta IP'dan 20 ta xato urinish.
 
 ### Markazlar (`CentersService`) — `src/modules/centers/types.ts`
 

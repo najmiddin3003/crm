@@ -5,20 +5,27 @@
  * Tartib: o'qish → _id takrori va bog'lanishlarni tekshirish → sanalarni bugunga surish →
  * har bir yozuvni sxema bo'yicha tekshirish → hammasi to'g'ri bo'lsa, BITTA tranzaksiyada yozish.
  * Biror xato bo'lsa — baza avvalgi holicha qoladi.
+ *
+ * Barcha demo hisoblarga bitta parol qo'yiladi (`DEMO_PASSWORD` — paneldagi demo bilan bir xil).
  */
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
 import mongoose from "mongoose"
 
+import { hashPassword } from "../modules/auth/password.ts"
 import {
   COLLECTION_MODELS,
   COLLECTION_NAMES,
   createAllIndexes,
+  RUNTIME_MODELS,
   SETTINGS_MODELS,
   type AnyModel,
   type CollectionName,
 } from "./models.ts"
+
+/** Demo hisoblar paroli — panelning demo rejimidagi bilan bir xil (crm-sotuv-paneli: auth.mock.ts). */
+export const DEMO_PASSWORD = "demo1234"
 
 export type RawDoc = Record<string, unknown>
 
@@ -206,6 +213,8 @@ export interface SeedOptions {
   /** Sanalarni bugungi kunga nisbatan surish (standart — ha). */
   shift?: boolean
   now?: Date
+  /** Barcha demo hisoblar paroli (standart — `DEMO_PASSWORD`). */
+  password?: string
 }
 
 export interface SeedResult {
@@ -215,7 +224,7 @@ export interface SeedResult {
 }
 
 export async function seedDatabase(data: DemoData, options: SeedOptions = {}): Promise<SeedResult> {
-  const { reset = false, shift = true, now = new Date() } = options
+  const { reset = false, shift = true, now = new Date(), password = DEMO_PASSWORD } = options
 
   const problems = [...findDuplicateIds(data), ...findBrokenReferences(data)]
   if (problems.length > 0) {
@@ -232,6 +241,8 @@ export async function seedDatabase(data: DemoData, options: SeedOptions = {}): P
     const docs = await Promise.all(source.collections[name].map((raw) => prepare(model, raw, name)))
     batches.push({ name, model, docs })
   }
+  const users = batches.find((batch) => batch.name === "users")!
+  await Promise.all(users.docs.map(async (doc) => (doc.passwordHash = await hashPassword(password))))
   const settingsDocs: RawDoc[] = []
   for (const raw of source.settings) {
     const model = (SETTINGS_MODELS as Record<string, AnyModel>)[String(raw._id)]
@@ -256,6 +267,8 @@ export async function seedDatabase(data: DemoData, options: SeedOptions = {}): P
         await batch.model.collection.deleteMany({}, { session })
         if (batch.docs.length > 0) await batch.model.collection.insertMany(batch.docs, { session })
       }
+      // Eski sessiyalar va login hisoblagichlari ham ketadi — hamma qaytadan kiradi.
+      for (const model of RUNTIME_MODELS) await model.collection.deleteMany({}, { session })
     })
   } finally {
     await session.endSession()

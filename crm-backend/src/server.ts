@@ -33,7 +33,11 @@ async function main() {
     process.exit(1)
   }
 
-  const app = createApp({ logger, trustProxy: env.TRUST_PROXY })
+  const app = createApp({
+    logger,
+    trustProxy: env.TRUST_PROXY,
+    cookieSecure: env.COOKIE_SECURE ?? env.NODE_ENV === "production",
+  })
   const server = app.listen(env.PORT, env.HOST, (error) => {
     if (error) {
       logger.fatal({ err: error }, `Port ${env.PORT} band yoki ochib bo'lmadi`)

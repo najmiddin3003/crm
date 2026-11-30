@@ -20,6 +20,17 @@ npm run db:seed      # demo ma'lumotlar (bir marta)
 npm run dev          # 2-terminal: http://127.0.0.1:4000/api/health
 ```
 
+Panelni shu backend bilan ochish — `crm-sotuv-paneli/.env.local`:
+
+```bash
+NEXT_PUBLIC_DATA_SOURCE=api
+NEXT_PUBLIC_API_URL=/api
+API_PROXY_TARGET=http://127.0.0.1:4000   # panel /api/* ni backendga uzatadi
+```
+
+Demo hisoblar (`npm run db:seed` dan keyin, parol `demo1234`): `direktor@demo.test`, `it@demo.test`,
+`sotuv1..3@demo.test`; `it2@demo.test` — bloklangan. Hali yozilmagan modullar sahifada xato ko'rsatadi.
+
 Lokal baza `~/.cache/mongodb-binaries/mongod-x64-win32-6.0.19.exe` binaridan foydalanadi
 (boshqa joyda bo'lsa — `MONGOD_BINARY` env). Ma'lumotlar `.mongo-data/` da saqlanadi.
 Atlas yoki VPS bazasi: `.env` dagi `MONGODB_URI` ni almashtirish kifoya (manzil faqat `.env` da).
@@ -53,10 +64,11 @@ src/
 │   ├── models.ts    # Barcha modellar ro'yxati, indekslarni yaratish
 │   ├── seed.ts      # Demo ma'lumotlarni yuklash (tekshiruv + bitta tranzaksiya)
 │   └── schema-helpers.ts
-├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors)
+├── http/            # errors.ts (AppError), error-handler.ts, validate.ts (Zod → fieldErrors), cookies.ts
 ├── lib/logger.ts    # pino, maxfiy maydonlar yashiriladi
 ├── routes/health.ts # GET /api/health
 └── modules/         # Har modulda: constants.ts (enum'lar) + *.model.ts (Mongoose)
+    ├── auth/            # login/logout/me, sessiya, parol, ruxsat middleware, urinishlar cheklovi
     ├── users/           # user, staff-activity, staff-access
     ├── centers/         # center, center-activity
     ├── infrastructure/  # server, domain, it-task
@@ -73,6 +85,7 @@ test/                # *.test.ts + helpers/ (vaqtinchalik MongoDB, test server)
 Kolleksiyalar panelning demo bazasi bilan bir xil ([demo-data](../crm-sotuv-paneli/demo-data)):
 `users`, `servers`, `centers`, `center_activities`, `domains`, `it_tasks`, `leads`, `lead_activities`,
 `transactions`, `staff_activities`, `settings` (`staff_access` va `telegram` hujjatlari).
+Ish jarayonida yaratiladiganlari: `sessions`, `login_attempts` (ikkalasi ham TTL bilan o'zi tozalanadi).
 
 - `_id` — ObjectId, sanalar — Date, `__v` yo'q. API javobida ular avtomatik ravishda 24 belgili
   hex satr va ISO sanaga aylanadi — panel kutgan ko'rinish.
@@ -88,14 +101,27 @@ Kolleksiyalar panelning demo bazasi bilan bir xil ([demo-data](../crm-sotuv-pane
 3. har bir yozuv sxema bo'yicha tekshiriladi, sxemada yo'q maydon bo'lsa — rad etiladi;
 4. hammasi **bitta tranzaksiyada** yoziladi: xato bo'lsa baza avvalgi holicha qoladi.
 
-Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi). `NODE_ENV=production`
-da umuman ishlamaydi. Demo xodimlarda hozircha parol yo'q — kirish 3-bosqichda (auth) qo'shiladi.
+Baza bo'sh bo'lmasa seed rad etadi (`-- --reset` bilan qaytadan yuklanadi, sessiyalar ham o'chadi).
+`NODE_ENV=production` da umuman ishlamaydi. Barcha demo hisoblar paroli — `demo1234`.
+
+## Kirish va ruxsatlar
+
+- **Sessiya** — httpOnly cookie `crm_session` (`SameSite=Lax`, production'da `Secure`). Cookie'da
+  tasodifiy token, bazada — uning SHA-256 xeshi. Faol bo'lmasa 7 kunda, har holda 30 kunda tugaydi.
+  JWT emas: xodim bloklansa yoki chiqsa, sessiya darhol yaroqsiz.
+- **Parol** — `node:crypto` scrypt (N=2^15, r=8, p=3), parametrlar xesh ichida. `passwordHash`
+  javobga hech qachon chiqmaydi (`select: false` + `toJSON`). Email yo'q bo'lsa ham javob vaqti bir xil.
+- **Urinishlar cheklovi** — 15 daqiqada bitta email'ga 5 ta, bitta IP'dan 20 ta xato → `429` +
+  `Retry-After`. Hisoblagich bazada, server qayta ishga tushsa ham saqlanadi.
+- **Ruxsat** — har so'rovda `req.auth` (xodim + samarali ruxsatlar: rol + topshirilgan huquq).
+  Yo'llarda: `requireAuth` yoki `requirePermission("finance:view", ...)` — kirmagan 401, ruxsatsiz 403.
+  Rol nomi bo'yicha tekshirilmaydi, faqat ruxsat bo'yicha (`src/config/rbac.ts`).
 
 ## Qoidalar
 
 - **Xato javobi** — panel bilan bir xil: `{ code, message?, fieldErrors? }`.
   Kodlar: `validation` 400, `unauthorized` 401, `forbidden` 403, `not_found` 404, `conflict` 409,
-  `unknown` 500. Kutilgan xato — `throw new AppError("conflict")`; kutilmagan xatoning tafsiloti
+  `too_many_requests` 429, `unknown` 500. Kutilgan xato — `throw new AppError("conflict")`; kutilmagan xatoning tafsiloti
   faqat logga yoziladi, mijozga `{ code: "unknown" }` boradi.
 - **Kiruvchi ma'lumot** faqat `parseOrThrow(schema, req.body)` orqali. Maydon xatolari panel
   tushunadigan kodlarga o'giriladi: bo'sh → `required`, noto'g'ri → `invalid`, maxsus qoida →

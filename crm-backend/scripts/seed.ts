@@ -15,7 +15,7 @@ import { pino } from "pino"
 
 import { loadEnv } from "../src/config/env.ts"
 import { connectMongo, disconnectMongo } from "../src/db/mongo.ts"
-import { loadDemoData, seedDatabase, SeedNotEmptyError } from "../src/db/seed.ts"
+import { DEMO_PASSWORD, loadDemoData, seedDatabase, SeedNotEmptyError } from "../src/db/seed.ts"
 
 const DEFAULT_DIR = path.resolve(import.meta.dirname, "..", "..", "crm-sotuv-paneli", "demo-data")
 
@@ -53,6 +53,7 @@ async function main(): Promise<number> {
         ? "Sanalar o'zgartirilmadi."
         : `Sanalar bugungi kunga nisbatan surildi (${result.shiftedDays} kun).`
     )
+    console.log(`Barcha demo hisoblar paroli: ${DEMO_PASSWORD}`)
     return 0
   } catch (error) {
     if (error instanceof SeedNotEmptyError) {

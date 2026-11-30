@@ -1,6 +1,10 @@
 /**
  * Panel xodimi (o'quv markazi xodimi EMAS). Xodim o'chirilmaydi — faqat bloklanadi.
  * `lastLoginAt: null` — "taklif yuborilgan" (hali kirmagan).
+ *
+ * `passwordHash` hech qachon javobga chiqmaydi: so'rovlarda standart holda olinmaydi
+ * (`select: false`, kerak bo'lsa `.select("+passwordHash")`) va `toJSON` uni olib tashlaydi.
+ * `null` — parol hali o'rnatilmagan, bunday hisob bilan kirib bo'lmaydi.
  */
 import { model, Schema, type Types } from "mongoose"
 
@@ -17,6 +21,7 @@ export interface UserRecord {
   lastLoginAt: Date | null
   blockedReason: string | null
   blockedAt: Date | null
+  passwordHash: string | null
   createdAt: Date
   updatedAt: Date
 }
@@ -38,8 +43,17 @@ const userSchema = new Schema<UserRecord>(
     lastLoginAt: { type: Date, default: null },
     blockedReason: optionalText(500),
     blockedAt: { type: Date, default: null },
+    passwordHash: { type: String, default: null, select: false },
   },
-  collectionOptions("users")
+  {
+    ...collectionOptions("users"),
+    toJSON: {
+      transform: (_doc, ret) => {
+        Reflect.deleteProperty(ret, "passwordHash")
+        return ret
+      },
+    },
+  }
 )
 
 userSchema.index({ email: 1 }, { unique: true })

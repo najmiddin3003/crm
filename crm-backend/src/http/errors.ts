@@ -6,7 +6,15 @@
  * qo'shimcha izoh, ichki tafsilot (stack, baza xatosi) hech qachon yuborilmaydi.
  */
 
-export const ERROR_CODES = ["validation", "unauthorized", "forbidden", "not_found", "conflict", "unknown"] as const
+export const ERROR_CODES = [
+  "validation",
+  "unauthorized",
+  "forbidden",
+  "not_found",
+  "conflict",
+  "too_many_requests",
+  "unknown",
+] as const
 export type ErrorCode = (typeof ERROR_CODES)[number]
 
 export const STATUS_BY_CODE: Record<ErrorCode, number> = {
@@ -15,6 +23,7 @@ export const STATUS_BY_CODE: Record<ErrorCode, number> = {
   forbidden: 403,
   not_found: 404,
   conflict: 409,
+  too_many_requests: 429,
   unknown: 500,
 }
 

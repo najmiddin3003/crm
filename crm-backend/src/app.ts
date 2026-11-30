@@ -1,6 +1,6 @@
 /**
  * Express ilovasi. Barcha yo'llar `/api` ostida (panel `NEXT_PUBLIC_API_URL=/api` bilan ishlaydi).
- * Modullar (auth, centers, ...) keyingi bosqichlarda `api` routeriga ulanadi.
+ * Har bir so'rovda sessiya aniqlanadi (`req.auth`), modullar ruxsatni o'zi tekshiradi.
  */
 import { randomUUID } from "node:crypto"
 
@@ -11,7 +11,12 @@ import { pinoHttp } from "pino-http"
 
 import { pingMongo } from "./db/mongo.ts"
 import { errorHandler, notFoundHandler } from "./http/error-handler.ts"
+import { authRouter } from "./modules/auth/auth.routes.ts"
+import type { LoginLimiter } from "./modules/auth/login-limiter.ts"
+import { sessionMiddleware } from "./modules/auth/middleware.ts"
 import { healthRouter } from "./routes/health.ts"
+
+const fullUrl = (req: { url?: string; originalUrl?: string }) => req.originalUrl ?? req.url
 
 export interface AppOptions {
   logger: Logger
@@ -19,9 +24,19 @@ export interface AppOptions {
   trustProxy?: number
   /** Baza holatini tekshirish (testlarda almashtiriladi). */
   checkDb?: () => Promise<boolean>
+  /** Sessiya cookie'si faqat HTTPS orqali (production). */
+  cookieSecure?: boolean
+  /** Login urinishlari cheklovi (testlarda boshqa chegaralar bilan). */
+  loginLimiter?: LoginLimiter
 }
 
-export function createApp({ logger, trustProxy = 0, checkDb = pingMongo }: AppOptions): Express {
+export function createApp({
+  logger,
+  trustProxy = 0,
+  checkDb = pingMongo,
+  cookieSecure = false,
+  loginLimiter,
+}: AppOptions): Express {
   const app = express()
   app.set("trust proxy", trustProxy)
   // Query faqat oddiy satrlar: `?a[$gt]=` kabi ichma-ich obyektlar bazaga yetib bormaydi.
@@ -38,8 +53,9 @@ export function createApp({ logger, trustProxy = 0, checkDb = pingMongo }: AppOp
       },
       customLogLevel: (_req, res, error) =>
         error || res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "warn" : "info",
-      customSuccessMessage: (req, res) => `${req.method} ${req.url} ${res.statusCode}`,
-      customErrorMessage: (req, res) => `${req.method} ${req.url} ${res.statusCode}`,
+      // originalUrl: router ichida `req.url` qisqaradi (`/api/auth/login` → `/login`).
+      customSuccessMessage: (req, res) => `${req.method} ${fullUrl(req)} ${res.statusCode}`,
+      customErrorMessage: (req, res) => `${req.method} ${fullUrl(req)} ${res.statusCode}`,
       // Ixcham log: sarlavhalar (cookie, user-agent) yozilmaydi.
       serializers: {
         req: (req: { id: unknown; method: string; url: string; remoteAddress?: string }) => ({
@@ -63,6 +79,8 @@ export function createApp({ logger, trustProxy = 0, checkDb = pingMongo }: AppOp
     next()
   })
   api.use("/health", healthRouter({ checkDb }))
+  api.use(sessionMiddleware({ cookieSecure }))
+  api.use("/auth", authRouter({ cookieSecure, limiter: loginLimiter }))
 
   app.use("/api", api)
   app.use(notFoundHandler)

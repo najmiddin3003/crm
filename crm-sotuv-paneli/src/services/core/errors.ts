@@ -1,17 +1,25 @@
 /**
  * Service layer xatolari. Real API ulanganda HTTP status kodlari shu kodlarga
  * o‘giriladi: 401 → unauthorized, 403 → forbidden, 404 → not_found,
- * 400/422 → validation, 409 → conflict, tarmoq xatosi → network.
+ * 400/422 → validation, 409 → conflict, 429 → too_many_requests, tarmoq xatosi → network.
  * Foydalanuvchiga ko‘rsatiladigan matn i18n'dagi `errors.<code>` dan olinadi.
  */
-export type AppErrorCode =
-  | "unauthorized"
-  | "forbidden"
-  | "not_found"
-  | "validation"
-  | "conflict"
-  | "network"
-  | "unknown"
+export const APP_ERROR_CODES = [
+  "unauthorized",
+  "forbidden",
+  "not_found",
+  "validation",
+  "conflict",
+  "too_many_requests",
+  "network",
+  "unknown",
+] as const
+
+export type AppErrorCode = (typeof APP_ERROR_CODES)[number]
+
+export function isAppErrorCode(value: unknown): value is AppErrorCode {
+  return typeof value === "string" && (APP_ERROR_CODES as readonly string[]).includes(value)
+}
 
 export class AppError extends Error {
   readonly code: AppErrorCode

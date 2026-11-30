@@ -39,6 +39,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Statik fayllar va rasmlar uchun proxy ishlamaydi.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)"],
+  // Statik fayllar, rasmlar va `/api` (backendga uzatiladi, ruxsatni o‘zi tekshiradi) uchun proxy ishlamaydi.
+  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)"],
 }

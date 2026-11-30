@@ -4,6 +4,8 @@
  */
 import type { Model } from "mongoose"
 
+import { LoginAttempt } from "../modules/auth/login-attempt.model.ts"
+import { Session } from "../modules/auth/session.model.ts"
 import { CenterActivity } from "../modules/centers/center-activity.model.ts"
 import { Center } from "../modules/centers/center.model.ts"
 import { Transaction } from "../modules/finance/transaction.model.ts"
@@ -44,7 +46,14 @@ export const SETTINGS_MODELS = {
   [TELEGRAM_SETTINGS_ID]: TelegramSettings,
 } as const satisfies Record<string, AnyModel>
 
-export const ALL_MODELS: readonly AnyModel[] = [...Object.values(COLLECTION_MODELS), ...Object.values(SETTINGS_MODELS)]
+/** Ish jarayonida yaratiladigan kolleksiyalar (demo-data'da yo'q, seed `--reset` da tozalaydi). */
+export const RUNTIME_MODELS = [Session, LoginAttempt] as const satisfies readonly AnyModel[]
+
+export const ALL_MODELS: readonly AnyModel[] = [
+  ...Object.values(COLLECTION_MODELS),
+  ...Object.values(SETTINGS_MODELS),
+  ...RUNTIME_MODELS,
+]
 
 /**
  * Sxemalardagi indekslarni yaratadi (borlarini o'chirmaydi). Production'da avtomatik indeks
