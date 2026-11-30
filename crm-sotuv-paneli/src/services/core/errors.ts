@@ -1,7 +1,8 @@
 /**
  * Service layer xatolari. Real API ulanganda HTTP status kodlari shu kodlarga
  * o‘giriladi: 401 → unauthorized, 403 → forbidden, 404 → not_found,
- * 400/422 → validation, 409 → conflict, 429 → too_many_requests, tarmoq xatosi → network.
+ * 400/422 → validation, 409 → conflict, 429 → too_many_requests, 502/503/504 → unavailable,
+ * tarmoq xatosi → network.
  * Foydalanuvchiga ko‘rsatiladigan matn i18n'dagi `errors.<code>` dan olinadi.
  */
 export const APP_ERROR_CODES = [
@@ -11,6 +12,7 @@ export const APP_ERROR_CODES = [
   "validation",
   "conflict",
   "too_many_requests",
+  "unavailable",
   "network",
   "unknown",
 ] as const

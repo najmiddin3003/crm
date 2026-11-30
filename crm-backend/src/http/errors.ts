@@ -13,6 +13,7 @@ export const ERROR_CODES = [
   "not_found",
   "conflict",
   "too_many_requests",
+  "unavailable",
   "unknown",
 ] as const
 export type ErrorCode = (typeof ERROR_CODES)[number]
@@ -24,6 +25,8 @@ export const STATUS_BY_CODE: Record<ErrorCode, number> = {
   not_found: 404,
   conflict: 409,
   too_many_requests: 429,
+  /** Tashqi xizmat (masalan, Telegram API) javob bermadi — vaqtinchalik, keyinroq urinib ko'rish mumkin. */
+  unavailable: 503,
   unknown: 500,
 }
 

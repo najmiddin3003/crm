@@ -378,7 +378,7 @@ Har bir VPS da cron orqali har daqiqada CPU / RAM / Disk yuklamasini yuboradi
 
 - **Xato javobi** — panel bilan bir xil: `{ code, message?, fieldErrors? }`.
   Kodlar: `validation` 400, `unauthorized` 401, `forbidden` 403, `not_found` 404, `conflict` 409,
-  `too_many_requests` 429, `unknown` 500. Kutilgan xato — `throw new AppError("conflict")`; kutilmagan xatoning tafsiloti
+  `too_many_requests` 429, `unavailable` 503 (tashqi xizmat, masalan Telegram, javob bermadi), `unknown` 500. Kutilgan xato — `throw new AppError("conflict")`; kutilmagan xatoning tafsiloti
   faqat logga yoziladi, mijozga `{ code: "unknown" }` boradi.
 - **Kiruvchi ma'lumot** faqat `parseOrThrow(schema, req.body)` orqali. Maydon xatolari panel
   tushunadigan kodlarga o'giriladi: bo'sh → `required`, noto'g'ri → `invalid`, maxsus qoida →

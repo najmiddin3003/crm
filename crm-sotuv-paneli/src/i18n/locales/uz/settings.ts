@@ -23,6 +23,7 @@ export const settings = {
     connectedToast: "Bot ulandi: @{bot}",
     disconnectedToast: "Bot uzildi",
     tokenInvalid: "Token noto‘g‘ri: 123456789:AA… ko‘rinishida bo‘lishi va @BotFather bergan amaldagi token bo‘lishi kerak",
+    unavailable: "Telegram bilan bog‘lanib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring",
     notConfigured: "Serverda shifrlash kaliti sozlanmagan — botni ulab bo‘lmaydi. Backend administratoriga murojaat qiling.",
     test: "Sinov xabarini yuborish",
     testSent: "Sinov xabari {count} ta chatga yuborildi",

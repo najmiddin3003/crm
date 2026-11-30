@@ -22,6 +22,10 @@ const STATUS_CODES: Record<number, AppErrorCode> = {
   409: "conflict",
   422: "validation",
   429: "too_many_requests",
+  // Backend yoki u murojaat qilgan tashqi xizmat (Telegram) vaqtincha javob bermadi; nginx 502/504.
+  502: "unavailable",
+  503: "unavailable",
+  504: "unavailable",
 }
 
 /** Backend xato javobi: `{ code?, message?, fieldErrors? }` (hammasi ixtiyoriy). */

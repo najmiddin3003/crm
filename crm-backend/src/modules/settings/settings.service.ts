@@ -10,7 +10,7 @@ import { Types } from "mongoose"
 
 import { AppError } from "../../http/errors.ts"
 import { decryptSecret, encryptSecret } from "../../lib/secret-box.ts"
-import type { TelegramClient } from "./telegram-client.ts"
+import { TelegramUnavailableError, type TelegramClient } from "./telegram-client.ts"
 import type { TelegramChatInput, TelegramChatUpdate } from "./settings.schemas.ts"
 import {
   TELEGRAM_SETTINGS_ID,
@@ -69,7 +69,11 @@ export async function connectTelegram(deps: SettingsDeps, token: string, now = n
       telegram: "not_configured",
     })
   }
-  const username = await deps.telegram.getBotUsername(token)
+  const username = await deps.telegram.getBotUsername(token).catch((error: unknown) => {
+    // Telegram ishlamayapti / javob bermadi — panelga tushunarli 503 (500 "kutilmagan xato" emas).
+    if (error instanceof TelegramUnavailableError) throw new AppError("unavailable")
+    throw error
+  })
   if (!username) throw new AppError("validation", undefined, { token: "invalid" })
   await loadSettings()
   await TelegramSettings.updateOne(

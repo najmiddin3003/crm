@@ -134,10 +134,12 @@ describe("botni ulash", () => {
     assert.equal(await storedCipher(), undefined)
   })
 
-  it("Telegram javob bermasa — 500, javobda token yo'q", async () => {
+  it("Telegram javob bermasa — 503 unavailable, javobda token yo'q, hech narsa saqlanmaydi", async () => {
     const reply = await send("POST", "/api/settings/telegram/connect", { token: DOWN_TOKEN })
-    assert.equal(reply.status, 500)
+    assert.equal(reply.status, 503)
+    assert.deepEqual(reply.body, { code: "unavailable" })
     assert.ok(!JSON.stringify(reply.body).includes("AAE"))
+    assert.equal(await storedCipher(), undefined)
   })
 
   it("serverda kalit yo'q — 409, Telegram'ga so'rov ketmaydi", async () => {

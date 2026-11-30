@@ -6,7 +6,7 @@ import { toast } from "sonner"
 
 import { env } from "@/config/env"
 import { useT } from "@/i18n/client"
-import { isAppError } from "@/services/core/errors"
+import { getErrorCode, isAppError } from "@/services/core/errors"
 import { ConfirmDialog } from "@/shared/components/confirm-dialog"
 import { InfoList, InfoRow } from "@/shared/components/info-list"
 import { StatusBadge } from "@/shared/components/status-badge"
@@ -52,7 +52,9 @@ export function TelegramCard({ settings }: { settings: TelegramSettings }) {
       onError: (error) => {
         const fields = isAppError(error) ? error.fieldErrors : undefined
         if (fields?.token) setTokenError(t("settings.telegram.tokenInvalid"))
-        else toast.error(fields?.telegram === "not_configured" ? t("settings.telegram.notConfigured") : errorMessage(error))
+        else if (fields?.telegram === "not_configured") toast.error(t("settings.telegram.notConfigured"))
+        else if (getErrorCode(error) === "unavailable") toast.error(t("settings.telegram.unavailable"))
+        else toast.error(errorMessage(error))
       },
     })
   }

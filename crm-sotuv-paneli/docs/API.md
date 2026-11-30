@@ -52,6 +52,7 @@ Javob tanasi (hammasi ixtiyoriy): `{ "code": "...", "message": "...", "fieldErro
 | 404 | `not_found` | Topilmadi **yoki ko‘rishga ruxsat yo‘q** (boshqa menejerning yozuvi — 403 emas, 404) |
 | 409 | `conflict` | Holat to‘qnashuvi (masalan, bekor qilingan yozuvni tahrirlash, takroriy email) |
 | 429 | `too_many_requests` | Urinishlar juda ko‘p (login). `Retry-After` — necha soniyadan keyin |
+| 502 / 503 / 504 | `unavailable` | Vaqtinchalik: backend murojaat qilgan tashqi xizmat (Telegram) javob bermadi yoki nginx backend'ga ulana olmadi |
 | tarmoq | `network` | Server javob bermadi |
 
 `fieldErrors` kodlari panelda tarjima qilinadi: `required`, `invalid`, `duplicate`, `future`,
