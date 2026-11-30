@@ -19,6 +19,7 @@ import type { AuthService } from "@/modules/auth/api/auth.service"
 import { centersApiService } from "@/modules/centers/api/centers.api"
 import { centersMockService } from "@/modules/centers/api/centers.mock"
 import type { CentersService } from "@/modules/centers/api/centers.service"
+import { financeApiService } from "@/modules/finance/api/finance.api"
 import { financeMockService } from "@/modules/finance/api/finance.mock"
 import type { FinanceService } from "@/modules/finance/api/finance.service"
 import { infrastructureApiService } from "@/modules/infrastructure/api/infrastructure.api"
@@ -87,7 +88,7 @@ function createApiServices(): Services {
     centers: centersApiService,
     infrastructure: infrastructureApiService,
     sales: salesApiService,
-    finance: notConnected<FinanceService>("finance"),
+    finance: financeApiService,
     users: notConnected<UsersService>("users"),
     notifications: notConnected<NotificationsService>("notifications"),
     settings: notConnected<SettingsService>("settings"),

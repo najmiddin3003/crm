@@ -2,6 +2,13 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import { pageWindow } from "../src/http/list-query.ts"
+import {
+  startOfTashkentDay,
+  tashkentMonthKey,
+  tashkentMonthRange,
+  tashkentMonthStart,
+  tashkentYearMonth,
+} from "../src/lib/datetime.ts"
 import { normalizeUzPhone, searchRegex, uzCollator } from "../src/lib/text.ts"
 import { getServiceState, serviceStateCondition } from "../src/modules/centers/service-state.ts"
 
@@ -64,5 +71,27 @@ describe("xizmat muddati holati", () => {
     assert.deepEqual(serviceStateCondition("expired", now), { $lt: now })
     assert.deepEqual(serviceStateCondition("expiring", now), { $gte: now, $lte: limit })
     assert.deepEqual(serviceStateCondition("active", now), { $gt: limit })
+  })
+})
+
+describe("Toshkent vaqti", () => {
+  it("kun boshlanishi — Toshkent yarim tuni (UTC 19:00)", () => {
+    assert.equal(startOfTashkentDay(new Date("2026-11-30T18:59:59.999Z")).toISOString(), "2026-11-29T19:00:00.000Z")
+    assert.equal(startOfTashkentDay(new Date("2026-11-30T19:00:00.000Z")).toISOString(), "2026-11-30T19:00:00.000Z")
+  })
+
+  it("oy chegarasi: UTC bo'yicha 30-noyabr 20:00 — Toshkentda allaqachon dekabr", () => {
+    const now = new Date("2026-11-30T20:00:00.000Z")
+    assert.deepEqual(tashkentYearMonth(now), { year: 2026, month: 11 })
+    assert.equal(tashkentMonthKey(now), "2026-12")
+    const range = tashkentMonthRange(now)
+    assert.equal(range.start.toISOString(), "2026-11-30T19:00:00.000Z")
+    assert.equal(range.end.toISOString(), "2026-12-31T19:00:00.000Z")
+  })
+
+  it("oy raqami 0–11 dan chiqsa — yil almashadi", () => {
+    assert.equal(tashkentMonthKey(tashkentMonthStart(2026, -1)), "2025-12")
+    assert.equal(tashkentMonthKey(tashkentMonthStart(2026, 12)), "2027-01")
+    assert.equal(tashkentMonthKey(tashkentMonthStart(2026, -13)), "2024-12")
   })
 })

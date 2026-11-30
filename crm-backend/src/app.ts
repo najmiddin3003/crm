@@ -15,6 +15,7 @@ import { authRouter } from "./modules/auth/auth.routes.ts"
 import type { LoginLimiter } from "./modules/auth/login-limiter.ts"
 import { sessionMiddleware } from "./modules/auth/middleware.ts"
 import { centersRouter } from "./modules/centers/center.routes.ts"
+import { financeRouter } from "./modules/finance/finance.routes.ts"
 import { infrastructureRouter } from "./modules/infrastructure/infrastructure.routes.ts"
 import { salesRouter } from "./modules/sales/sales.routes.ts"
 import { healthRouter } from "./routes/health.ts"
@@ -87,6 +88,7 @@ export function createApp({
   api.use("/centers", centersRouter())
   api.use("/leads", salesRouter())
   api.use(infrastructureRouter())
+  api.use(financeRouter())
 
   app.use("/api", api)
   app.use(notFoundHandler)

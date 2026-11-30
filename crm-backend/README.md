@@ -76,7 +76,7 @@ src/
     ├── centers/         # center, center-activity + API: routes → schemas → service → view
     ├── infrastructure/  # server, domain, it-task + API (serverlar, domenlar, vazifalar, monitoring)
     ├── sales/           # lead, lead-activity + API (lidlar, bosqichlar, statistika, sotildi → markaz)
-    ├── finance/         # transaction
+    ├── finance/         # transaction + API (kirim-chiqim, bekor qilish, ko'rsatkichlar, hisobotlar)
     ├── settings/        # telegram-settings
     └── notifications/   # bildirishnoma turlari
 scripts/             # local-db.ts, seed.ts, indexes.ts, mongod-binary.ts
@@ -189,6 +189,25 @@ Faqat IT xodimi: o'qish — `infrastructure:view`, o'zgartirish — `infrastruct
 - **Statistika** (`/stats`, doiraga qarab): bosqichlar bo'yicha soni, ochiq lidlar summasi, shu oy
   sotilganlar (soni, summasi), konversiya (sotildi / (sotildi + rad etildi)), muddati o'tgan keyingi
   qadamlar (Toshkent kalendar kuni bo'yicha). `/manager-stats` — menejerlar reytingi.
+
+## Moliya (`/finance/*`, `/transactions`)
+
+Faqat direktor: o'qish — `finance:view`, kiritish — `finance:manage` (IT va sotuv → `403`).
+
+| So'rov | Izoh |
+|---|---|
+| `GET /finance/summary` | G'azna qoldig'i, shu va o'tgan oy kirim/chiqim, shu yil |
+| `GET /finance/monthly?months=12` | Oxirgi N oy (1–36), eskidan yangiga; yozuvi yo'q oy — nollar bilan |
+| `GET /finance/breakdown?type=&from=&to=` | Toifalar bo'yicha summa va ulush (%), kattasidan kichigiga |
+| `GET /transactions`, `/transactions/:id` | Filtr: `type`, `category`, `method`, `status`, `from`/`to`, `search`; saralash: `date`, `amount` |
+| `GET /transactions/totals` | Ro'yxat filtri bo'yicha jami kirim/chiqim va soni |
+| `POST /transactions`, `PUT /transactions/:id` | Toifa turiga mos bo'lishi kerak; summa — musbat butun son; kelajakdagi sana → `date: future` |
+| `POST /transactions/:id/cancel` | Sabab majburiy (kamida 3 belgi); qayta bekor qilish → `409` |
+
+- **O'chirish yo'q** (`DELETE` yo'q). Bekor qilingan yozuv ro'yxatda qoladi (kim, qachon, nima uchun),
+  lekin qoldiq, jami va hisobotlarga kirmaydi; uni tahrirlab bo'lmaydi (`409`).
+- Oy va yil — Toshkent vaqti bo'yicha (oylik guruhlash bazada `timezone: "+05:00"` bilan).
+- Qidiruv: izoh, markaz nomi, bekor qilish sababi. `createdById`, `status` tanadan olinmaydi.
 
 ## Qoidalar
 
